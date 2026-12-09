@@ -159,6 +159,40 @@ fun WaraqEmblem(
 }
 
 /**
+ * Bound codex + bookmark ribbon emblem for KITAB E-Book Reader.
+ */
+@Composable
+fun KitabEmblem(
+    modifier: Modifier = Modifier.size(26.dp),
+    color: Color = LocalEInkColors.current.ink
+) {
+    Canvas(modifier = modifier) {
+        val w = size.width
+        val h = size.height
+        val sw = (w * 0.07f).coerceAtLeast(1.8f)
+        val cover = Path().apply {
+            moveTo(w * 0.20f, h * 0.14f)
+            lineTo(w * 0.82f, h * 0.14f)
+            lineTo(w * 0.82f, h * 0.86f)
+            lineTo(w * 0.20f, h * 0.86f)
+            close()
+        }
+        drawPath(cover, color = color, style = Stroke(sw))
+        drawLine(color, Offset(w * 0.34f, h * 0.14f), Offset(w * 0.34f, h * 0.86f), sw)
+        // Bookmark ribbon notch
+        val rib = Path().apply {
+            moveTo(w * 0.56f, h * 0.14f)
+            lineTo(w * 0.70f, h * 0.14f)
+            lineTo(w * 0.70f, h * 0.44f)
+            lineTo(w * 0.63f, h * 0.36f)
+            lineTo(w * 0.56f, h * 0.44f)
+            close()
+        }
+        drawPath(rib, color = color)
+    }
+}
+
+/**
  * Pointed architectural Mihrab arch emblem for MIHRAB Launcher.
  */
 @Composable

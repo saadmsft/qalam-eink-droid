@@ -21,5 +21,6 @@ include(
     ":app-astrolb",
     ":app-bayan",
     ":app-waraq",
+    ":app-kitab",
     ":app-mihrab"
 )

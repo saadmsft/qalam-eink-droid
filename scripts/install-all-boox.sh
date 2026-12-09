@@ -22,7 +22,7 @@ fi
 echo "Connected device(s):"
 adb devices -l
 
-APPS=("app-qalam" "app-astrolb" "app-bayan" "app-waraq" "app-mihrab")
+APPS=("app-qalam" "app-astrolb" "app-bayan" "app-waraq" "app-kitab" "app-mihrab")
 for app in "${APPS[@]}"; do
   APK="$ROOT_DIR/$app/build/outputs/apk/$VARIANT/$app-$VARIANT.apk"
   if [ ! -f "$APK" ]; then

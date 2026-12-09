@@ -50,6 +50,19 @@ val PaperEInkColors = EInkColors(
     isDark = false
 )
 
+val WarmAmberEInkColors = EInkColors(
+    paper = Color(0xFFF4EBD0),
+    surfaceAlt = Color(0xFFEADFB9),
+    ink = Color(0xFF1A160E),
+    inkSecondary = Color(0xFF312A1C),
+    inkMuted = Color(0xFF61553D),
+    invertedBg = Color(0xFF1A160E),
+    invertedText = Color(0xFFF4EBD0),
+    borderStrong = Color(0xFF262014),
+    borderSubtle = Color(0xFF9C8C69),
+    isDark = false
+)
+
 val ObsidianEInkColors = EInkColors(
     paper = Color(0xFF000000),
     surfaceAlt = Color(0xFF161616),
@@ -100,9 +113,14 @@ private val SharpEInkShapes = Shapes(
 @Composable
 fun QalamEInkTheme(
     darkInk: Boolean = false,
+    warmAmber: Boolean = false,
     content: @Composable () -> Unit
 ) {
-    val palette = if (darkInk) ObsidianEInkColors else PaperEInkColors
+    val palette = when {
+        darkInk -> ObsidianEInkColors
+        warmAmber -> WarmAmberEInkColors
+        else -> PaperEInkColors
+    }
     val m3Scheme = if (darkInk) {
         darkColorScheme(
             primary = palette.ink,

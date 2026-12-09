@@ -53,6 +53,7 @@ import com.qalam.core.eink.components.EInkInputRow
 import com.qalam.core.eink.components.EInkPaginationBar
 import com.qalam.core.eink.components.EInkTag
 import com.qalam.core.eink.components.HudBracketCard
+import com.qalam.core.eink.components.KitabEmblem
 import com.qalam.core.eink.components.MihrabEmblem
 import com.qalam.core.eink.components.QalamEmblem
 import com.qalam.core.eink.components.SegmentedProgressBar
@@ -84,7 +85,8 @@ class MainActivity : ComponentActivity() {
         SuiteTileSpec("qalam", "QALAM", "Daily Brief & OPDS", "com.qalam.einkreader"),
         SuiteTileSpec("astrolb", "ASTROLB", "Astrolabe & Ayah/Hadith", "com.qalam.astrolb"),
         SuiteTileSpec("bayan", "BAYAN", "Qur'an & Root-Weave", "com.qalam.bayan"),
-        SuiteTileSpec("waraq", "WARAQ", "HF Papers & Diagrams", "com.qalam.waraq")
+        SuiteTileSpec("waraq", "WARAQ", "HF Papers & Diagrams", "com.qalam.waraq"),
+        SuiteTileSpec("kitab", "KITAB", "EPUB · MOBI · PDF Books", "com.qalam.kitab")
     )
 
     private val hardwareEvents = MutableSharedFlow<HardwarePageAction>(extraBufferCapacity = 4)
@@ -591,6 +593,7 @@ private fun SuiteCommandTile(
                 "qalam" -> QalamEmblem()
                 "astrolb" -> AstrolbEmblem()
                 "bayan" -> BayanEmblem()
+                "kitab" -> KitabEmblem()
                 else -> WaraqEmblem()
             }
             EInkTag(text = if (installed) "OPEN ▸" else "INSTALL", inverted = installed)

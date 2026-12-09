@@ -460,10 +460,11 @@
 
       <nav class="nav-actions">
         <a class="btn" href="#apps">Apps</a>
-        <a class="btn" href="#downloads">APKs</a>
+        <a class="btn" href="#downloads">APKs + Mac</a>
         <a class="btn" href="#core-eink">:core-eink</a>
+        <a class="btn btn-inv" href="app/">☀ Warm E-Ink Web App ▸</a>
         <button id="polarityToggle" class="btn" type="button">◐ Obsidian</button>
-        <a class="btn btn-inv" href="https://github.com/saadmsft/qalam-eink-droid" target="_blank" rel="noopener">GitHub ↗</a>
+        <a class="btn" href="https://github.com/saadmsft/qalam-eink-droid" target="_blank" rel="noopener">GitHub ↗</a>
       </nav>
     </div>
   </header>
@@ -479,9 +480,9 @@
             Five zero-animation, stark monochrome Android apps and a reusable Jetpack Compose E-Ink library — engineered for 300 ppi Carta glass, physical page-turn buttons, offline-first knowledge, and shared Markdown vaults.
           </p>
           <div class="hero-cta">
-            <a class="btn btn-inv" href="#downloads">↓ Download All 5 Boox APKs (v1.0.0)</a>
-            <a class="btn" href="https://github.com/saadmsft/qalam-eink-droid" target="_blank" rel="noopener">Browse Source on GitHub ↗</a>
-            <a class="btn" href="#boox-setup">Boox Go 7 Setup Guide</a>
+            <a class="btn btn-inv" href="app/">☀ Launch Warm Yellowish E-Ink Web App ▸</a>
+            <a class="btn btn-inv" href="https://github.com/saadmsft/qalam-eink-droid/releases/download/v1.1.0/QALAM-EInk-v1.0.0-macOS-Universal.dmg">⌘ Download macOS Universal .DMG</a>
+            <a class="btn" href="#downloads">↓ Download All 6 Boox APKs (v1.1.0)</a>
           </div>
           <div class="mono" style="font-size:11px; color:var(--muted);">
             ▸ ZERO RIPPLES &nbsp;·&nbsp; ZERO TRACKING &nbsp;·&nbsp; HARDWARE BUTTONS NATIVE &nbsp;·&nbsp; OBSIDIAN VAULT SYNC
@@ -524,16 +525,16 @@
 
       <div class="stats-strip mono">
         <div class="stat-cell">
-          <div class="stat-num">05</div>
-          <div class="stat-lbl">SIGNED BOOX APPS</div>
+          <div class="stat-num">06 + MAC</div>
+          <div class="stat-lbl">BOOX APPS + MACOS DMG + WEB PWA</div>
         </div>
         <div class="stat-cell">
           <div class="stat-num">139</div>
           <div class="stat-lbl">CURATED AI + ISLAMIC SOURCES</div>
         </div>
         <div class="stat-cell">
-          <div class="stat-num">114</div>
-          <div class="stat-lbl">SURAHS + ROOT-WEAVE LEXICON</div>
+          <div class="stat-num">EPUB·MOBI·PDF</div>
+          <div class="stat-lbl">MULTI-FORMAT KITAB E-BOOK ENGINE</div>
         </div>
         <div class="stat-cell">
           <div class="stat-num">1-BIT</div>
@@ -554,6 +555,7 @@
         <button class="app-tab" data-app="astrolb">◎ ASTROLB</button>
         <button class="app-tab" data-app="bayan">❖ BAYAN</button>
         <button class="app-tab" data-app="waraq">▣ WARAQ</button>
+        <button class="app-tab" data-app="kitab">📖 KITAB</button>
         <button class="app-tab" data-app="mihrab">△ MIHRAB</button>
       </div>
 
@@ -661,6 +663,31 @@
         </div>
       </div>
 
+      <!-- KITAB -->
+      <div class="app-panel" id="panel-kitab">
+        <div class="hud-card">
+          <div class="hud-head">
+            <span>KITAB v1.0.0 — MULTI-FORMAT E-BOOK READER</span>
+            <span>com.qalam.kitab</span>
+          </div>
+          <div class="hud-body">
+            <p class="sans" style="font-size:15px; color:var(--ink-2);">
+              A calm, zero-bloat E-Ink book reader supporting EPUB, PDF, DRM-free MOBI / PRC / AZW, FB2, HTML, Markdown, and TXT — on Android, macOS, and the Web.
+            </p>
+            <ul class="feature-list sans">
+              <li><strong>Pure Multi-Format Engine:</strong> Built-in EPUB OPF/spine parser, PalmDB + PalmDOC LZ77 binary MOBI decompressor, FictionBook FB2 XML, and native Android <code>PdfRenderer</code>.</li>
+              <li><strong>Warm Yellowish &amp; Carta Modes:</strong> Switch instantaneously between Pure White Carta Paper, Warm Amber Yellowish E-Ink, and Obsidian Night — including warm-tinted PDF rendering and automatic margin crop!</li>
+              <li><strong>Book-Grade Ergonomics:</strong> Chapter Table of Contents, exact <code>TextMeasurer</code> pagination, physical Boox Go 7 side buttons, and Markdown reflection notes exported to <code>Documents/QalamVault/books/</code>.</li>
+            </ul>
+            <a class="btn btn-inv" href="https://github.com/saadmsft/qalam-eink-droid/releases/download/v1.1.0/06-Kitab-v1.0.0-boox.apk">↓ Download KITAB APK (7.2 MB)</a>
+          </div>
+        </div>
+        <div class="boox-frame">
+          <img src="screenshots/06-kitab-reader.png" alt="KITAB Warm E-Book Reader" loading="lazy" />
+          <div class="boox-caption mono"><span>KITAB // WARM E-BOOK</span><span>EPUB·MOBI·PDF</span></div>
+        </div>
+      </div>
+
       <!-- MIHRAB -->
       <div class="app-panel" id="panel-mihrab">
         <div class="hud-card">
@@ -689,19 +716,37 @@
     </div>
   </section>
 
-  <!-- DIRECT APK DOWNLOADS -->
+  <!-- DIRECT APK + MACOS DMG DOWNLOADS -->
   <section id="downloads">
     <div class="container">
-      <div class="section-kicker mono">02 // DIRECT BOOX DOWNLOADS (v1.0.0)</div>
-      <h2 class="section-title">Install Directly in BOOX NeoBrowser or via ADB</h2>
+      <div class="section-kicker mono">02 // DIRECT DOWNLOADS (v1.1.0 — BOOX ANDROID + MACOS + WEB)</div>
+      <h2 class="section-title">Install on BOOX Go 7, Android, macOS, or Launch in Browser</h2>
       <div class="apk-grid">
+        <div class="apk-card" style="background:var(--surface);">
+          <div>
+            <span class="tag tag-inv">macOS UNIVERSAL · DMG</span>
+            <h3 class="mono" style="margin:10px 0 4px;">QALAM STUDIO</h3>
+            <p class="sans" style="font-size:13px; color:var(--muted);">Native Apple Silicon + Intel macOS app with warm amber E-Ink display, all 6 suite modules, CORS-free feeds &amp; Finder QalamVault.</p>
+          </div>
+          <a class="btn btn-inv" href="https://github.com/saadmsft/qalam-eink-droid/releases/download/v1.1.0/QALAM-EInk-v1.0.0-macOS-Universal.dmg">⌘ macOS .DMG · 0.9 MB</a>
+        </div>
+
+        <div class="apk-card" style="background:var(--surface);">
+          <div>
+            <span class="tag tag-inv">WARM E-INK WEB PWA</span>
+            <h3 class="mono" style="margin:10px 0 4px;">WEB STUDIO</h3>
+            <p class="sans" style="font-size:13px; color:var(--muted);">Yellowish amber E-Ink companion in any browser with warmth slider, offline books (EPUB/MOBI/PDF), Astrolb, Bayan &amp; Waraq.</p>
+          </div>
+          <a class="btn btn-inv" href="app/">☀ OPEN WEB APP ▸</a>
+        </div>
+
         <div class="apk-card">
           <div>
             <span class="tag tag-inv">01 · v2.0.0</span>
             <h3 class="mono" style="margin:10px 0 4px;">QALAM</h3>
             <p class="sans" style="font-size:13px; color:var(--muted);">Daily Brief, 58 RSS feeds, OPDS 1/2, Share Clipper, Vault &amp; BYO AI.</p>
           </div>
-          <a class="btn btn-inv" href="https://github.com/saadmsft/qalam-eink-droid/releases/download/v1.0.0/01-Qalam-v2.0.0-boox.apk">↓ APK · 7.7 MB</a>
+          <a class="btn btn-inv" href="https://github.com/saadmsft/qalam-eink-droid/releases/download/v1.1.0/01-Qalam-v2.0.0-boox.apk">↓ APK · 7.7 MB</a>
         </div>
 
         <div class="apk-card">
@@ -710,7 +755,7 @@
             <h3 class="mono" style="margin:10px 0 4px;">ASTROLB</h3>
             <p class="sans" style="font-size:13px; color:var(--muted);">Solar/Lunar Astrolabe, Auto-Location Prayers, Ayah/Hadith &amp; Desk Ops.</p>
           </div>
-          <a class="btn btn-inv" href="https://github.com/saadmsft/qalam-eink-droid/releases/download/v1.0.0/02-Astrolb-v1.0.0-boox.apk">↓ APK · 7.2 MB</a>
+          <a class="btn btn-inv" href="https://github.com/saadmsft/qalam-eink-droid/releases/download/v1.1.0/02-Astrolb-v1.0.0-boox.apk">↓ APK · 7.2 MB</a>
         </div>
 
         <div class="apk-card">
@@ -719,7 +764,7 @@
             <h3 class="mono" style="margin:10px 0 4px;">BAYAN</h3>
             <p class="sans" style="font-size:13px; color:var(--muted);">114 Surahs + Tafsir, Arabic Root-Weave, Sufi Anthology &amp; Tadabbur.</p>
           </div>
-          <a class="btn btn-inv" href="https://github.com/saadmsft/qalam-eink-droid/releases/download/v1.0.0/03-Bayan-v1.0.0-boox.apk">↓ APK · 7.2 MB</a>
+          <a class="btn btn-inv" href="https://github.com/saadmsft/qalam-eink-droid/releases/download/v1.1.0/03-Bayan-v1.0.0-boox.apk">↓ APK · 7.2 MB</a>
         </div>
 
         <div class="apk-card">
@@ -728,16 +773,25 @@
             <h3 class="mono" style="margin:10px 0 4px;">WARAQ</h3>
             <p class="sans" style="font-size:13px; color:var(--muted);">HF Daily Papers, arXiv Reflow + PDF, GitHub Specs &amp; 1-Bit Mermaid.</p>
           </div>
-          <a class="btn btn-inv" href="https://github.com/saadmsft/qalam-eink-droid/releases/download/v1.0.0/04-Waraq-v1.0.0-boox.apk">↓ APK · 7.2 MB</a>
+          <a class="btn btn-inv" href="https://github.com/saadmsft/qalam-eink-droid/releases/download/v1.1.0/04-Waraq-v1.0.0-boox.apk">↓ APK · 7.2 MB</a>
         </div>
 
         <div class="apk-card">
           <div>
-            <span class="tag tag-inv">05 · v1.0.0</span>
+            <span class="tag tag-inv">05 · v1.1.0</span>
             <h3 class="mono" style="margin:10px 0 4px;">MIHRAB</h3>
             <p class="sans" style="font-size:13px; color:var(--muted);">Minimalist Monochrome Boox Home Launcher &amp; Global Clean-Ink Shell.</p>
           </div>
-          <a class="btn btn-inv" href="https://github.com/saadmsft/qalam-eink-droid/releases/download/v1.0.0/05-Mihrab-v1.0.0-boox.apk">↓ APK · 7.1 MB</a>
+          <a class="btn btn-inv" href="https://github.com/saadmsft/qalam-eink-droid/releases/download/v1.1.0/05-Mihrab-v1.1.0-boox.apk">↓ APK · 7.2 MB</a>
+        </div>
+
+        <div class="apk-card">
+          <div>
+            <span class="tag tag-inv">06 · v1.0.0</span>
+            <h3 class="mono" style="margin:10px 0 4px;">KITAB</h3>
+            <p class="sans" style="font-size:13px; color:var(--muted);">Multi-Format E-Book Reader: EPUB, PDF (Crop + Warm), MOBI, AZW, FB2 &amp; MD.</p>
+          </div>
+          <a class="btn btn-inv" href="https://github.com/saadmsft/qalam-eink-droid/releases/download/v1.1.0/06-Kitab-v1.0.0-boox.apk">↓ APK · 7.2 MB</a>
         </div>
       </div>
     </div>

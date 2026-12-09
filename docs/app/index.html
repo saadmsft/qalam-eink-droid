@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en" data-shade="warm">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QALAM E-Ink Studio — Warm E-Ink Companion &amp; E-Book Reader</title>
+  <meta name="theme-color" content="#f4ebd0" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Authentic Warm Yellowish E-Ink Frontlight + Matte Carta Texture Layers -->
+  <div class="eink-warmth-layer" aria-hidden="true"></div>
+  <div class="eink-amber-tint" id="amberTintLayer" aria-hidden="true"></div>
+  <div class="eink-grain-layer" aria-hidden="true"></div>
+  <div class="clean-ink-flash" id="cleanInkFlash" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <!-- TOP HUD MASTHEAD -->
+    <header class="topbar">
+      <div class="brand-group">
+        <svg width="26" height="26" viewBox="0 0 108 108" fill="none" aria-hidden="true">
+          <rect x="28" y="28" width="52" height="52" stroke="currentColor" stroke-width="6"/>
+          <polygon points="54,16 92,54 54,92 16,54" stroke="currentColor" stroke-width="6"/>
+          <circle cx="54" cy="54" r="7" fill="currentColor"/>
+        </svg>
+        <div>
+          <div class="brand-title mono">QALAM // WARM E-INK STUDIO</div>
+          <div class="brand-meta mono" id="headerDateLine">LOADING CALENDAR...</div>
+        </div>
+      </div>
+
+      <div class="top-controls">
+        <label class="warmth-control mono" title="Adjust Warm Yellowish E-Ink Frontlight">
+          <span>☀ WARM</span>
+          <input id="warmthSlider" type="range" min="0" max="100" value="42" />
+        </label>
+        <select id="shadeSelect" class="eink-select mono" aria-label="E-Ink Paper Shade">
+          <option value="warm" selected>WARM AMBER</option>
+          <option value="sepia">DEEP SEPIA</option>
+          <option value="daylight">DAYLIGHT</option>
+          <option value="obsidian">OBSIDIAN</option>
+        </select>
+        <button id="cleanInkBtn" class="btn btn-sm" type="button" title="E-Ink Ghost Purge (⌘R)">◈ CLEAN INK</button>
+        <button id="syncFeedsBtn" class="btn btn-sm btn-inv" type="button">↻ SYNC</button>
+      </div>
+    </header>
+
+    <!-- 6-MODULE SUITE NAVIGATION -->
+    <nav class="nav-tabs" role="tablist">
+      <button class="nav-tab active" data-tab="today" role="tab">◈ TODAY</button>
+      <button class="nav-tab" data-tab="astrolb" role="tab">◎ ASTROLB</button>
+      <button class="nav-tab" data-tab="bayan" role="tab">❖ BAYAN</button>
+      <button class="nav-tab" data-tab="waraq" role="tab">▣ WARAQ</button>
+      <button class="nav-tab" data-tab="kitab" role="tab">📖 KITAB</button>
+      <button class="nav-tab" data-tab="vault" role="tab">≡ VAULT</button>
+    </nav>
+
+    <!-- HUD STATUS BANNER -->
+    <div class="hud-banner" id="hudBanner">
+      <span id="hudBannerText"></span>
+      <button class="btn btn-sm" id="hudBannerClose" type="button">✕</button>
+    </div>
+
+    <!-- MAIN VIEWPORT -->
+    <main class="workspace" id="workspace">
+      <div class="workspace-inner" id="workspaceInner"></div>
+    </main>
+  </div>
+
+  <!-- FULLSCREEN WARM E-INK READER OVERLAY (Articles, Papers, EPUB, MOBI, PDF, FB2, MD, TXT) -->
+  <div class="reader-overlay" id="readerOverlay" role="dialog" aria-modal="true">
+    <div class="reader-topbar">
+      <div class="brand-group" style="min-width:0;">
+        <button class="btn btn-sm" id="readerCloseBtn" type="button">◂ BACK (ESC)</button>
+        <span class="tag tag-inv" id="readerTag">READ</span>
+        <span class="mono" id="readerMeta" style="font-size:11px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:340px;"></span>
+      </div>
+      <div class="top-controls">
+        <button class="btn btn-sm" id="readerTocBtn" type="button" style="display:none;">≡ CHAPTERS</button>
+        <button class="btn btn-sm" id="readerSpreadBtn" type="button">2-COL</button>
+        <button class="btn btn-sm" id="readerFontMinus" type="button">A-</button>
+        <button class="btn btn-sm" id="readerFontPlus" type="button">A+</button>
+        <button class="btn btn-sm" id="readerFontCycle" type="button">SERIF</button>
+        <button class="btn btn-sm" id="readerFullBtn" type="button" style="display:none;">FULL TEXT</button>
+        <button class="btn btn-sm" id="readerNoteBtn" type="button">✎ NOTE</button>
+        <button class="btn btn-sm btn-inv" id="readerVaultBtn" type="button">↓ VAULT .MD</button>
+        <button class="btn btn-sm" id="readerCleanBtn" type="button">◈</button>
+      </div>
+    </div>
+
+    <!-- Optional inline note bar -->
+    <div id="readerNotePanel" style="display:none;padding:12px 16px;border-bottom:1.5px solid var(--border);background:var(--surface);">
+      <div class="row-between" style="margin-bottom:6px;">
+        <span class="mono" style="font-size:10.5px;font-weight:700;">MARGIN NOTE // SAVES TO QALAMVAULT</span>
+        <div style="display:flex;gap:6px;">
+          <button class="btn btn-sm btn-inv" id="readerNoteSaveBtn" type="button">SAVE &amp; EXPORT .MD</button>
+          <button class="btn btn-sm" id="readerNoteCloseBtn" type="button">✕</button>
+        </div>
+      </div>
+      <textarea id="readerNoteInput" class="eink-textarea" placeholder="Write a reflection, architectural insight, or quotation..."></textarea>
+    </div>
+
+    <div class="reader-main">
+      <aside class="reader-toc" id="readerToc"></aside>
+      <div class="reader-page-stage" id="readerPageStage"></div>
+    </div>
+
+    <div class="reader-footer" id="readerFooter">
+      <div class="row-between mono" style="font-size:11px;font-weight:700;">
+        <button class="btn btn-sm" id="readerPrevBtn" type="button">◂ PREV (←)</button>
+        <span id="readerPageIndicator">PAGE 01 / 01</span>
+        <button class="btn btn-sm" id="readerNextBtn" type="button">NEXT (→) ▸</button>
+      </div>
+      <div class="seg-bar" id="readerProgressBar"></div>
+    </div>
+  </div>
+
+  <!-- Hidden File Input for KITAB E-Book Importer -->
+  <input id="kitabFileInput" type="file" multiple accept=".epub,.pdf,.mobi,.prc,.azw,.azw3,.fb2,.html,.htm,.md,.txt" style="display:none;" />
+
+  <script src="data.js"></script>
+  <script src="engines.js"></script>
+  <script src="ebook-engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -24,13 +24,14 @@ jobs:
       - name: Run Unit Tests (All Modules)
         run: ./gradlew testDebugUnitTest --stacktrace
 
-      - name: Assemble Debug APKs (All 5 Suite Apps)
+      - name: Assemble Debug APKs (All 6 Suite Apps)
         run: |
           ./gradlew \
             :app-qalam:assembleDebug \
             :app-astrolb:assembleDebug \
             :app-bayan:assembleDebug \
             :app-waraq:assembleDebug \
+            :app-kitab:assembleDebug \
             :app-mihrab:assembleDebug
 
       - name: Upload Debug APK Artifacts

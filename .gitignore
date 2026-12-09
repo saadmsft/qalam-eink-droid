@@ -6,6 +6,11 @@ build/
 *.aab
 *.ap_
 *.dex
+*.dmg
+*.app/
+*.icns
+*.iconset/
+icon_1024.png
 
 # Local Environment & Signing Secrets (NEVER commit keystores or credentials!)
 local.properties

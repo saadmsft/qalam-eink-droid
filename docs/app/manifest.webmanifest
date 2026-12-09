@@ -1,0 +1,10 @@
+{
+  "name": "QALAM E-Ink Studio",
+  "short_name": "QALAM",
+  "description": "Warm yellowish E-Ink companion workstation & multi-format e-book reader (EPUB, MOBI, PDF, FB2) for AI Architecture, Islam, and Sufism.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f4ebd0",
+  "theme_color": "#f4ebd0",
+  "icons": []
+}
