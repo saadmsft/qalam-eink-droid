@@ -1,0 +1,1319 @@
+{
+  "version": 1,
+  "rssFeeds": [
+    {
+      "id": "rss_1",
+      "name": "Microsoft Foundry Blog",
+      "domain": "MS_AZURE",
+      "categoryLabel": "Microsoft and Azure",
+      "website": "https://devblogs.microsoft.com/foundry/",
+      "feedUrl": "https://devblogs.microsoft.com/foundry/feed/",
+      "notes": "Official agent and model platform updates",
+      "highVolume": false,
+      "enabled": true
+    },
+    {
+      "id": "rss_2",
+      "name": "Azure Blog",
+      "domain": "MS_AZURE",
+      "categoryLabel": "Microsoft and Azure",
+      "website": "https://azure.microsoft.com/en-us/blog/",
+      "feedUrl": "https://azure.microsoft.com/en-us/blog/feed/",
+      "notes": "Official Azure announcements",
+      "highVolume": false,
+      "enabled": true
+    },
+    {
+      "id": "rss_3",
+      "name": "Microsoft Research",
+      "domain": "MS_AZURE",
+      "categoryLabel": "Microsoft and Azure",
+      "website": "https://www.microsoft.com/en-us/research/blog/",
+      "feedUrl": "https://www.microsoft.com/en-us/research/feed/",
+      "notes": "Research rather than product marketing",
+      "highVolume": false,
+      "enabled": true
+    },
+    {
+      "id": "rss_4",
+      "name": "Semantic Kernel",
+      "domain": "MS_AZURE",
+      "categoryLabel": "Microsoft and Azure",
+      "website": "https://devblogs.microsoft.com/semantic-kernel/",
+      "feedUrl": "https://devblogs.microsoft.com/semantic-kernel/feed/",
+      "notes": "Agent orchestration and SDK engineering",
+      "highVolume": false,
+      "enabled": true
+    },
+    {
+      "id": "rss_5",
+      "name": "Azure SDK",
+      "domain": "MS_AZURE",
+      "categoryLabel": "Microsoft and Azure",
+      "website": "https://devblogs.microsoft.com/azure-sdk/",
+      "feedUrl": "https://devblogs.microsoft.com/azure-sdk/feed/",
+      "notes": "SDK releases and implementation guidance",
+      "highVolume": false,
+      "enabled": true
+    },
+    {
+      "id": "rss_6",
+      "name": "Microsoft for Developers",
+      "domain": "MS_AZURE",
+      "categoryLabel": "Microsoft and Azure",
+      "website": "https://devblogs.microsoft.com/",
+      "feedUrl": "https://devblogs.microsoft.com/feed/",
+      "notes": "Broad feed; overlaps specialist blogs",
+      "highVolume": false,
+      "enabled": true
+    },
+    {
+      "id": "rss_7",
+      "name": ".NET Blog",
+      "domain": "MS_AZURE",
+      "categoryLabel": "Microsoft and Azure",
+      "website": "https://devblogs.microsoft.com/dotnet/",
+      "feedUrl": "https://devblogs.microsoft.com/dotnet/feed/",
+      "notes": "Runtime and application engineering",
+      "highVolume": false,
+      "enabled": true
+    },
+    {
+      "id": "rss_8",
+      "name": "Microsoft Developer Tools",
+      "domain": "MS_AZURE",
+      "categoryLabel": "Microsoft and Azure",
+      "website": "https://devblogs.microsoft.com/visualstudio/",
+      "feedUrl": "https://devblogs.microsoft.com/visualstudio/feed/",
+      "notes": "Developer tooling",
+      "highVolume": false,
+      "enabled": true
+    },
+    {
+      "id": "rss_9",
+      "name": "PowerShell Team",
+      "domain": "MS_AZURE",
+      "categoryLabel": "Microsoft and Azure",
+      "website": "https://devblogs.microsoft.com/powershell/",
+      "feedUrl": "https://devblogs.microsoft.com/powershell/feed/",
+      "notes": "Automation",
+      "highVolume": false,
+      "enabled": true
+    },
+    {
+      "id": "rss_11",
+      "name": "Microsoft Security Blog",
+      "domain": "MS_AZURE",
+      "categoryLabel": "Microsoft and Azure",
+      "website": "https://www.microsoft.com/en-us/security/blog/",
+      "feedUrl": "https://www.microsoft.com/en-us/security/blog/feed/",
+      "notes": "Identity and security architecture",
+      "highVolume": false,
+      "enabled": true
+    },
+    {
+      "id": "rss_19",
+      "name": "Hugging Face Blog",
+      "domain": "AI_RESEARCH",
+      "categoryLabel": "AI engineering and research",
+      "website": "https://huggingface.co/blog",
+      "feedUrl": "https://huggingface.co/blog/feed.xml",
+      "notes": "Open models datasets and practical implementation",
+      "highVolume": false,
+      "enabled": true
+    },
+    {
+      "id": "rss_20",
+      "name": "Simon Willison",
+      "domain": "AI_RESEARCH",
+      "categoryLabel": "AI engineering and research",
+      "website": "https://simonwillison.net/",
+      "feedUrl": "https://simonwillison.net/atom/everything/",
+      "notes": "Practical LLM engineering and security",
+      "highVolume": false,
+      "enabled": true
+    },
+    {
+      "id": "rss_21",
+      "name": "Lil'Log - Lilian Weng",
+      "domain": "AI_RESEARCH",
+      "categoryLabel": "AI engineering and research",
+      "website": "https://lilianweng.github.io/",
+      "feedUrl": "https://lilianweng.github.io/index.xml",
+      "notes": "Deep technical explainers; publication frequency varies",
+      "highVolume": false,
+      "enabled": true
+    },
+    {
+      "id": "rss_22",
+      "name": "Chip Huyen",
+      "domain": "AI_RESEARCH",
+      "categoryLabel": "AI engineering and research",
+      "website": "https://huyenchip.com/",
+      "feedUrl": "https://huyenchip.com/feed.xml",
+      "notes": "AI engineering and production systems",
+      "highVolume": false,
+      "enabled": true
+    },
+    {
+      "id": "rss_23",
+      "name": "Sebastian Raschka - Ahead of AI",
+      "domain": "AI_RESEARCH",
+      "categoryLabel": "AI engineering and research",
+      "website": "https://magazine.sebastianraschka.com/",
+      "feedUrl": "https://magazine.sebastianraschka.com/feed",
+      "notes": "Research explanations; some material may require subscription",
+      "highVolume": false,
+      "enabled": true
+    },
+    {
+      "id": "rss_24",
+      "name": "Latent Space",
+      "domain": "AI_RESEARCH",
+      "categoryLabel": "AI engineering and research",
+      "website": "https://www.latent.space/",
+      "feedUrl": "https://www.latent.space/feed",
+      "notes": "AI engineering interviews and analysis",
+      "highVolume": false,
+      "enabled": true
+    },
+    {
+      "id": "rss_25",
+      "name": "Import AI - Jack Clark",
+      "domain": "AI_RESEARCH",
+      "categoryLabel": "AI engineering and research",
+      "website": "https://importai.substack.com/",
+      "feedUrl": "https://importai.substack.com/feed",
+      "notes": "Research and AI policy",
+      "highVolume": false,
+      "enabled": true
+    },
+    {
+      "id": "rss_27",
+      "name": "OpenAI News",
+      "domain": "AI_RESEARCH",
+      "categoryLabel": "AI engineering and research",
+      "website": "https://openai.com/news/",
+      "feedUrl": "https://openai.com/news/rss.xml",
+      "notes": "Official announcements and research",
+      "highVolume": false,
+      "enabled": true
+    },
+    {
+      "id": "rss_30",
+      "name": "Google Research",
+      "domain": "AI_RESEARCH",
+      "categoryLabel": "AI engineering and research",
+      "website": "https://research.google/blog/",
+      "feedUrl": "https://research.google/blog/rss/",
+      "notes": "Official research",
+      "highVolume": false,
+      "enabled": true
+    },
+    {
+      "id": "rss_32",
+      "name": "Berkeley AI Research",
+      "domain": "AI_RESEARCH",
+      "categoryLabel": "AI engineering and research",
+      "website": "https://bair.berkeley.edu/blog/",
+      "feedUrl": "https://bair.berkeley.edu/blog/feed.xml",
+      "notes": "Academic AI research",
+      "highVolume": false,
+      "enabled": true
+    },
+    {
+      "id": "rss_35",
+      "name": "arXiv Artificial Intelligence",
+      "domain": "AI_RESEARCH",
+      "categoryLabel": "AI engineering and research",
+      "website": "https://arxiv.org/list/cs.AI/recent",
+      "feedUrl": "https://rss.arxiv.org/rss/cs.AI",
+      "notes": "Preprints; not necessarily peer reviewed; high volume",
+      "highVolume": true,
+      "enabled": true
+    },
+    {
+      "id": "rss_36",
+      "name": "arXiv Machine Learning",
+      "domain": "AI_RESEARCH",
+      "categoryLabel": "AI engineering and research",
+      "website": "https://arxiv.org/list/cs.LG/recent",
+      "feedUrl": "https://rss.arxiv.org/rss/cs.LG",
+      "notes": "Preprints; high volume; overlaps other arXiv feeds",
+      "highVolume": true,
+      "enabled": true
+    },
+    {
+      "id": "rss_37",
+      "name": "arXiv Computation and Language",
+      "domain": "AI_RESEARCH",
+      "categoryLabel": "AI engineering and research",
+      "website": "https://arxiv.org/list/cs.CL/recent",
+      "feedUrl": "https://rss.arxiv.org/rss/cs.CL",
+      "notes": "NLP and LLM preprints; high volume",
+      "highVolume": true,
+      "enabled": true
+    },
+    {
+      "id": "rss_38",
+      "name": "arXiv Computer Vision",
+      "domain": "AI_RESEARCH",
+      "categoryLabel": "AI engineering and research",
+      "website": "https://arxiv.org/list/cs.CV/recent",
+      "feedUrl": "https://rss.arxiv.org/rss/cs.CV",
+      "notes": "Multimodal and vision preprints; high volume",
+      "highVolume": true,
+      "enabled": true
+    },
+    {
+      "id": "rss_39",
+      "name": "arXiv Machine Learning statistics",
+      "domain": "AI_RESEARCH",
+      "categoryLabel": "AI engineering and research",
+      "website": "https://arxiv.org/list/stat.ML/recent",
+      "feedUrl": "https://rss.arxiv.org/rss/stat.ML",
+      "notes": "Statistical ML preprints; overlaps cs.LG",
+      "highVolume": true,
+      "enabled": true
+    },
+    {
+      "id": "rss_47",
+      "name": "Martin Fowler",
+      "domain": "ARCHITECTURE",
+      "categoryLabel": "Architecture and technology",
+      "website": "https://martinfowler.com/",
+      "feedUrl": "https://martinfowler.com/feed.atom",
+      "notes": "Software architecture and delivery",
+      "highVolume": false,
+      "enabled": true
+    },
+    {
+      "id": "rss_48",
+      "name": "The Pragmatic Engineer",
+      "domain": "ARCHITECTURE",
+      "categoryLabel": "Architecture and technology",
+      "website": "https://newsletter.pragmaticengineer.com/",
+      "feedUrl": "https://newsletter.pragmaticengineer.com/feed",
+      "notes": "Engineering leadership and systems; mixed free and paid",
+      "highVolume": false,
+      "enabled": true
+    },
+    {
+      "id": "rss_49",
+      "name": "InfoQ",
+      "domain": "ARCHITECTURE",
+      "categoryLabel": "Architecture and technology",
+      "website": "https://www.infoq.com/",
+      "feedUrl": "https://feed.infoq.com/",
+      "notes": "Architecture and engineering news",
+      "highVolume": false,
+      "enabled": true
+    },
+    {
+      "id": "rss_51",
+      "name": "Cloudflare Blog",
+      "domain": "ARCHITECTURE",
+      "categoryLabel": "Architecture and technology",
+      "website": "https://blog.cloudflare.com/",
+      "feedUrl": "https://blog.cloudflare.com/rss/",
+      "notes": "Distributed systems networking security",
+      "highVolume": false,
+      "enabled": true
+    },
+    {
+      "id": "rss_52",
+      "name": "Kubernetes Blog",
+      "domain": "ARCHITECTURE",
+      "categoryLabel": "Architecture and technology",
+      "website": "https://kubernetes.io/blog/",
+      "feedUrl": "https://kubernetes.io/feed.xml",
+      "notes": "Cloud-native operations",
+      "highVolume": false,
+      "enabled": true
+    },
+    {
+      "id": "rss_53",
+      "name": "CNCF Blog",
+      "domain": "ARCHITECTURE",
+      "categoryLabel": "Architecture and technology",
+      "website": "https://www.cncf.io/blog/",
+      "feedUrl": "https://www.cncf.io/feed/",
+      "notes": "Cloud-native ecosystem",
+      "highVolume": false,
+      "enabled": true
+    },
+    {
+      "id": "rss_54",
+      "name": "GitHub Blog",
+      "domain": "ARCHITECTURE",
+      "categoryLabel": "Architecture and technology",
+      "website": "https://github.blog/",
+      "feedUrl": "https://github.blog/feed/",
+      "notes": "Developer platform AI and engineering",
+      "highVolume": false,
+      "enabled": true
+    },
+    {
+      "id": "rss_55",
+      "name": "GitHub Engineering",
+      "domain": "ARCHITECTURE",
+      "categoryLabel": "Architecture and technology",
+      "website": "https://github.blog/engineering/",
+      "feedUrl": "https://github.blog/engineering/feed/",
+      "notes": "Engineering-specific GitHub content",
+      "highVolume": false,
+      "enabled": true
+    },
+    {
+      "id": "rss_56",
+      "name": "AWS Architecture Blog",
+      "domain": "ARCHITECTURE",
+      "categoryLabel": "Architecture and technology",
+      "website": "https://aws.amazon.com/blogs/architecture/",
+      "feedUrl": "https://aws.amazon.com/blogs/architecture/feed/",
+      "notes": "Cross-cloud architectural perspective",
+      "highVolume": false,
+      "enabled": true
+    },
+    {
+      "id": "rss_57",
+      "name": "Google Cloud Blog",
+      "domain": "ARCHITECTURE",
+      "categoryLabel": "Architecture and technology",
+      "website": "https://cloud.google.com/blog",
+      "feedUrl": "https://cloudblog.withgoogle.com/rss/",
+      "notes": "Cross-cloud perspective",
+      "highVolume": false,
+      "enabled": true
+    },
+    {
+      "id": "rss_58",
+      "name": "Julia Evans",
+      "domain": "ARCHITECTURE",
+      "categoryLabel": "Architecture and technology",
+      "website": "https://jvns.ca/",
+      "feedUrl": "https://jvns.ca/atom.xml",
+      "notes": "Linux networking and practical systems explanations",
+      "highVolume": false,
+      "enabled": true
+    },
+    {
+      "id": "rss_59",
+      "name": "Brendan Gregg",
+      "domain": "ARCHITECTURE",
+      "categoryLabel": "Architecture and technology",
+      "website": "https://www.brendangregg.com/blog/",
+      "feedUrl": "https://www.brendangregg.com/blog/rss.xml",
+      "notes": "Performance engineering",
+      "highVolume": false,
+      "enabled": true
+    },
+    {
+      "id": "rss_60",
+      "name": "ByteByteGo",
+      "domain": "ARCHITECTURE",
+      "categoryLabel": "Architecture and technology",
+      "website": "https://blog.bytebytego.com/",
+      "feedUrl": "https://blog.bytebytego.com/feed",
+      "notes": "System-design explainers; mixed free and paid",
+      "highVolume": false,
+      "enabled": true
+    },
+    {
+      "id": "rss_61",
+      "name": "High Scalability",
+      "domain": "ARCHITECTURE",
+      "categoryLabel": "Architecture and technology",
+      "website": "https://highscalability.com/",
+      "feedUrl": "https://highscalability.com/rss/",
+      "notes": "Scalable systems case studies",
+      "highVolume": false,
+      "enabled": true
+    },
+    {
+      "id": "rss_68",
+      "name": "SeekersGuidance",
+      "domain": "ISLAM",
+      "categoryLabel": "Islam and learning",
+      "website": "https://seekersguidance.org/",
+      "feedUrl": "https://seekersguidance.org/feed/",
+      "notes": "Traditional Sunni courses law theology and spirituality",
+      "highVolume": false,
+      "enabled": true
+    },
+    {
+      "id": "rss_70",
+      "name": "Cambridge Muslim College",
+      "domain": "ISLAM",
+      "categoryLabel": "Islam and learning",
+      "website": "https://www.cambridgemuslimcollege.ac.uk/",
+      "feedUrl": "https://www.cambridgemuslimcollege.ac.uk/feed/",
+      "notes": "Islamic scholarship theology and modern context",
+      "highVolume": false,
+      "enabled": true
+    },
+    {
+      "id": "rss_76",
+      "name": "Dar al-Mustafa / Muwasala",
+      "domain": "ISLAM",
+      "categoryLabel": "Islam and learning",
+      "website": "https://muwasala.org/",
+      "feedUrl": "https://muwasala.org/feed/",
+      "notes": "Ba Alawi Sunni devotional teaching",
+      "highVolume": false,
+      "enabled": true
+    },
+    {
+      "id": "rss_79",
+      "name": "Ismaili Gnosis",
+      "domain": "ISLAM",
+      "categoryLabel": "Islam and learning",
+      "website": "https://ismailignosis.com/",
+      "feedUrl": "https://ismailignosis.com/feed/",
+      "notes": "Ismaili theological perspective",
+      "highVolume": false,
+      "enabled": true
+    },
+    {
+      "id": "rss_80",
+      "name": "MuslimMatters",
+      "domain": "ISLAM",
+      "categoryLabel": "Islam and learning",
+      "website": "https://muslimmatters.org/",
+      "feedUrl": "https://muslimmatters.org/feed/",
+      "notes": "Community essays; authors and positions vary",
+      "highVolume": false,
+      "enabled": true
+    },
+    {
+      "id": "rss_81",
+      "name": "The Muslim Vibe",
+      "domain": "ISLAM",
+      "categoryLabel": "Islam and learning",
+      "website": "https://themuslimvibe.com/",
+      "feedUrl": "https://themuslimvibe.com/feed",
+      "notes": "Muslim culture and opinion; authors and positions vary",
+      "highVolume": false,
+      "enabled": true
+    },
+    {
+      "id": "rss_82",
+      "name": "Traversing Tradition",
+      "domain": "ISLAM",
+      "categoryLabel": "Islam and learning",
+      "website": "https://traversingtradition.com/",
+      "feedUrl": "https://traversingtradition.com/feed/",
+      "notes": "Muslim intellectual essays on modernity culture and ethics",
+      "highVolume": false,
+      "enabled": true
+    },
+    {
+      "id": "rss_83",
+      "name": "Sapience Institute",
+      "domain": "ISLAM",
+      "categoryLabel": "Islam and learning",
+      "website": "https://www.sapienceinstitute.org/",
+      "feedUrl": "https://www.sapienceinstitute.org/feed/",
+      "notes": "Islamic philosophy and apologetics",
+      "highVolume": false,
+      "enabled": true
+    },
+    {
+      "id": "rss_86",
+      "name": "Muhyiddin Ibn Arabi Society",
+      "domain": "SUFISM",
+      "categoryLabel": "Sufism and spirituality",
+      "website": "https://ibnarabisociety.org/",
+      "feedUrl": "https://ibnarabisociety.org/feed/",
+      "notes": "Ibn Arabi research translations and events",
+      "highVolume": false,
+      "enabled": true
+    },
+    {
+      "id": "rss_88",
+      "name": "The Threshold Society",
+      "domain": "SUFISM",
+      "categoryLabel": "Sufism and spirituality",
+      "website": "https://sufism.org/",
+      "feedUrl": "https://sufism.org/feed/",
+      "notes": "Mevlevi-inspired community; Rumi and Kabir Helminski",
+      "highVolume": false,
+      "enabled": true
+    },
+    {
+      "id": "rss_91",
+      "name": "Sufinama Blog",
+      "domain": "SUFISM",
+      "categoryLabel": "Sufism and spirituality",
+      "website": "https://blog.sufinama.org/",
+      "feedUrl": "https://blog.sufinama.org/feed/",
+      "notes": "Sufi literary essays",
+      "highVolume": false,
+      "enabled": true
+    },
+    {
+      "id": "rss_94",
+      "name": "eShaykh - Sufism",
+      "domain": "SUFISM",
+      "categoryLabel": "Sufism and spirituality",
+      "website": "https://eshaykh.com/category/sufism/",
+      "feedUrl": "https://eshaykh.com/category/sufism/feed/",
+      "notes": "Naqshbandi-Haqqani Q&A; lineage-specific guidance",
+      "highVolume": false,
+      "enabled": true
+    },
+    {
+      "id": "rss_95",
+      "name": "Shadhiliyya Sufi Communities",
+      "domain": "SUFISM",
+      "categoryLabel": "Sufism and spirituality",
+      "website": "https://suficommunities.org/",
+      "feedUrl": "https://suficommunities.org/feed/",
+      "notes": "Community-specific Shadhili perspective",
+      "highVolume": false,
+      "enabled": true
+    },
+    {
+      "id": "rss_96",
+      "name": "Sufi Path of Love",
+      "domain": "SUFISM",
+      "categoryLabel": "Sufism and spirituality",
+      "website": "https://sufipathoflove.com/",
+      "feedUrl": "https://sufipathoflove.com/feed/",
+      "notes": "Devotional community blog",
+      "highVolume": false,
+      "enabled": true
+    },
+    {
+      "id": "rss_97",
+      "name": "Louay Fatoohi",
+      "domain": "SUFISM",
+      "categoryLabel": "Sufism and spirituality",
+      "website": "https://www.louayfatoohi.com/",
+      "feedUrl": "https://www.louayfatoohi.com/feed/",
+      "notes": "Quranic studies and Sufism; individual author",
+      "highVolume": false,
+      "enabled": true
+    },
+    {
+      "id": "rss_99",
+      "name": "Inayatiyya",
+      "domain": "SUFISM",
+      "categoryLabel": "Sufism and spirituality",
+      "website": "https://inayatiyya.org/",
+      "feedUrl": "https://inayatiyya.org/feed/",
+      "notes": "Universalist Inayati tradition; distinct from classical Sunni curricula",
+      "highVolume": false,
+      "enabled": true
+    },
+    {
+      "id": "rss_116",
+      "name": "Maydan",
+      "domain": "ISLAM",
+      "categoryLabel": "Islamic studies and digital libraries",
+      "website": "https://themaydan.com/",
+      "feedUrl": "https://themaydan.com/feed/",
+      "notes": "Academic Islamic studies and public scholarship",
+      "highVolume": false,
+      "enabled": true
+    },
+    {
+      "id": "rss_117",
+      "name": "Islamic Law Blog",
+      "domain": "ISLAM",
+      "categoryLabel": "Islamic studies and digital libraries",
+      "website": "https://islamiclaw.blog/",
+      "feedUrl": "https://islamiclaw.blog/feed/",
+      "notes": "Harvard-affiliated Islamic law scholarship",
+      "highVolume": false,
+      "enabled": true
+    },
+    {
+      "id": "rss_139",
+      "name": "Standard Ebooks new releases",
+      "domain": "BOOKS",
+      "categoryLabel": "Book release feeds",
+      "website": "https://standardebooks.org/",
+      "feedUrl": "https://standardebooks.org/feeds/atom/new-releases",
+      "notes": "Public Atom feed; not an OPDS acquisition feed",
+      "highVolume": false,
+      "enabled": true
+    }
+  ],
+  "opdsCatalogs": [
+    {
+      "id": "opds_127",
+      "name": "Project Gutenberg",
+      "website": "https://www.gutenberg.org/",
+      "url": "https://www.gutenberg.org/ebooks/search.opds/",
+      "protocol": "OPDS1",
+      "notes": "OPDS 1; public-domain status depends on jurisdiction",
+      "requiresAuth": false,
+      "enabled": true
+    },
+    {
+      "id": "opds_128",
+      "name": "OpenEdition",
+      "website": "https://books.openedition.org/",
+      "url": "https://opds.openedition.org/",
+      "protocol": "OPDS1",
+      "notes": "OPDS 1 root parsed; humanities and Islamic studies; acquisition links not confirmed on sampled branch; downloads may require institution",
+      "requiresAuth": false,
+      "enabled": true
+    },
+    {
+      "id": "opds_129",
+      "name": "Gallica - BnF",
+      "website": "https://gallica.bnf.fr/",
+      "url": "https://gallica.bnf.fr/opds",
+      "protocol": "OPDS1",
+      "notes": "OPDS; French national-library collections; selected EPUB holdings",
+      "requiresAuth": false,
+      "enabled": true
+    },
+    {
+      "id": "opds_130",
+      "name": "Ebooks libres et gratuits",
+      "website": "https://www.ebooksgratuits.com/",
+      "url": "https://www.ebooksgratuits.com/opds/",
+      "protocol": "OPDS1",
+      "notes": "OPDS; French public-domain books",
+      "requiresAuth": false,
+      "enabled": true
+    },
+    {
+      "id": "opds_131",
+      "name": "Standard Ebooks",
+      "website": "https://standardebooks.org/feeds",
+      "url": "https://standardebooks.org/feeds/opds",
+      "protocol": "OPDS1",
+      "notes": "OPDS; authentication benefit for patrons and qualifying contributors; not an unrestricted public feed",
+      "requiresAuth": true,
+      "enabled": true
+    },
+    {
+      "id": "opds_132",
+      "name": "textos.info",
+      "website": "https://www.textos.info/",
+      "url": "https://textos.info/opds",
+      "protocol": "OPDS1",
+      "notes": "Spanish literature",
+      "requiresAuth": false,
+      "enabled": true
+    },
+    {
+      "id": "opds_133",
+      "name": "Wolne Lektury",
+      "website": "https://wolnelektury.pl/",
+      "url": "https://wolnelektury.pl/opds/",
+      "protocol": "OPDS1",
+      "notes": "OPDS XML root parsed; sampled child returned HTTP 401; Polish literature",
+      "requiresAuth": false,
+      "enabled": true
+    },
+    {
+      "id": "opds_134",
+      "name": "Open Library OPDS 2",
+      "website": "https://openlibrary.org/",
+      "url": "https://openlibrary.org/opds",
+      "protocol": "OPDS2",
+      "notes": "OPDS 2 JSON; borrowing and account restrictions may apply",
+      "requiresAuth": false,
+      "enabled": true
+    },
+    {
+      "id": "opds_135",
+      "name": "Tatsu-zine",
+      "website": "https://tatsu-zine.com/",
+      "url": "https://tatsu-zine.com/catalogs.opds",
+      "protocol": "OPDS1",
+      "notes": "Japanese technical publisher; commercial books",
+      "requiresAuth": false,
+      "enabled": true
+    },
+    {
+      "id": "opds_136",
+      "name": "Gihyo Digital Publishing",
+      "website": "https://gihyo.jp/dp",
+      "url": "https://gihyo.jp/dp/catalogs.opds",
+      "protocol": "OPDS1",
+      "notes": "OPDS root parsed but sampled child had malformed XML; Japanese technical publisher; commercial books",
+      "requiresAuth": false,
+      "enabled": true
+    },
+    {
+      "id": "opds_137",
+      "name": "O'Reilly Japan",
+      "website": "https://www.oreilly.co.jp/",
+      "url": "https://www.oreilly.co.jp/ebook/catalogs.opds",
+      "protocol": "OPDS1",
+      "notes": "Japanese technology books; commercial catalog",
+      "requiresAuth": false,
+      "enabled": true
+    },
+    {
+      "id": "opds_138",
+      "name": "bokselskap.no",
+      "website": "https://www.bokselskap.no/",
+      "url": "https://www.bokselskap.no/wp-content/themes/bokselskap/tekster/opds/root.xml",
+      "protocol": "OPDS1",
+      "notes": "Norwegian literary heritage",
+      "requiresAuth": false,
+      "enabled": true
+    }
+  ],
+  "webPortals": [
+    {
+      "id": "web_10",
+      "name": "Microsoft Engineering: ISE",
+      "domain": "MS_AZURE",
+      "categoryLabel": "Microsoft and Azure",
+      "url": "https://devblogs.microsoft.com/ise/",
+      "notes": "Real-world customer engineering; no working feed verified"
+    },
+    {
+      "id": "web_12",
+      "name": "Azure Architecture Center",
+      "domain": "MS_AZURE",
+      "categoryLabel": "Microsoft and Azure",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/",
+      "notes": "Reference architectures and design patterns"
+    },
+    {
+      "id": "web_13",
+      "name": "Azure AI documentation",
+      "domain": "MS_AZURE",
+      "categoryLabel": "Microsoft and Azure",
+      "url": "https://learn.microsoft.com/en-us/azure/ai-services/",
+      "notes": "AI service documentation"
+    },
+    {
+      "id": "web_14",
+      "name": "Azure Well-Architected Framework",
+      "domain": "MS_AZURE",
+      "categoryLabel": "Microsoft and Azure",
+      "url": "https://learn.microsoft.com/en-us/azure/well-architected/",
+      "notes": "Reliability security costs operations performance"
+    },
+    {
+      "id": "web_15",
+      "name": "Cloud Adoption Framework",
+      "domain": "MS_AZURE",
+      "categoryLabel": "Microsoft and Azure",
+      "url": "https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/",
+      "notes": "Enterprise cloud strategy and landing zones"
+    },
+    {
+      "id": "web_16",
+      "name": "Azure AI Foundry documentation",
+      "domain": "MS_AZURE",
+      "categoryLabel": "Microsoft and Azure",
+      "url": "https://learn.microsoft.com/en-us/azure/ai-foundry/",
+      "notes": "Platform documentation; URL may redirect after rebranding"
+    },
+    {
+      "id": "web_17",
+      "name": "Microsoft Responsible AI",
+      "domain": "MS_AZURE",
+      "categoryLabel": "Microsoft and Azure",
+      "url": "https://www.microsoft.com/en-us/ai/responsible-ai",
+      "notes": "Governance and responsible AI"
+    },
+    {
+      "id": "web_18",
+      "name": "Azure AI Search documentation",
+      "domain": "MS_AZURE",
+      "categoryLabel": "Microsoft and Azure",
+      "url": "https://learn.microsoft.com/en-us/azure/search/",
+      "notes": "Retrieval and enterprise search"
+    },
+    {
+      "id": "web_26",
+      "name": "The Batch - DeepLearning.AI",
+      "domain": "AI_RESEARCH",
+      "categoryLabel": "AI engineering and research",
+      "url": "https://www.deeplearning.ai/the-batch/",
+      "notes": "Research and industry digest"
+    },
+    {
+      "id": "web_28",
+      "name": "Anthropic Engineering",
+      "domain": "AI_RESEARCH",
+      "categoryLabel": "AI engineering and research",
+      "url": "https://www.anthropic.com/engineering",
+      "notes": "Official engineering articles; no official RSS assumed"
+    },
+    {
+      "id": "web_29",
+      "name": "Anthropic Research",
+      "domain": "AI_RESEARCH",
+      "categoryLabel": "AI engineering and research",
+      "url": "https://www.anthropic.com/research",
+      "notes": "Official research; no official RSS assumed"
+    },
+    {
+      "id": "web_31",
+      "name": "Google DeepMind",
+      "domain": "AI_RESEARCH",
+      "categoryLabel": "AI engineering and research",
+      "url": "https://deepmind.google/discover/blog/",
+      "notes": "Official research and announcements; candidate RSS URL returned HTML"
+    },
+    {
+      "id": "web_33",
+      "name": "Stanford HAI",
+      "domain": "AI_RESEARCH",
+      "categoryLabel": "AI engineering and research",
+      "url": "https://hai.stanford.edu/news",
+      "notes": "Human-centered AI research and policy"
+    },
+    {
+      "id": "web_34",
+      "name": "Stanford CRFM",
+      "domain": "AI_RESEARCH",
+      "categoryLabel": "AI engineering and research",
+      "url": "https://crfm.stanford.edu/",
+      "notes": "Foundation-model research and evaluation"
+    },
+    {
+      "id": "web_40",
+      "name": "LangChain Blog",
+      "domain": "AI_RESEARCH",
+      "categoryLabel": "AI engineering and research",
+      "url": "https://blog.langchain.com/",
+      "notes": "Agents workflows and evaluation; candidate RSS URL returned HTML"
+    },
+    {
+      "id": "web_41",
+      "name": "LlamaIndex Blog",
+      "domain": "AI_RESEARCH",
+      "categoryLabel": "AI engineering and research",
+      "url": "https://www.llamaindex.ai/blog",
+      "notes": "RAG and agent data workflows; vendor perspective"
+    },
+    {
+      "id": "web_42",
+      "name": "Full Stack Deep Learning",
+      "domain": "AI_RESEARCH",
+      "categoryLabel": "AI engineering and research",
+      "url": "https://fullstackdeeplearning.com/",
+      "notes": "Production AI courses"
+    },
+    {
+      "id": "web_43",
+      "name": "Made With ML",
+      "domain": "AI_RESEARCH",
+      "categoryLabel": "AI engineering and research",
+      "url": "https://madewithml.com/",
+      "notes": "MLOps and production learning materials"
+    },
+    {
+      "id": "web_44",
+      "name": "Model Context Protocol",
+      "domain": "AI_RESEARCH",
+      "categoryLabel": "AI engineering and research",
+      "url": "https://modelcontextprotocol.io/",
+      "notes": "MCP specification and implementation documentation"
+    },
+    {
+      "id": "web_45",
+      "name": "Microsoft AI Agents for Beginners",
+      "domain": "AI_RESEARCH",
+      "categoryLabel": "AI engineering and research",
+      "url": "https://github.com/microsoft/ai-agents-for-beginners",
+      "notes": "Hands-on learning repository"
+    },
+    {
+      "id": "web_46",
+      "name": "Microsoft Generative AI for Beginners",
+      "domain": "AI_RESEARCH",
+      "categoryLabel": "AI engineering and research",
+      "url": "https://github.com/microsoft/generative-ai-for-beginners",
+      "notes": "Learning repository"
+    },
+    {
+      "id": "web_50",
+      "name": "ACM Queue",
+      "domain": "ARCHITECTURE",
+      "categoryLabel": "Architecture and technology",
+      "url": "https://queue.acm.org/",
+      "notes": "Systems engineering essays; old feed endpoint returned HTTP 410"
+    },
+    {
+      "id": "web_62",
+      "name": "Quran.com",
+      "domain": "ISLAM",
+      "categoryLabel": "Islam and learning",
+      "url": "https://quran.com/",
+      "notes": "Quran text translations recitation and tafsir"
+    },
+    {
+      "id": "web_63",
+      "name": "Quranic Arabic Corpus",
+      "domain": "ISLAM",
+      "categoryLabel": "Islam and learning",
+      "url": "https://corpus.quran.com/",
+      "notes": "Word-level grammar and linguistic analysis"
+    },
+    {
+      "id": "web_64",
+      "name": "Tanzil",
+      "domain": "ISLAM",
+      "categoryLabel": "Islam and learning",
+      "url": "https://tanzil.net/",
+      "notes": "Quran text and reading tools; observe text license"
+    },
+    {
+      "id": "web_65",
+      "name": "Sunnah.com",
+      "domain": "ISLAM",
+      "categoryLabel": "Islam and learning",
+      "url": "https://sunnah.com/",
+      "notes": "Hadith collections; inspect grading and scholarly context"
+    },
+    {
+      "id": "web_66",
+      "name": "Dorar al-Saniyyah",
+      "domain": "ISLAM",
+      "categoryLabel": "Islam and learning",
+      "url": "https://dorar.net/",
+      "notes": "Arabic hadith and reference resources; particular scholarly orientation"
+    },
+    {
+      "id": "web_67",
+      "name": "Altafsir",
+      "domain": "ISLAM",
+      "categoryLabel": "Islam and learning",
+      "url": "https://www.altafsir.com/",
+      "notes": "Classical tafsir collection"
+    },
+    {
+      "id": "web_69",
+      "name": "Yaqeen Institute",
+      "domain": "ISLAM",
+      "categoryLabel": "Islam and learning",
+      "url": "https://yaqeeninstitute.org/",
+      "notes": "Contemporary Sunni research and educational essays"
+    },
+    {
+      "id": "web_71",
+      "name": "Zaytuna College",
+      "domain": "ISLAM",
+      "categoryLabel": "Islam and learning",
+      "url": "https://zaytuna.edu/",
+      "notes": "Traditional Islamic liberal arts"
+    },
+    {
+      "id": "web_72",
+      "name": "Renovatio",
+      "domain": "ISLAM",
+      "categoryLabel": "Islam and learning",
+      "url": "https://renovatio.zaytuna.edu/",
+      "notes": "Essays on theology philosophy ethics and modernity"
+    },
+    {
+      "id": "web_73",
+      "name": "Al-Ghazali.org",
+      "domain": "ISLAM",
+      "categoryLabel": "Islam and learning",
+      "url": "https://www.ghazali.org/",
+      "notes": "Bibliography texts and studies on al-Ghazali"
+    },
+    {
+      "id": "web_74",
+      "name": "Ghazali Children's Project",
+      "domain": "ISLAM",
+      "categoryLabel": "Islam and learning",
+      "url": "https://ghazalichildren.org/",
+      "notes": "Family-oriented spiritual education"
+    },
+    {
+      "id": "web_75",
+      "name": "Al-Maqasid",
+      "domain": "ISLAM",
+      "categoryLabel": "Islam and learning",
+      "url": "https://www.almaqasid.org/",
+      "notes": "Traditional Sunni learning and spirituality"
+    },
+    {
+      "id": "web_77",
+      "name": "Dar al-Ifta Egypt",
+      "domain": "ISLAM",
+      "categoryLabel": "Islam and learning",
+      "url": "https://www.dar-alifta.org/",
+      "notes": "Institutional Sunni fatwas; jurisdiction matters"
+    },
+    {
+      "id": "web_78",
+      "name": "Al-Islam.org",
+      "domain": "ISLAM",
+      "categoryLabel": "Islam and learning",
+      "url": "https://www.al-islam.org/",
+      "notes": "Twelver Shia library; included as a clearly labeled perspective"
+    },
+    {
+      "id": "web_84",
+      "name": "Muslim Central",
+      "domain": "ISLAM",
+      "categoryLabel": "Islam and learning",
+      "url": "https://muslimcentral.com/",
+      "notes": "Lecture and podcast directory; each speaker has a separate feed when offered"
+    },
+    {
+      "id": "web_85",
+      "name": "Quran Central",
+      "domain": "ISLAM",
+      "categoryLabel": "Islam and learning",
+      "url": "https://qurancentral.com/",
+      "notes": "Quran recitation directory"
+    },
+    {
+      "id": "web_87",
+      "name": "Ibn Arabi Society Journal",
+      "domain": "SUFISM",
+      "categoryLabel": "Sufism and spirituality",
+      "url": "https://ibnarabisociety.org/journal/",
+      "notes": "Scholarly journal; some access is membership-based"
+    },
+    {
+      "id": "web_89",
+      "name": "Dar al-Masnavi",
+      "domain": "SUFISM",
+      "categoryLabel": "Sufism and spirituality",
+      "url": "https://www.dar-al-masnavi.org/",
+      "notes": "Rumi translations and Mevlevi studies"
+    },
+    {
+      "id": "web_90",
+      "name": "Sufinama",
+      "domain": "SUFISM",
+      "categoryLabel": "Sufism and spirituality",
+      "url": "https://sufinama.org/",
+      "notes": "Sufi poetry biographies and texts; South Asian focus"
+    },
+    {
+      "id": "web_92",
+      "name": "SUFI Journal",
+      "domain": "SUFISM",
+      "categoryLabel": "Sufism and spirituality",
+      "url": "https://sufijournal.org/",
+      "notes": "Nimatullahi-associated spirituality and arts; some content paid; old RSS endpoint returned 404"
+    },
+    {
+      "id": "web_93",
+      "name": "Sufi Live",
+      "domain": "SUFISM",
+      "categoryLabel": "Sufism and spirituality",
+      "url": "https://sufilive.com/",
+      "notes": "Naqshbandi-Haqqani lectures"
+    },
+    {
+      "id": "web_98",
+      "name": "The Chishti Order",
+      "domain": "SUFISM",
+      "categoryLabel": "Sufism and spirituality",
+      "url": "https://www.chishti.org/",
+      "notes": "Community-specific Chishti teachings"
+    },
+    {
+      "id": "web_100",
+      "name": "Sufi Ruhaniat International",
+      "domain": "SUFISM",
+      "categoryLabel": "Sufism and spirituality",
+      "url": "https://www.ruhaniat.org/",
+      "notes": "Universalist Sufi tradition"
+    },
+    {
+      "id": "web_101",
+      "name": "International Association of Sufism",
+      "domain": "SUFISM",
+      "categoryLabel": "Sufism and spirituality",
+      "url": "https://ias.org/",
+      "notes": "Contemporary cross-tradition Sufi organization"
+    },
+    {
+      "id": "web_102",
+      "name": "Arabic Collections Online",
+      "domain": "ISLAM",
+      "categoryLabel": "Islamic studies and digital libraries",
+      "url": "https://dlib.nyu.edu/aco/",
+      "notes": "Digitized public-domain Arabic books; NYU-led project"
+    },
+    {
+      "id": "web_103",
+      "name": "OpenITI",
+      "domain": "ISLAM",
+      "categoryLabel": "Islamic studies and digital libraries",
+      "url": "https://openiti.org/",
+      "notes": "Machine-readable Islamicate texts; check corpus and text licenses"
+    },
+    {
+      "id": "web_104",
+      "name": "KITAB Project",
+      "domain": "ISLAM",
+      "categoryLabel": "Islamic studies and digital libraries",
+      "url": "https://kitab-project.org/",
+      "notes": "Computational study of Arabic textual transmission"
+    },
+    {
+      "id": "web_105",
+      "name": "Open Islamicate Texts Initiative GitHub",
+      "domain": "ISLAM",
+      "categoryLabel": "Islamic studies and digital libraries",
+      "url": "https://github.com/OpenITI",
+      "notes": "Datasets and tooling; useful for Arabic retrieval research"
+    },
+    {
+      "id": "web_106",
+      "name": "Shamela",
+      "domain": "ISLAM",
+      "categoryLabel": "Islamic studies and digital libraries",
+      "url": "https://shamela.ws/",
+      "notes": "Searchable Arabic Islamic texts; check editions and reuse permissions"
+    },
+    {
+      "id": "web_107",
+      "name": "Hindawi Arabic books",
+      "domain": "ISLAM",
+      "categoryLabel": "Islamic studies and digital libraries",
+      "url": "https://www.hindawi.org/books/",
+      "notes": "Arabic literature philosophy and science; inspect each book's rights"
+    },
+    {
+      "id": "web_108",
+      "name": "Qatar Digital Library",
+      "domain": "ISLAM",
+      "categoryLabel": "Islamic studies and digital libraries",
+      "url": "https://www.qdl.qa/en",
+      "notes": "Gulf history manuscripts and archives"
+    },
+    {
+      "id": "web_109",
+      "name": "FIHRIST",
+      "domain": "ISLAM",
+      "categoryLabel": "Islamic studies and digital libraries",
+      "url": "https://www.fihrist.org.uk/",
+      "notes": "Union catalogue of Islamicate manuscripts; metadata not full books"
+    },
+    {
+      "id": "web_110",
+      "name": "Al-Furqan Islamic Heritage Foundation",
+      "domain": "ISLAM",
+      "categoryLabel": "Islamic studies and digital libraries",
+      "url": "https://al-furqan.com/",
+      "notes": "Manuscript scholarship and heritage"
+    },
+    {
+      "id": "web_111",
+      "name": "British Library",
+      "domain": "ISLAM",
+      "categoryLabel": "Islamic studies and digital libraries",
+      "url": "https://www.bl.uk/",
+      "notes": "Search Islamic and Persian manuscript collections; older manuscript URLs may be unavailable"
+    },
+    {
+      "id": "web_112",
+      "name": "Islamic Manuscript Association",
+      "domain": "ISLAM",
+      "categoryLabel": "Islamic studies and digital libraries",
+      "url": "https://www.islamicmanuscript.org/",
+      "notes": "Manuscript preservation and scholarship"
+    },
+    {
+      "id": "web_113",
+      "name": "Aga Khan University Institute for Muslim Civilisations",
+      "domain": "ISLAM",
+      "categoryLabel": "Islamic studies and digital libraries",
+      "url": "https://www.aku.edu/ismc/",
+      "notes": "Academic Muslim civilisations studies"
+    },
+    {
+      "id": "web_114",
+      "name": "Institute of Ismaili Studies",
+      "domain": "ISLAM",
+      "categoryLabel": "Islamic studies and digital libraries",
+      "url": "https://www.iis.ac.uk/",
+      "notes": "Academic Islamic studies with Ismaili focus"
+    },
+    {
+      "id": "web_115",
+      "name": "Oxford Centre for Islamic Studies",
+      "domain": "ISLAM",
+      "categoryLabel": "Islamic studies and digital libraries",
+      "url": "https://www.oxcis.ac.uk/",
+      "notes": "Academic events and research"
+    },
+    {
+      "id": "web_118",
+      "name": "Jadaliyya",
+      "domain": "ISLAM",
+      "categoryLabel": "Islamic studies and digital libraries",
+      "url": "https://www.jadaliyya.com/",
+      "notes": "Middle East scholarship and commentary; editorial perspective"
+    },
+    {
+      "id": "web_119",
+      "name": "Internet Archive",
+      "domain": "ISLAM",
+      "categoryLabel": "Islamic studies and digital libraries",
+      "url": "https://archive.org/",
+      "notes": "Scanned books recordings and archives; rights and access vary"
+    },
+    {
+      "id": "web_120",
+      "name": "Open Library",
+      "domain": "ISLAM",
+      "categoryLabel": "Islamic studies and digital libraries",
+      "url": "https://openlibrary.org/",
+      "notes": "Book metadata and lending; not all books downloadable"
+    },
+    {
+      "id": "web_121",
+      "name": "DOAB",
+      "domain": "ISLAM",
+      "categoryLabel": "Islamic studies and digital libraries",
+      "url": "https://www.doabooks.org/",
+      "notes": "Directory of Open Access Books"
+    },
+    {
+      "id": "web_122",
+      "name": "OAPEN",
+      "domain": "ISLAM",
+      "categoryLabel": "Islamic studies and digital libraries",
+      "url": "https://www.oapen.org/",
+      "notes": "Open-access scholarly books; no OPDS endpoint assumed"
+    },
+    {
+      "id": "web_123",
+      "name": "OpenEdition Books",
+      "domain": "ISLAM",
+      "categoryLabel": "Islamic studies and digital libraries",
+      "url": "https://books.openedition.org/",
+      "notes": "Humanities including Islamic studies; some downloads restricted"
+    },
+    {
+      "id": "web_124",
+      "name": "Persée",
+      "domain": "ISLAM",
+      "categoryLabel": "Islamic studies and digital libraries",
+      "url": "https://www.persee.fr/",
+      "notes": "French academic archive including Islamic studies"
+    },
+    {
+      "id": "web_125",
+      "name": "Ganjoor",
+      "domain": "ISLAM",
+      "categoryLabel": "Islamic studies and digital libraries",
+      "url": "https://ganjoor.net/",
+      "notes": "Persian poetry including Rumi Hafez and Attar"
+    },
+    {
+      "id": "web_126",
+      "name": "Rekhta",
+      "domain": "ISLAM",
+      "categoryLabel": "Islamic studies and digital libraries",
+      "url": "https://www.rekhta.org/",
+      "notes": "Urdu poetry and ebooks; access and permissions vary"
+    }
+  ]
+}
