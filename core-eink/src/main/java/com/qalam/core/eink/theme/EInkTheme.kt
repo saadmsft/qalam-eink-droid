@@ -87,6 +87,14 @@ val AmiriFontFamily: FontFamily = FontFamily(
 )
 
 /**
+ * Bundled SIL-OFL Noto Nastaliq Urdu typeface for crisp Urdu Qur'an & Tafsir typography.
+ */
+val UrduNastaliqFontFamily: FontFamily = FontFamily(
+    Font(R.font.noto_nastaliq_urdu_regular, FontWeight.Normal),
+    Font(R.font.noto_nastaliq_urdu_regular, FontWeight.Bold)
+)
+
+/**
  * Zero-ripple tap indication to eliminate E-Ink gray ghost rings on Carta panels.
  */
 object NoRippleIndication : IndicationNodeFactory {

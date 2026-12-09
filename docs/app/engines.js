@@ -354,16 +354,52 @@ window.QalamEngines = (function () {
       .replace(/[^\u0621-\u064A]/g, "");
   }
 
-  function lookupArabicRoot(word, roots) {
+  function lookupArabicRoot(word, roots, allRootsBundle) {
     const norm = normalizeArabic(word);
     if (norm.length < 2) return null;
+
+    // 1. O(1) lookup against ALL 1,904 Quranic roots & 14,625 inflected surface forms!
+    const bundle = allRootsBundle || window.QALAM_ALL_ROOTS;
+    if (bundle && bundle.roots && bundle.wordIndex) {
+      const resolveIdx = (key) => {
+        const idx = bundle.wordIndex[key];
+        return typeof idx === "number" ? bundle.roots[idx] : null;
+      };
+      let hit = resolveIdx(norm);
+      if (!hit) {
+        const prefs = ["وال", "بال", "فال", "كال", "لل", "ال"];
+        for (const p of prefs) {
+          if (norm.startsWith(p) && norm.length > p.length + 1) {
+            hit = resolveIdx(norm.slice(p.length));
+            if (hit) break;
+          }
+        }
+      }
+      if (!hit && "وفبلك".includes(norm[0]) && norm.length > 3) {
+        hit = resolveIdx(norm.slice(1));
+      }
+      if (!hit) hit = resolveIdx("ال" + norm);
+      if (hit) {
+        return {
+          rootArabic: hit.r,
+          rootTranslit: hit.t,
+          occurrences: hit.c,
+          coreMeaning: hit.en || `Qur'anic Arabic Root (${hit.t})`,
+          urduMeaning: hit.ur || "",
+          derivatives: hit.d || [],
+          contemplativeNuance: hit.n || "",
+          crossRefs: hit.refs || []
+        };
+      }
+    }
+
     const cands = [norm];
     for (const pref of ["وال", "بال", "فال", "لل", "ال"]) {
       if (norm.startsWith(pref) && norm.length > pref.length + 2) cands.push(norm.slice(pref.length));
     }
     if ("وفبلك".includes(norm[0]) && norm.length > 3) cands.push(norm.slice(1));
 
-    for (const r of roots) {
+    for (const r of roots || []) {
       for (const stem of r.matchStems || []) {
         const ns = normalizeArabic(stem);
         if (cands.some((c) => c === ns || (ns.length >= 3 && c.includes(ns)))) return r;

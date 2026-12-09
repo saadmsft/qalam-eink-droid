@@ -1,15 +1,17 @@
-const CACHE_NAME = "qalam-eink-studio-v1";
+const CACHE_NAME = "qalam-eink-studio-v2";
 const ASSETS = [
   "./",
   "./index.html",
   "./styles.css",
   "./data.js",
+  "./roots-data.js",
   "./engines.js",
   "./ebook-engine.js",
   "./app.js",
   "./manifest.webmanifest",
   "./fonts/amiri_regular.ttf",
-  "./fonts/amiri_bold.ttf"
+  "./fonts/amiri_bold.ttf",
+  "./fonts/noto_nastaliq_urdu_regular.ttf"
 ];
 
 self.addEventListener("install", (e) => {

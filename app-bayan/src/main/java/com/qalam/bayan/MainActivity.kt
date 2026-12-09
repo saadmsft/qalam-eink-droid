@@ -55,10 +55,14 @@ import androidx.compose.ui.unit.sp
 import com.qalam.bayan.data.ArabicRootEntry
 import com.qalam.bayan.data.ClassicalAnthology
 import com.qalam.bayan.data.ClassicalWork
+import com.qalam.bayan.data.QuranApiClient
 import com.qalam.bayan.data.RootWeaveLexicon
 import com.qalam.bayan.data.SurahMeta
 import com.qalam.bayan.data.TafsirEdition
+import com.qalam.bayan.data.UrduTranslationEdition
 import com.qalam.bayan.data.VerseItem
+import com.qalam.bayan.data.WordGloss
+import com.qalam.bayan.ui.BayanPaperMode
 import com.qalam.bayan.ui.BayanTab
 import com.qalam.bayan.ui.BayanUiState
 import com.qalam.bayan.ui.BayanViewModel
@@ -77,6 +81,7 @@ import com.qalam.core.eink.hardware.HardwarePageAction
 import com.qalam.core.eink.theme.AmiriFontFamily
 import com.qalam.core.eink.theme.LocalEInkColors
 import com.qalam.core.eink.theme.QalamEInkTheme
+import com.qalam.core.eink.theme.UrduNastaliqFontFamily
 import kotlinx.coroutines.flow.SharedFlow
 
 class MainActivity : ComponentActivity() {
@@ -100,7 +105,10 @@ class MainActivity : ComponentActivity() {
         setContent {
             val state by viewModel.uiState.collectAsState()
 
-            QalamEInkTheme(darkInk = state.darkInk) {
+            QalamEInkTheme(
+                darkInk = state.paperMode == BayanPaperMode.OBSIDIAN,
+                warmAmber = state.paperMode == BayanPaperMode.WARM
+            ) {
                 Box(
                     modifier = Modifier
                         .fillMaxSize()
@@ -113,19 +121,26 @@ class MainActivity : ComponentActivity() {
                             SurahInterlinearReader(
                                 surah = state.openedSurah!!,
                                 verses = state.surahVerses,
+                                initialAyah = state.initialVerseNumber,
                                 isLoading = state.isLoadingSurah,
+                                urduEdition = state.urduEdition,
                                 tafsirEdition = state.tafsirEdition,
-                                showTranslation = state.showTranslation,
+                                showUrdu = state.showUrdu,
+                                showEnglish = state.showEnglish,
                                 showTafsir = state.showTafsir,
                                 inspectedWord = state.inspectedWord,
+                                inspectedGloss = state.inspectedGloss,
                                 inspectedRoot = state.inspectedRoot,
                                 hardwareEvents = viewModel.hardwareEvents,
                                 onBack = { viewModel.closeReader() },
+                                onSelectUrduEdition = { viewModel.selectUrduEdition(it) },
                                 onSelectTafsir = { viewModel.selectTafsirEdition(it) },
-                                onToggleTranslation = { viewModel.toggleTranslation() },
+                                onToggleUrdu = { viewModel.toggleUrdu() },
+                                onToggleEnglish = { viewModel.toggleEnglish() },
                                 onToggleTafsir = { viewModel.toggleTafsir() },
-                                onTapWord = { viewModel.inspectArabicWord(it) },
+                                onTapWord = { w, g -> viewModel.inspectArabicWord(w, g) },
                                 onClearWord = { viewModel.clearInspectedWord() },
+                                onJumpRef = { ref -> viewModel.jumpToVerseRef(ref) },
                                 onSaveNote = { v, note -> viewModel.saveTadabburNote(v, note) },
                                 onCleanInk = { viewModel.triggerCleanInkFlash() },
                                 onTextFocus = { viewModel.setTextInputActive(it) }
@@ -139,8 +154,9 @@ class MainActivity : ComponentActivity() {
                                 inspectedWord = state.inspectedWord,
                                 inspectedRoot = state.inspectedRoot,
                                 onBack = { viewModel.closeReader() },
-                                onTapWord = { viewModel.inspectArabicWord(it) },
+                                onTapWord = { viewModel.inspectArabicWord(it, null) },
                                 onClearWord = { viewModel.clearInspectedWord() },
+                                onJumpRef = { ref -> viewModel.jumpToVerseRef(ref) },
                                 onCleanInk = { viewModel.triggerCleanInkFlash() }
                             )
                         }
@@ -151,11 +167,12 @@ class MainActivity : ComponentActivity() {
                                 hardwareEvents = viewModel.hardwareEvents,
                                 onSelectTab = { viewModel.selectTab(it) },
                                 onOpenSurah = { viewModel.openSurah(it) },
+                                onJumpRef = { viewModel.jumpToVerseRef(it) },
                                 onOpenWork = { viewModel.openWork(it) },
                                 onImportLocalFile = {
                                     localFilePicker.launch(arrayOf("text/plain", "text/markdown", "*/*"))
                                 },
-                                onToggleDarkInk = { viewModel.toggleDarkInk() },
+                                onCyclePaper = { viewModel.cyclePaperMode() },
                                 onCleanInk = { viewModel.triggerCleanInkFlash() },
                                 onTextFocus = { viewModel.setTextInputActive(it) }
                             )
@@ -197,14 +214,16 @@ private fun BayanHomeShell(
     hardwareEvents: SharedFlow<HardwarePageAction>,
     onSelectTab: (BayanTab) -> Unit,
     onOpenSurah: (SurahMeta) -> Unit,
+    onJumpRef: (String) -> Unit,
     onOpenWork: (ClassicalWork) -> Unit,
     onImportLocalFile: () -> Unit,
-    onToggleDarkInk: () -> Unit,
+    onCyclePaper: () -> Unit,
     onCleanInk: () -> Unit,
     onTextFocus: (Boolean) -> Unit
 ) {
     val c = LocalEInkColors.current
     var searchQuery by remember(state.activeTab) { mutableStateOf("") }
+    var onlyEnrichedRoots by remember { mutableStateOf(false) }
     var currentPage by remember(state.activeTab) { mutableIntStateOf(0) }
 
     val filteredSurahs = remember(searchQuery) {
@@ -217,12 +236,15 @@ private fun BayanHomeShell(
                 it.arabicName.contains(q)
         }
     }
-    val filteredRoots = remember(searchQuery) { RootWeaveLexicon.search(searchQuery) }
+
+    val filteredRoots = remember(searchQuery, onlyEnrichedRoots, state.totalRootsCount) {
+        RootWeaveLexicon.search(searchQuery, onlyEnriched = onlyEnrichedRoots)
+    }
 
     val pageSize = when (state.activeTab) {
         BayanTab.QURAN -> 8
         BayanTab.CLASSICS -> 4
-        BayanTab.ROOTS -> 5
+        BayanTab.ROOTS -> 6
         BayanTab.TADABBUR -> 4
     }
     val totalCount = when (state.activeTab) {
@@ -255,28 +277,28 @@ private fun BayanHomeShell(
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
+            Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.weight(1f)) {
                 BayanEmblem()
                 Spacer(Modifier.width(10.dp))
                 Column {
                     Text(
-                        text = "BAYAN // ROOT-WEAVE & TEXTS",
+                        text = "BAYAN // QUR'AN · اردو · ROOTS",
                         fontFamily = FontFamily.Monospace,
                         fontWeight = FontWeight.ExtraBold,
-                        fontSize = 14.sp,
-                        letterSpacing = 1.sp,
+                        fontSize = 13.5.sp,
+                        letterSpacing = 0.8.sp,
                         color = c.ink
                     )
                     Text(
-                        text = "${state.cachedSurahs.size}/114 SURAHS OFFLINE · ${RootWeaveLexicon.entries.size} ROOTS",
+                        text = "${state.cachedSurahs.size}/114 SURAHS · ${state.totalRootsCount} ROOTS · ${state.totalIndexedWords} WORDS",
                         fontFamily = FontFamily.Monospace,
-                        fontSize = 10.sp,
+                        fontSize = 9.5.sp,
                         color = c.inkMuted
                     )
                 }
             }
             Row(horizontalArrangement = Arrangement.spacedBy(5.dp)) {
-                EInkButton(text = if (state.darkInk) "PAPER" else "DARK", onClick = onToggleDarkInk, compact = true)
+                EInkButton(text = state.paperMode.label, onClick = onCyclePaper, compact = true)
                 EInkButton(text = "◈", onClick = onCleanInk, compact = true)
             }
         }
@@ -363,7 +385,7 @@ private fun BayanHomeShell(
                                     color = c.ink
                                 )
                                 Text(
-                                    text = if (isCached) "OFFLINE" else "TAP TO FETCH",
+                                    text = if (isCached) "UR + EN OFFLINE" else "TAP TO FETCH",
                                     fontFamily = FontFamily.Monospace,
                                     fontSize = 9.sp,
                                     color = c.inkMuted
@@ -427,13 +449,41 @@ private fun BayanHomeShell(
                             searchQuery = it
                             currentPage = 0
                         },
-                        placeholder = "SEARCH ARABIC ROOTS (E.G. QALB, ILM, RAHM, قلب)...",
+                        placeholder = "SEARCH ALL ${state.totalRootsCount} ROOTS (ق-ل-ب, رحم, اردو, QALB)...",
                         onTextInputFocus = onTextFocus
                     )
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(6.dp)
+                    ) {
+                        EInkChip(
+                            text = "ALL ROOTS (${state.totalRootsCount})",
+                            selected = !onlyEnrichedRoots,
+                            onClick = {
+                                onlyEnrichedRoots = false
+                                currentPage = 0
+                            },
+                            modifier = Modifier.weight(1f)
+                        )
+                        EInkChip(
+                            text = "URDU + EN CORE",
+                            selected = onlyEnrichedRoots,
+                            onClick = {
+                                onlyEnrichedRoots = true
+                                currentPage = 0
+                            },
+                            modifier = Modifier.weight(1f)
+                        )
+                    }
+
                     val from = (currentPage * pageSize).coerceAtMost(filteredRoots.size)
                     val to = (from + pageSize).coerceAtMost(filteredRoots.size)
-                    filteredRoots.subList(from, to).forEach { root ->
-                        RootEntryCard(root)
+                    if (from >= to) {
+                        EmptyStateBox("NO ROOTS MATCHED", "Try Arabic letters (e.g. رحم), transliteration (r-h-m), or Urdu/English meaning.")
+                    } else {
+                        filteredRoots.subList(from, to).forEach { root ->
+                            RootEntryCard(root = root, onJumpRef = onJumpRef)
+                        }
                     }
                 }
 
@@ -441,7 +491,7 @@ private fun BayanHomeShell(
                     if (state.annotatedVerses.isEmpty()) {
                         EmptyStateBox(
                             title = "NO TADABBUR NOTES YET",
-                            subtitle = "Open any Surah, tap [✎ NOTE] on a verse, and your reflection will be archived here and exported to Documents/QalamVault/tadabbur/."
+                            subtitle = "Open any Surah, tap [✎ TADABBUR] on a verse, and your reflection will be archived here and exported to Documents/QalamVault/tadabbur/."
                         )
                     } else {
                         val from = (currentPage * pageSize).coerceAtMost(state.annotatedVerses.size)
@@ -460,6 +510,21 @@ private fun BayanHomeShell(
                                     ),
                                     modifier = Modifier.fillMaxWidth()
                                 )
+                                if (v.urduTranslation.isNotBlank()) {
+                                    Spacer(Modifier.height(4.dp))
+                                    Text(
+                                        text = v.urduTranslation,
+                                        style = TextStyle(
+                                            fontFamily = UrduNastaliqFontFamily,
+                                            fontSize = 15.sp,
+                                            lineHeight = 30.sp,
+                                            color = c.inkSecondary,
+                                            textAlign = TextAlign.End,
+                                            textDirection = TextDirection.Rtl
+                                        ),
+                                        modifier = Modifier.fillMaxWidth()
+                                    )
+                                }
                                 Spacer(Modifier.height(4.dp))
                                 Text(
                                     text = v.tadabburNote,
@@ -513,26 +578,36 @@ private fun BayanHomeShell(
 private fun SurahInterlinearReader(
     surah: SurahMeta,
     verses: List<VerseItem>,
+    initialAyah: Int,
     isLoading: Boolean,
+    urduEdition: UrduTranslationEdition,
     tafsirEdition: TafsirEdition,
-    showTranslation: Boolean,
+    showUrdu: Boolean,
+    showEnglish: Boolean,
     showTafsir: Boolean,
     inspectedWord: String,
+    inspectedGloss: WordGloss?,
     inspectedRoot: ArabicRootEntry?,
     hardwareEvents: SharedFlow<HardwarePageAction>,
     onBack: () -> Unit,
+    onSelectUrduEdition: (UrduTranslationEdition) -> Unit,
     onSelectTafsir: (TafsirEdition) -> Unit,
-    onToggleTranslation: () -> Unit,
+    onToggleUrdu: () -> Unit,
+    onToggleEnglish: () -> Unit,
     onToggleTafsir: () -> Unit,
-    onTapWord: (String) -> Unit,
+    onTapWord: (String, WordGloss?) -> Unit,
     onClearWord: () -> Unit,
+    onJumpRef: (String) -> Unit,
     onSaveNote: (VerseItem, String) -> Unit,
     onCleanInk: () -> Unit,
     onTextFocus: (Boolean) -> Unit
 ) {
     val c = LocalEInkColors.current
-    val versesPerPage = 3
-    var currentPage by remember(surah.number) { mutableIntStateOf(0) }
+    val versesPerPage = 2
+    var currentPage by remember(surah.number, initialAyah) {
+        mutableIntStateOf(((initialAyah - 1).coerceAtLeast(0)) / versesPerPage)
+    }
+    var showEditionsBar by remember { mutableStateOf(false) }
     var editingNoteFor by remember { mutableStateOf<VerseItem?>(null) }
     var noteDraft by remember { mutableStateOf("") }
 
@@ -559,102 +634,90 @@ private fun SurahInterlinearReader(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 10.dp, vertical = 8.dp),
+                .padding(horizontal = 8.dp, vertical = 8.dp),
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                EInkButton(text = "◂ BACK", onClick = onBack, compact = true)
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.dp)) {
+                EInkButton(text = "◂", onClick = onBack, compact = true)
                 Text(
                     text = "${surah.number}. ${surah.englishName.uppercase()}",
                     fontFamily = FontFamily.Monospace,
                     fontWeight = FontWeight.Bold,
-                    fontSize = 12.sp,
+                    fontSize = 11.5.sp,
                     color = c.ink
                 )
             }
             Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                EInkButton(text = "EN", onClick = onToggleTranslation, inverted = showTranslation, compact = true)
+                EInkButton(text = "اردو", onClick = onToggleUrdu, inverted = showUrdu, compact = true)
+                EInkButton(text = "EN", onClick = onToggleEnglish, inverted = showEnglish, compact = true)
                 EInkButton(text = "TAFSIR", onClick = onToggleTafsir, inverted = showTafsir, compact = true)
+                EInkButton(text = "⚙", onClick = { showEditionsBar = !showEditionsBar }, inverted = showEditionsBar, compact = true)
                 EInkButton(text = "◈", onClick = onCleanInk, compact = true)
             }
         }
         EInkDivider(thickness = 1.5.dp)
 
-        // Tafsir selector strip
-        if (showTafsir) {
-            Row(
+        // Collapsible Urdu Translation & Urdu/English Tafsir Edition Selector
+        if (showEditionsBar) {
+            Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .horizontalScroll(rememberScrollState())
-                    .padding(horizontal = 12.dp, vertical = 6.dp),
-                horizontalArrangement = Arrangement.spacedBy(6.dp)
+                    .background(c.surfaceAlt)
+                    .padding(horizontal = 12.dp, vertical = 8.dp),
+                verticalArrangement = Arrangement.spacedBy(6.dp)
             ) {
-                TafsirEdition.entries.forEach { ed ->
-                    EInkChip(
-                        text = ed.label.uppercase(),
-                        selected = tafsirEdition == ed,
-                        onClick = { onSelectTafsir(ed) }
-                    )
+                Text(
+                    text = "URDU TRANSLATION (اردو ترجمہ)",
+                    fontFamily = FontFamily.Monospace,
+                    fontWeight = FontWeight.Bold,
+                    fontSize = 10.sp,
+                    color = c.inkMuted
+                )
+                Row(
+                    modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+                    horizontalArrangement = Arrangement.spacedBy(6.dp)
+                ) {
+                    UrduTranslationEdition.entries.forEach { ed ->
+                        EInkChip(
+                            text = ed.shortLabel,
+                            selected = urduEdition == ed,
+                            onClick = { onSelectUrduEdition(ed) }
+                        )
+                    }
+                }
+                Text(
+                    text = "TAFSIR EDITION (تفسیر — اردو / EN)",
+                    fontFamily = FontFamily.Monospace,
+                    fontWeight = FontWeight.Bold,
+                    fontSize = 10.sp,
+                    color = c.inkMuted
+                )
+                Row(
+                    modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+                    horizontalArrangement = Arrangement.spacedBy(6.dp)
+                ) {
+                    TafsirEdition.entries.forEach { ed ->
+                        EInkChip(
+                            text = ed.label,
+                            selected = tafsirEdition == ed,
+                            onClick = { onSelectTafsir(ed) }
+                        )
+                    }
                 }
             }
             EInkDivider(thickness = 1.dp)
         }
 
-        // Root-Weave Inspector Banner when any Arabic word is tapped!
+        // Complete Root-Weave + Word-by-Word Urdu/English Inspector Banner!
         if (inspectedWord.isNotBlank()) {
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .background(c.surfaceAlt)
-                    .border(1.5.dp, c.borderStrong)
-                    .padding(10.dp),
-                verticalArrangement = Arrangement.spacedBy(4.dp)
-            ) {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Text(
-                        text = "ROOT-WEAVE // $inspectedWord",
-                        fontFamily = AmiriFontFamily,
-                        fontWeight = FontWeight.Bold,
-                        fontSize = 17.sp,
-                        color = c.ink
-                    )
-                    EInkButton(text = "✕", onClick = onClearWord, compact = true)
-                }
-                if (inspectedRoot != null) {
-                    Text(
-                        text = "${inspectedRoot.rootArabic}  (${inspectedRoot.rootTranslit}) — ${inspectedRoot.coreMeaning}",
-                        fontFamily = FontFamily.Serif,
-                        fontWeight = FontWeight.Bold,
-                        fontSize = 14.sp,
-                        color = c.ink
-                    )
-                    Text(
-                        text = inspectedRoot.derivatives.joinToString(" · "),
-                        fontFamily = AmiriFontFamily,
-                        fontSize = 14.sp,
-                        color = c.inkSecondary
-                    )
-                    Text(
-                        text = inspectedRoot.contemplativeNuance,
-                        fontFamily = FontFamily.SansSerif,
-                        fontSize = 12.sp,
-                        lineHeight = 17.sp,
-                        color = c.inkSecondary
-                    )
-                } else {
-                    Text(
-                        text = "Normalized stem: ${RootWeaveLexicon.normalizeArabic(inspectedWord)} (not in core 30-root lexicon yet — try key nouns/verbs like قلب، علم، رحم، هدى، نور، صبر)",
-                        fontFamily = FontFamily.Monospace,
-                        fontSize = 10.sp,
-                        color = c.inkMuted
-                    )
-                }
-            }
+            RootInspectorBanner(
+                word = inspectedWord,
+                gloss = inspectedGloss,
+                root = inspectedRoot,
+                onClear = onClearWord,
+                onJumpRef = onJumpRef
+            )
             EInkDivider(thickness = 1.dp)
         }
 
@@ -722,22 +785,32 @@ private fun SurahInterlinearReader(
         ) {
             if (isLoading && verses.isEmpty()) {
                 Text(
-                    text = "FETCHING SURAH ${surah.englishName.uppercase()} + TAFSIR FOR OFFLINE CACHE...",
+                    text = "FETCHING SURAH ${surah.englishName.uppercase()} (URDU + EN + WORD GLOSSES + TAFSIR)...",
                     fontFamily = FontFamily.Monospace,
                     fontWeight = FontWeight.Bold,
-                    fontSize = 12.sp,
+                    fontSize = 11.5.sp,
                     color = c.ink
                 )
             } else {
-                Text(
-                    text = "TIP: TAP ANY ARABIC WORD TO INSPECT ITS 3-LETTER ROOT",
-                    fontFamily = FontFamily.Monospace,
-                    fontSize = 9.5.sp,
-                    color = c.inkMuted
-                )
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(
+                        text = "TAP ANY ARABIC WORD → ROOT + اردو MEANING",
+                        fontFamily = FontFamily.Monospace,
+                        fontSize = 9.5.sp,
+                        color = c.inkMuted
+                    )
+                    if (isLoading) {
+                        EInkTag(text = "UPDATING...")
+                    }
+                }
                 val from = (currentPage * versesPerPage).coerceAtMost(verses.size)
                 val to = (from + versesPerPage).coerceAtMost(verses.size)
                 verses.subList(from, to).forEach { v ->
+                    val wordGlosses = remember(v.wordGlossesJson) { QuranApiClient.parseWordGlosses(v.wordGlossesJson) }
                     Column(
                         modifier = Modifier
                             .fillMaxWidth()
@@ -764,56 +837,112 @@ private fun SurahInterlinearReader(
                         }
 
                         // Tappable RTL Arabic Word Chips rendered in Amiri!
-                        val tokens = remember(v.arabicUthmani) { RootWeaveLexicon.tokenizeArabicWords(v.arabicUthmani) }
+                        val displayTokens = remember(v.arabicUthmani, wordGlosses) {
+                            if (wordGlosses.isNotEmpty()) {
+                                wordGlosses.map { it.arabic to it }
+                            } else {
+                                RootWeaveLexicon.tokenizeArabicWords(v.arabicUthmani).map { it to null }
+                            }
+                        }
+
                         CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
                             FlowRow(
                                 modifier = Modifier.fillMaxWidth(),
                                 horizontalArrangement = Arrangement.spacedBy(6.dp),
                                 verticalArrangement = Arrangement.spacedBy(4.dp)
                             ) {
-                                tokens.forEach { word ->
+                                displayTokens.forEach { (word, gloss) ->
                                     val hasKnownRoot = remember(word) { RootWeaveLexicon.lookupWord(word) != null }
                                     Text(
                                         text = word,
                                         fontFamily = AmiriFontFamily,
                                         fontWeight = if (hasKnownRoot) FontWeight.Bold else FontWeight.Normal,
-                                        fontSize = 24.sp,
-                                        lineHeight = 36.sp,
+                                        fontSize = 25.sp,
+                                        lineHeight = 38.sp,
                                         color = c.ink,
                                         modifier = Modifier
                                             .then(
                                                 if (hasKnownRoot) Modifier.border(0.7.dp, c.borderSubtle) else Modifier
                                             )
-                                            .clickable { onTapWord(word) }
+                                            .clickable { onTapWord(word, gloss) }
                                             .padding(horizontal = 3.dp, vertical = 1.dp)
                                     )
                                 }
                             }
                         }
 
-                        if (showTranslation && v.englishTranslation.isNotBlank()) {
+                        // Authentic Nastaliq Urdu Translation!
+                        if (showUrdu && v.urduTranslation.isNotBlank()) {
+                            EInkDivider(subtle = true)
+                            Text(
+                                text = v.urduTranslation,
+                                style = TextStyle(
+                                    fontFamily = UrduNastaliqFontFamily,
+                                    fontSize = 17.sp,
+                                    lineHeight = 35.sp,
+                                    color = c.ink,
+                                    textAlign = TextAlign.End,
+                                    textDirection = TextDirection.Rtl
+                                ),
+                                modifier = Modifier.fillMaxWidth()
+                            )
+                        }
+
+                        // English Translation
+                        if (showEnglish && v.englishTranslation.isNotBlank()) {
                             EInkDivider(subtle = true)
                             Text(
                                 text = v.englishTranslation,
                                 fontFamily = FontFamily.Serif,
                                 fontSize = 15.sp,
                                 lineHeight = 22.sp,
-                                color = c.ink
+                                color = c.inkSecondary
                             )
                         }
 
+                        // Urdu (Nastaliq) or English Tafsir
                         if (showTafsir && v.tafsirText.isNotBlank()) {
-                            Text(
-                                text = "TAFSIR: ${v.tafsirText.take(650)}",
-                                fontFamily = FontFamily.SansSerif,
-                                fontSize = 13.sp,
-                                lineHeight = 19.sp,
-                                color = c.inkSecondary,
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .background(c.surfaceAlt)
-                                    .padding(8.dp)
-                            )
+                            if (v.tafsirIsUrdu) {
+                                Column(
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .background(c.surfaceAlt)
+                                        .padding(10.dp),
+                                    verticalArrangement = Arrangement.spacedBy(4.dp)
+                                ) {
+                                    Text(
+                                        text = "تفسیر (${tafsirEdition.label})",
+                                        fontFamily = FontFamily.Monospace,
+                                        fontWeight = FontWeight.Bold,
+                                        fontSize = 9.5.sp,
+                                        color = c.inkMuted
+                                    )
+                                    Text(
+                                        text = v.tafsirText.take(750),
+                                        style = TextStyle(
+                                            fontFamily = UrduNastaliqFontFamily,
+                                            fontSize = 15.sp,
+                                            lineHeight = 32.sp,
+                                            color = c.inkSecondary,
+                                            textAlign = TextAlign.End,
+                                            textDirection = TextDirection.Rtl
+                                        ),
+                                        modifier = Modifier.fillMaxWidth()
+                                    )
+                                }
+                            } else {
+                                Text(
+                                    text = "TAFSIR: ${v.tafsirText.take(650)}",
+                                    fontFamily = FontFamily.SansSerif,
+                                    fontSize = 13.sp,
+                                    lineHeight = 19.sp,
+                                    color = c.inkSecondary,
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .background(c.surfaceAlt)
+                                        .padding(8.dp)
+                                )
+                            }
                         }
 
                         if (v.tadabburNote.isNotBlank()) {
@@ -839,6 +968,165 @@ private fun SurahInterlinearReader(
     }
 }
 
+@Composable
+private fun RootInspectorBanner(
+    word: String,
+    gloss: WordGloss?,
+    root: ArabicRootEntry?,
+    onClear: () -> Unit,
+    onJumpRef: (String) -> Unit
+) {
+    val c = LocalEInkColors.current
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .background(c.surfaceAlt)
+            .border(1.5.dp, c.borderStrong)
+            .padding(10.dp),
+        verticalArrangement = Arrangement.spacedBy(5.dp)
+    ) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text(
+                    text = word,
+                    fontFamily = AmiriFontFamily,
+                    fontWeight = FontWeight.Bold,
+                    fontSize = 21.sp,
+                    color = c.ink
+                )
+                if (!gloss?.translit.isNullOrBlank()) {
+                    EInkTag(text = gloss!!.translit)
+                }
+                if (root != null) {
+                    EInkTag(text = "${root.occurrences}× IN QUR'AN", inverted = true)
+                }
+            }
+            EInkButton(text = "✕", onClick = onClear, compact = true)
+        }
+
+        // Live Word-by-Word Urdu & English Gloss when available from Quran.com API!
+        if (gloss != null && (gloss.urdu.isNotBlank() || gloss.english.isNotBlank())) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                if (gloss.english.isNotBlank()) {
+                    Text(
+                        text = "WORD: ${gloss.english}",
+                        fontFamily = FontFamily.Serif,
+                        fontWeight = FontWeight.Bold,
+                        fontSize = 13.5.sp,
+                        color = c.ink,
+                        modifier = Modifier.weight(1f)
+                    )
+                }
+                if (gloss.urdu.isNotBlank()) {
+                    Text(
+                        text = gloss.urdu,
+                        style = TextStyle(
+                            fontFamily = UrduNastaliqFontFamily,
+                            fontSize = 15.sp,
+                            lineHeight = 28.sp,
+                            color = c.ink,
+                            textDirection = TextDirection.Rtl
+                        )
+                    )
+                }
+            }
+        }
+
+        if (root != null) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(
+                    text = "ROOT: ${root.rootTranslit.uppercase()}",
+                    fontFamily = FontFamily.Monospace,
+                    fontWeight = FontWeight.ExtraBold,
+                    fontSize = 12.sp,
+                    color = c.ink
+                )
+                Text(
+                    text = root.rootArabic,
+                    fontFamily = AmiriFontFamily,
+                    fontWeight = FontWeight.Bold,
+                    fontSize = 22.sp,
+                    color = c.ink
+                )
+            }
+            if (root.urduMeaning.isNotBlank()) {
+                Text(
+                    text = root.urduMeaning,
+                    style = TextStyle(
+                        fontFamily = UrduNastaliqFontFamily,
+                        fontSize = 15.sp,
+                        lineHeight = 30.sp,
+                        color = c.ink,
+                        textAlign = TextAlign.End,
+                        textDirection = TextDirection.Rtl
+                    ),
+                    modifier = Modifier.fillMaxWidth()
+                )
+            }
+            if (root.coreMeaning.isNotBlank()) {
+                Text(
+                    text = root.coreMeaning,
+                    fontFamily = FontFamily.Serif,
+                    fontWeight = FontWeight.Bold,
+                    fontSize = 13.5.sp,
+                    color = c.ink
+                )
+            }
+            if (root.derivatives.isNotEmpty()) {
+                Text(
+                    text = root.derivatives.joinToString(" · "),
+                    style = TextStyle(
+                        fontFamily = AmiriFontFamily,
+                        fontSize = 16.sp,
+                        color = c.inkSecondary,
+                        textAlign = TextAlign.End,
+                        textDirection = TextDirection.Rtl
+                    ),
+                    modifier = Modifier.fillMaxWidth()
+                )
+            }
+            if (root.contemplativeNuance.isNotBlank()) {
+                Text(
+                    text = root.contemplativeNuance,
+                    fontFamily = FontFamily.SansSerif,
+                    fontSize = 12.sp,
+                    lineHeight = 17.sp,
+                    color = c.inkSecondary
+                )
+            }
+            if (root.crossRefs.isNotEmpty()) {
+                Row(
+                    modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+                    horizontalArrangement = Arrangement.spacedBy(5.dp)
+                ) {
+                    root.crossRefs.take(5).forEach { ref ->
+                        EInkButton(text = "↗ $ref", onClick = { onJumpRef(ref) }, compact = true)
+                    }
+                }
+            }
+        } else {
+            Text(
+                text = "Particle / stem: ${RootWeaveLexicon.normalizeArabic(word)} (no triliteral root assigned)",
+                fontFamily = FontFamily.Monospace,
+                fontSize = 10.sp,
+                color = c.inkMuted
+            )
+        }
+    }
+}
+
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun ClassicalWorkReader(
@@ -848,6 +1136,7 @@ private fun ClassicalWorkReader(
     onBack: () -> Unit,
     onTapWord: (String) -> Unit,
     onClearWord: () -> Unit,
+    onJumpRef: (String) -> Unit,
     onCleanInk: () -> Unit
 ) {
     val c = LocalEInkColors.current
@@ -863,46 +1152,14 @@ private fun ClassicalWorkReader(
         EInkDivider(thickness = 2.dp)
 
         if (inspectedWord.isNotBlank()) {
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .background(c.surfaceAlt)
-                    .border(1.5.dp, c.borderStrong)
-                    .padding(10.dp)
-            ) {
-                Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                    Text(
-                        text = "ROOT // $inspectedWord",
-                        fontFamily = AmiriFontFamily,
-                        fontWeight = FontWeight.Bold,
-                        fontSize = 17.sp,
-                        color = c.ink
-                    )
-                    EInkButton(text = "✕", onClick = onClearWord, compact = true)
-                }
-                if (inspectedRoot != null) {
-                    Text(
-                        text = "${inspectedRoot.rootArabic} (${inspectedRoot.rootTranslit}) — ${inspectedRoot.coreMeaning}",
-                        fontFamily = FontFamily.Serif,
-                        fontWeight = FontWeight.Bold,
-                        fontSize = 14.sp,
-                        color = c.ink
-                    )
-                    Text(
-                        text = inspectedRoot.contemplativeNuance,
-                        fontFamily = FontFamily.SansSerif,
-                        fontSize = 12.sp,
-                        color = c.inkSecondary
-                    )
-                } else {
-                    Text(
-                        text = "Stem: ${RootWeaveLexicon.normalizeArabic(inspectedWord)}",
-                        fontFamily = FontFamily.Monospace,
-                        fontSize = 10.sp,
-                        color = c.inkMuted
-                    )
-                }
-            }
+            RootInspectorBanner(
+                word = inspectedWord,
+                gloss = null,
+                root = inspectedRoot,
+                onClear = onClearWord,
+                onJumpRef = onJumpRef
+            )
+            EInkDivider(thickness = 1.dp)
         }
 
         Column(
@@ -983,11 +1240,14 @@ private fun ClassicalWorkReader(
 }
 
 @Composable
-private fun RootEntryCard(root: ArabicRootEntry) {
+private fun RootEntryCard(
+    root: ArabicRootEntry,
+    onJumpRef: (String) -> Unit
+) {
     val c = LocalEInkColors.current
     HudBracketCard(
-        label = "${root.rootTranslit.uppercase()} // ${root.crossRefs.joinToString(", ")}",
-        rightLabel = "TRILITERAL ROOT"
+        label = "${root.rootTranslit.uppercase()} · ${root.occurrences}× IN QUR'AN",
+        rightLabel = root.crossRefs.take(3).joinToString(" · ")
     ) {
         Row(
             modifier = Modifier.fillMaxWidth(),
@@ -995,10 +1255,10 @@ private fun RootEntryCard(root: ArabicRootEntry) {
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text(
-                text = root.coreMeaning,
+                text = root.coreMeaning.ifBlank { "Qur'anic Arabic Root (${root.rootTranslit})" },
                 fontFamily = FontFamily.Serif,
                 fontWeight = FontWeight.Bold,
-                fontSize = 15.sp,
+                fontSize = 14.5.sp,
                 color = c.ink,
                 modifier = Modifier.weight(1f)
             )
@@ -1007,24 +1267,59 @@ private fun RootEntryCard(root: ArabicRootEntry) {
                 text = root.rootArabic,
                 fontFamily = AmiriFontFamily,
                 fontWeight = FontWeight.Bold,
-                fontSize = 22.sp,
+                fontSize = 23.sp,
                 color = c.ink
             )
         }
-        Spacer(Modifier.height(4.dp))
-        Text(
-            text = root.derivatives.joinToString(" · "),
-            fontFamily = AmiriFontFamily,
-            fontSize = 14.sp,
-            color = c.inkSecondary
-        )
-        Spacer(Modifier.height(4.dp))
-        Text(
-            text = root.contemplativeNuance,
-            fontFamily = FontFamily.SansSerif,
-            fontSize = 12.sp,
-            lineHeight = 17.sp,
-            color = c.inkMuted
-        )
+        if (root.urduMeaning.isNotBlank()) {
+            Spacer(Modifier.height(4.dp))
+            Text(
+                text = root.urduMeaning,
+                style = TextStyle(
+                    fontFamily = UrduNastaliqFontFamily,
+                    fontSize = 15.sp,
+                    lineHeight = 30.sp,
+                    color = c.ink,
+                    textAlign = TextAlign.End,
+                    textDirection = TextDirection.Rtl
+                ),
+                modifier = Modifier.fillMaxWidth()
+            )
+        }
+        if (root.derivatives.isNotEmpty()) {
+            Spacer(Modifier.height(4.dp))
+            Text(
+                text = root.derivatives.joinToString(" · "),
+                style = TextStyle(
+                    fontFamily = AmiriFontFamily,
+                    fontSize = 16.sp,
+                    color = c.inkSecondary,
+                    textAlign = TextAlign.End,
+                    textDirection = TextDirection.Rtl
+                ),
+                modifier = Modifier.fillMaxWidth()
+            )
+        }
+        if (root.contemplativeNuance.isNotBlank()) {
+            Spacer(Modifier.height(4.dp))
+            Text(
+                text = root.contemplativeNuance,
+                fontFamily = FontFamily.SansSerif,
+                fontSize = 12.sp,
+                lineHeight = 17.sp,
+                color = c.inkMuted
+            )
+        }
+        if (root.crossRefs.isNotEmpty()) {
+            Spacer(Modifier.height(6.dp))
+            Row(
+                modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+                horizontalArrangement = Arrangement.spacedBy(5.dp)
+            ) {
+                root.crossRefs.take(5).forEach { ref ->
+                    EInkButton(text = "↗ $ref", onClick = { onJumpRef(ref) }, compact = true)
+                }
+            }
+        }
     }
 }

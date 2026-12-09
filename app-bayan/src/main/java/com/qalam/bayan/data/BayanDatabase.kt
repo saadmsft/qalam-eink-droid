@@ -5,7 +5,7 @@ import android.content.Context
 import android.database.sqlite.SQLiteDatabase
 import android.database.sqlite.SQLiteOpenHelper
 
-class BayanDatabase(context: Context) : SQLiteOpenHelper(context, "bayan_eink.db", null, 1) {
+class BayanDatabase(context: Context) : SQLiteOpenHelper(context, "bayan_eink.db", null, 2) {
 
     override fun onCreate(db: SQLiteDatabase) {
         db.execSQL(
@@ -16,7 +16,10 @@ class BayanDatabase(context: Context) : SQLiteOpenHelper(context, "bayan_eink.db
                 ayah_number INTEGER NOT NULL,
                 arabic_uthmani TEXT NOT NULL,
                 english_translation TEXT NOT NULL,
+                urdu_translation TEXT NOT NULL DEFAULT '',
                 tafsir_text TEXT NOT NULL DEFAULT '',
+                tafsir_is_urdu INTEGER NOT NULL DEFAULT 0,
+                word_glosses_json TEXT NOT NULL DEFAULT '',
                 tadabbur_note TEXT NOT NULL DEFAULT ''
             )
             """.trimIndent()
@@ -38,19 +41,32 @@ class BayanDatabase(context: Context) : SQLiteOpenHelper(context, "bayan_eink.db
         )
     }
 
-    override fun onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) = Unit
-
-    fun seedOfflineSurahsIfNeeded() {
-        val db = writableDatabase
-        val count = db.rawQuery("SELECT COUNT(*) FROM verses", null).use {
-            if (it.moveToFirst()) it.getInt(0) else 0
+    override fun onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) {
+        if (oldVersion < 2) {
+            runCatching { db.execSQL("ALTER TABLE verses ADD COLUMN urdu_translation TEXT NOT NULL DEFAULT ''") }
+            runCatching { db.execSQL("ALTER TABLE verses ADD COLUMN tafsir_is_urdu INTEGER NOT NULL DEFAULT 0") }
+            runCatching { db.execSQL("ALTER TABLE verses ADD COLUMN word_glosses_json TEXT NOT NULL DEFAULT ''") }
+            reseedOfflineUrdu(db)
         }
-        if (count > 0) return
+    }
 
+    private fun reseedOfflineUrdu(db: SQLiteDatabase) {
         db.beginTransaction()
         try {
             for ((_, verses) in ClassicalAnthology.offlineSeedVerses) {
                 for (v in verses) {
+                    val urCv = ContentValues().apply {
+                        put("urdu_translation", v.urduTranslation)
+                        put("tafsir_text", v.tafsirText)
+                        put("tafsir_is_urdu", if (v.tafsirIsUrdu) 1 else 0)
+                    }
+                    db.update("verses", urCv, "verse_key = ? AND urdu_translation = ''", arrayOf(v.verseKey))
+
+                    val enCv = ContentValues().apply {
+                        put("english_translation", v.englishTranslation)
+                    }
+                    db.update("verses", enCv, "verse_key = ? AND english_translation = ''", arrayOf(v.verseKey))
+
                     db.insertWithOnConflict("verses", null, v.toCv(), SQLiteDatabase.CONFLICT_IGNORE)
                 }
             }
@@ -58,6 +74,10 @@ class BayanDatabase(context: Context) : SQLiteOpenHelper(context, "bayan_eink.db
         } finally {
             db.endTransaction()
         }
+    }
+
+    fun seedOfflineSurahsIfNeeded() {
+        reseedOfflineUrdu(writableDatabase)
     }
 
     fun getSurahVerses(surahNumber: Int): List<VerseItem> {
@@ -74,7 +94,10 @@ class BayanDatabase(context: Context) : SQLiteOpenHelper(context, "bayan_eink.db
                         verseKey = c.getString(c.getColumnIndexOrThrow("verse_key")),
                         arabicUthmani = c.getString(c.getColumnIndexOrThrow("arabic_uthmani")),
                         englishTranslation = c.getString(c.getColumnIndexOrThrow("english_translation")),
+                        urduTranslation = c.getString(c.getColumnIndexOrThrow("urdu_translation")),
                         tafsirText = c.getString(c.getColumnIndexOrThrow("tafsir_text")),
+                        tafsirIsUrdu = c.getInt(c.getColumnIndexOrThrow("tafsir_is_urdu")) == 1,
+                        wordGlossesJson = c.getString(c.getColumnIndexOrThrow("word_glosses_json")),
                         tadabburNote = c.getString(c.getColumnIndexOrThrow("tadabbur_note"))
                     )
                 )
@@ -129,7 +152,10 @@ class BayanDatabase(context: Context) : SQLiteOpenHelper(context, "bayan_eink.db
                         verseKey = c.getString(c.getColumnIndexOrThrow("verse_key")),
                         arabicUthmani = c.getString(c.getColumnIndexOrThrow("arabic_uthmani")),
                         englishTranslation = c.getString(c.getColumnIndexOrThrow("english_translation")),
+                        urduTranslation = c.getString(c.getColumnIndexOrThrow("urdu_translation")),
                         tafsirText = c.getString(c.getColumnIndexOrThrow("tafsir_text")),
+                        tafsirIsUrdu = c.getInt(c.getColumnIndexOrThrow("tafsir_is_urdu")) == 1,
+                        wordGlossesJson = c.getString(c.getColumnIndexOrThrow("word_glosses_json")),
                         tadabburNote = c.getString(c.getColumnIndexOrThrow("tadabbur_note"))
                     )
                 )
@@ -178,7 +204,10 @@ class BayanDatabase(context: Context) : SQLiteOpenHelper(context, "bayan_eink.db
         put("ayah_number", ayahNumber)
         put("arabic_uthmani", arabicUthmani)
         put("english_translation", englishTranslation)
+        put("urdu_translation", urduTranslation)
         put("tafsir_text", tafsirText)
+        put("tafsir_is_urdu", if (tafsirIsUrdu) 1 else 0)
+        put("word_glosses_json", wordGlossesJson)
         put("tadabbur_note", tadabburNote)
     }
 }

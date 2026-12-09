@@ -15,7 +15,10 @@ data class VerseItem(
     val verseKey: String,
     val arabicUthmani: String,
     val englishTranslation: String,
+    val urduTranslation: String = "",
     val tafsirText: String = "",
+    val tafsirIsUrdu: Boolean = false,
+    val wordGlossesJson: String = "",
     val tadabburNote: String = ""
 )
 
@@ -30,10 +33,20 @@ data class ClassicalWork(
     val isLocalImport: Boolean = false
 )
 
-enum class TafsirEdition(val id: Int, val label: String) {
-    IBN_KATHIR(169, "Ibn Kathir (Abridged)"),
-    MAARIF(168, "Ma'arif al-Qur'an"),
-    TAZKIRUL(817, "Tazkirul Qur'an")
+enum class UrduTranslationEdition(val id: Int, val urduName: String, val shortLabel: String) {
+    JALANDHARI(234, "فتح محمد جالندھری", "JALANDHARI"),
+    BAYAN_UL_QURAN(158, "بیان القرآن (ڈاکٹر اسرار)", "DR. ISRAR"),
+    TAFHEEM(97, "تفہیم القرآن (مودودی)", "MAUDUDI"),
+    JUNAGARHI(54, "مولانا جوناگڑھی", "JUNAGARHI")
+}
+
+enum class TafsirEdition(val id: Int, val label: String, val isUrdu: Boolean) {
+    IBN_KATHIR_UR(160, "ابنِ کثیر (اردو)", true),
+    BAYAN_UL_QURAN_UR(159, "بیان القرآن (اردو)", true),
+    TAZKIRUL_UR(818, "تذکیر القرآن (اردو)", true),
+    IBN_KATHIR_EN(169, "Ibn Kathir (EN)", false),
+    MAARIF_EN(168, "Ma'arif (EN)", false),
+    TAZKIRUL_EN(817, "Tazkirul (EN)", false)
 }
 
 object ClassicalAnthology {
@@ -155,37 +168,36 @@ object ClassicalAnthology {
         SurahMeta(114, "An-Nas", "الناس", "Mankind", 6, "Makkan")
     )
 
-    /** Built-in offline Surahs so BAYAN opens instantaneously even without Wi-Fi. */
     val offlineSeedVerses: Map<Int, List<VerseItem>> = mapOf(
         1 to listOf(
-            VerseItem(1, 1, "1:1", "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ", "In the name of Allah, the Entirely Merciful, the Especially Merciful.", "Opening every endeavor with the Name of Mercy aligns human agency with Divine compassion."),
-            VerseItem(1, 2, "1:2", "الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ", "All praise is due to Allah, Lord of all the worlds.", "Hamd combines admiration and gratitude; 'Al-Alamin' shares the root of 'ilm (sign/knowledge)."),
-            VerseItem(1, 3, "1:3", "الرَّحْمَٰنِ الرَّحِيمِ", "The Entirely Merciful, the Especially Merciful,", "Al-Rahman denotes vast, universal mercy; Al-Rahim denotes intimate, sustained grace."),
-            VerseItem(1, 4, "1:4", "مَالِكِ يَوْمِ الدِّينِ", "Sovereign of the Day of Recompense.", "Recalls ultimate accountability beyond transient worldly metrics."),
-            VerseItem(1, 5, "1:5", "إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ", "You alone we worship, and You alone we ask for help.", "Ibn al-Qayyim devoted three volumes ('Madarij al-Salikin') to this hinge verse uniting devotion ('ibadah) and reliance (isti'anah)."),
-            VerseItem(1, 6, "1:6", "اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ", "Guide us to the straight path —", "Guidance is not a one-time event; every hour demands fresh clarity and balance."),
-            VerseItem(1, 7, "1:7", "صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ", "The path of those upon whom You have bestowed favor, not of those who have evoked anger or of those who are astray.", "Combines luminous knowledge with sincere embodied action.")
+            VerseItem(1, 1, "1:1", "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ", "In the name of Allah, the Entirely Merciful, the Especially Merciful.", "شروع اللہ کے نام سے جو بڑا مہربان نہایت رحم والا ہے۔", "ہر نیک کام کا آغاز اللہ کی رحمت کے نام سے کرنا بندے کی نیت کو حق سے جوڑ دیتا ہے۔", true),
+            VerseItem(1, 2, "1:2", "الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ", "All praise is due to Allah, Lord of all the worlds.", "سب تعریفیں اللہ ہی کے لیے ہیں جو تمام جہانوں کا پروردگار ہے۔", "حمد میں تعریف اور محبت و شکر دونوں شامل ہیں؛ رب وہ ہے جو درجہ بدرجہ کمال تک پرورش فرمائے۔", true),
+            VerseItem(1, 3, "1:3", "الرَّحْمَٰنِ الرَّحِيمِ", "The Entirely Merciful, the Especially Merciful,", "بڑا مہربان نہایت رحم والا۔", "الرحمن کی رحمت تمام مخلوقات کے لیے عام ہے اور الرحیم کی رحمت مومنین کے لیے خاص اور دائمی ہے۔", true),
+            VerseItem(1, 4, "1:4", "مَالِكِ يَوْمِ الدِّينِ", "Sovereign of the Day of Recompense.", "جزا کے دن کا مالک۔", "یومِ جزا کی یاد انسان کو دنیاوی ظواہر سے بلند کر کے حقیقی جوابدہی کا شعور دیتی ہے۔", true),
+            VerseItem(1, 5, "1:5", "إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ", "You alone we worship, and You alone we ask for help.", "ہم تیری ہی عبادت کرتے ہیں اور تجھی سے مدد مانگتے ہیں۔", "یہ آیت قرآن کا مرکز ہے: عبادت میں اخلاص اور مدد طلبی میں خالص توکل کا حسین امتزاج۔", true),
+            VerseItem(1, 6, "1:6", "اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ", "Guide us to the straight path —", "ہمیں سیدھے راستے پر چلا۔", "ہدایت ہر لمحے کی ضرورت ہے—اعتدال، سچائی اور بصیرت کی مسلسل طلب۔", true),
+            VerseItem(1, 7, "1:7", "صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ", "The path of those upon whom You have bestowed favor, not of those who have evoked anger or of those who are astray.", "ان لوگوں کا راستہ جن پر تو نے انعام فرمایا، نہ کہ ان کا جن پر غضب ہوا اور نہ گمراہوں کا۔", "نورِ علم اور عملِ صالح کا امتزاج ہی انعام یافتہ بندوں کی راہ ہے۔", true)
         ),
         94 to listOf(
-            VerseItem(94, 1, "94:1", "أَلَمْ نَشْرَحْ لَكَ صَدْرَكَ", "Did We not expand for you your breast,", "Spiritual expansion (inshirah) grants spaciousness of heart under immense responsibility."),
-            VerseItem(94, 2, "94:2", "وَوَضَعْنَا عَنكَ وِزْرَكَ", "And We removed from you your burden", "Inner heaviness lifts when mission is carried with Divine support rather than solitary ego."),
-            VerseItem(94, 3, "94:3", "الَّذِي أَنقَضَ ظَهْرَكَ", "Which had weighed upon your back", "Honors the genuine human weight of prophetic and moral responsibility."),
-            VerseItem(94, 4, "94:4", "وَرَفَعْنَا لَكَ ذِكْرَكَ", "And raised high for you your repute.", "True elevation is granted by Allah, never manufactured by self-promotion."),
-            VerseItem(94, 5, "94:5", "فَإِنَّ مَعَ الْعُسْرِ يُسْرًا", "For indeed, with hardship comes ease.", "Ease accompanies hardship ('ma'a'), embedded inside the very process of struggle."),
-            VerseItem(94, 6, "94:6", "إِنَّ مَعَ الْعُسْرِ يُسْرًا", "Indeed, with hardship comes ease.", "Classical scholars note: one definite hardship cannot defeat two indefinite eases."),
-            VerseItem(94, 7, "94:7", "فَإِذَا فَرَغْتَ فَانصَبْ", "So when you have finished your duty, stand up for devotion,", "Transition cleanly from outward labor into inward renewal rather than aimless drift."),
-            VerseItem(94, 8, "94:8", "وَإِلَىٰ رَبِّكَ فَارْغَب", "And to your Lord direct your longing.", "Orient ultimate aspiration solely toward the Eternal.")
+            VerseItem(94, 1, "94:1", "أَلَمْ نَشْرَحْ لَكَ صَدْرَكَ", "Did We not expand for you your breast,", "کیا ہم نے آپ کا سینہ کشادہ نہیں کر دیا؟", "شرحِ صدر یعنی دل کی وہ کشادگی جو بڑی ذمہ داریوں میں سکون اور بصیرت عطا کرتی ہے۔", true),
+            VerseItem(94, 2, "94:2", "وَوَضَعْنَا عَنكَ وِزْرَكَ", "And We removed from you your burden", "اور ہم نے آپ سے آپ کا بوجھ اتار دیا۔", "جب مقصد اللہ کی نصرت کے سپرد ہو جائے تو قلبی بوجھ ہلکا ہو جاتا ہے۔", true),
+            VerseItem(94, 3, "94:3", "الَّذِي أَنقَضَ ظَهْرَكَ", "Which had weighed upon your back", "جس نے آپ کی کمر جھکا دی تھی۔", "نبوت اور امانت کی عظیم ذمہ داری کی حقیقی انسانی کیفیت کا بیان۔", true),
+            VerseItem(94, 4, "94:4", "وَرَفَعْنَا لَكَ ذِكْرَكَ", "And raised high for you your repute.", "اور ہم نے آپ کا ذکر بلند کر دیا۔", "حقیقی بلندی اور عزت اللہ کی عطا ہے، نمود و نمائش سے نہیں۔", true),
+            VerseItem(94, 5, "94:5", "فَإِنَّ مَعَ الْعُسْرِ يُسْرًا", "For indeed, with hardship comes ease.", "پس بے شک مشکل کے ساتھ آسانی ہے۔", "آسانی مشکل کے بعد ہی نہیں بلکہ اس کے 'ساتھ' (مع) پوشیدہ ہوتی ہے۔", true),
+            VerseItem(94, 6, "94:6", "إِنَّ مَعَ الْعُسْرِ يُسْرًا", "Indeed, with hardship comes ease.", "بے شک مشکل کے ساتھ آسانی ہے۔", "مفسرین فرماتے ہیں: ایک معرفہ مشکل دو نکرہ آسانیوں پر کبھی غالب نہیں آ سکتی۔", true),
+            VerseItem(94, 7, "94:7", "فَإِذَا فَرَغْتَ فَانصَبْ", "So when you have finished your duty, stand up for devotion,", "پس جب آپ فارغ ہوں تو عبادت میں محنت کریں۔", "ظاہری مصروفیت کے بعد باطنی حضور اور ذکر کی طرف متوجہ ہونا۔", true),
+            VerseItem(94, 8, "94:8", "وَإِلَىٰ رَبِّكَ فَارْغَب", "And to your Lord direct your longing.", "اور اپنے رب ہی کی طرف رغبت رکھیں۔", "دل کی تمام امیدیں اور توجہ صرف پروردگار کی جانب مرکوز رکھنا۔", true)
         ),
         103 to listOf(
-            VerseItem(103, 1, "103:1", "وَالْعَصْرِ", "By time,", "Imam al-Shafi'i remarked: had people reflected deeply upon this single surah alone, it would suffice them."),
-            VerseItem(103, 2, "103:2", "إِنَّ الْإِنسَانَ لَفِي خُسْرٍ", "Indeed, humanity is in loss,", "Unexamined time melts away like ice in the sun."),
-            VerseItem(103, 3, "103:3", "إِلَّا الَّذِينَ آمَنُوا وَعَمِلُوا الصَّالِحَاتِ وَتَوَاصَوْا بِالْحَقِّ وَتَوَاصَوْا بِالصَّبْرِ", "Except for those who have believed, done righteous deeds, and advised each other to truth and advised each other to patience.", "Four interlocking pillars: grounded faith, constructive action, communal truthfulness, and enduring patience.")
+            VerseItem(103, 1, "103:1", "وَالْعَصْرِ", "By time,", "زمانے کی قسم!", "امام شافعی فرماتے ہیں کہ اگر لوگ صرف اسی سورت پر تدبر کر لیں تو ان کے لیے کافی ہو۔", true),
+            VerseItem(103, 2, "103:2", "إِنَّ الْإِنسَانَ لَفِي خُسْرٍ", "Indeed, humanity is in loss,", "بے شک انسان گھاٹے میں ہے۔", "غفلت میں گزرتا وقت برف کی طرح پگھل رہا ہے۔", true),
+            VerseItem(103, 3, "103:3", "إِلَّا الَّذِينَ آمَنُوا وَعَمِلُوا الصَّالِحَاتِ وَتَوَاصَوْا بِالْحَقِّ وَتَوَاصَوْا بِالصَّبْرِ", "Except for those who have believed, done righteous deeds, and advised each other to truth and advised each other to patience.", "سوائے ان لوگوں کے جو ایمان لائے اور نیک عمل کیے اور ایک دوسرے کو حق کی اور صبر کی وصیت کی۔", "نجات کے چار ستون: پختہ ایمان، نیک عمل، حق کی تلقین اور صبر و استقامت۔", true)
         ),
         112 to listOf(
-            VerseItem(112, 1, "112:1", "قُلْ هُوَ اللَّهُ أَحَدٌ", "Say: He is Allah, the Indivisible One.", "Pure Tawhid — equivalent in weight to one-third of the Qur'an's message."),
-            VerseItem(112, 2, "112:2", "اللَّهُ الصَّمَدُ", "Allah, the Eternal Refuge.", "All contingent beings rely upon Him; He relies upon nothing."),
-            VerseItem(112, 3, "112:3", "لَمْ يَلِدْ وَلَمْ يُولَدْ", "He neither begets nor is born,", "Transcends biological, temporal, and contingent origination."),
-            VerseItem(112, 4, "112:4", "وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ", "Nor is there to Him any equivalent.", "Utter transcendence paired with nearness to the sincere heart.")
+            VerseItem(112, 1, "112:1", "قُلْ هُوَ اللَّهُ أَحَدٌ", "Say: He is Allah, the Indivisible One.", "کہہ دیجیے کہ وہ اللہ ایک (یکتا) ہے۔", "خالص توحید — حدیث کے مطابق یہ سورت ثلثِ قرآن کے برابر ہے۔", true),
+            VerseItem(112, 2, "112:2", "اللَّهُ الصَّمَدُ", "Allah, the Eternal Refuge.", "اللہ بے نیاز (سب کا سہارا) ہے۔", "ہر مخلوق اس کی محتاج ہے اور وہ کسی کا محتاج نہیں۔", true),
+            VerseItem(112, 3, "112:3", "لَمْ يَلِدْ وَلَمْ يُولَدْ", "He neither begets nor is born,", "نہ اس سے کوئی پیدا ہوا اور نہ وہ کسی سے پیدا ہوا۔", "اللہ تعالیٰ تمام مادی و زمانی حدود سے پاک ہے۔", true),
+            VerseItem(112, 4, "112:4", "وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ", "Nor is there to Him any equivalent.", "اور اس کا کوئی ہمسر نہیں۔", "کمالِ تنزیہ کے ساتھ بندے کے دل سے بے پناہ قرب۔", true)
         )
     )
 
@@ -197,7 +209,7 @@ object ClassicalAnthology {
             era = "5th/11th Century · Baghdad & Tus",
             arabicExcerpt = "اعْلَمْ أَنَّ مِثَالَ الْقَلْبِ كَالْمِرْآةِ، وَمِثَالَ الْعُلُومِ كَالصُّوَرِ، فَلَا تَتَجَلَّى حَقَائِقُ الْعُلُومِ فِي الْقَلْبِ إِلَّا إِذَا صُقِلَتْ مِرْآتُهُ بِالذِّكْرِ وَالصِّدْقِ وَتَرْكِ الْغَفْلَةِ.",
             englishTranslation = "Know that the heart is like a polished mirror, and true forms of knowledge are like reflections within it. The realities of knowledge do not shine clearly in the heart until its mirror is polished through remembrance (dhikr), truthfulness (sidq), and abandoning heedlessness.",
-            commentary = "Al-Ghazali frames epistemology and spiritual purification as one unified discipline: cognitive clarity requires ethical and contemplative clarity. Tap 'الْقَلْبِ', 'الْعُلُومِ', or 'بِالذِّكْرِ' above to trace their triliteral roots."
+            commentary = "Al-Ghazali frames epistemology and spiritual purification as one unified discipline. Tap any Arabic word above to inspect its Qur'anic root."
         ),
         ClassicalWork(
             id = "ghazali_mishkat",
@@ -215,7 +227,7 @@ object ClassicalAnthology {
             era = "6th–7th/12th–13th Century · Andalusia & Damascus",
             arabicExcerpt = "لَقَدْ صَارَ قَلْبِي قَابِلًا كُلَّ صُورَةٍ، وَالْمَعْرِفَةُ تَتَّسِعُ بِقَدْرِ صَفَاءِ الْقَلْبِ وَتَحَقُّقِهِ بِالْعُبُودِيَّةِ وَالْحَقِّ.",
             englishTranslation = "My heart has become capable of receiving every form; direct recognition (ma'rifah) expands in proportion to the clarity of the heart and its grounding in humble servanthood ('ubudiyyah) and Truth (Al-Haqq).",
-            commentary = "In Akbarian scholarship, intellectual humility and receptivity—not rigid ego—allow the intellect to witness new horizons cleanly."
+            commentary = "In Akbarian scholarship, intellectual humility and receptivity allow the intellect to witness new horizons cleanly."
         ),
         ClassicalWork(
             id = "ibn_ataillah_hikam",
@@ -224,7 +236,7 @@ object ClassicalAnthology {
             era = "7th–8th/13th–14th Century · Alexandria & Cairo",
             arabicExcerpt = "مِنْ عَلَامَاتِ الِاعْتِمَادِ عَلَى الْعَمَلِ نُقْصَانُ الرَّجَاءِ عِنْدَ وُجُودِ الزَّلَلِ. أَرِحْ نَفْسَكَ مِنَ التَّدْبِيرِ، فَمَا قَامَ بِهِ غَيْرُكَ عَنْكَ لَا تَقُمْ بِهِ لِنَفْسِكَ.",
             englishTranslation = "One of the signs of relying upon your own deeds rather than Divine grace is losing hope whenever you stumble. Rest your soul from anxious self-management; what Another has undertaken for you, do not exhaust yourself trying to control.",
-            commentary = "Shadhili commentators clarify: Ibn Ata'illah does not oppose diligent planning; he heals anxious obsession with controlling outcomes beyond human agency."
+            commentary = "Shadhili commentators clarify: Ibn Ata'illah heals anxious obsession with controlling outcomes beyond human agency."
         ),
         ClassicalWork(
             id = "rumi_masnavi",
@@ -233,7 +245,7 @@ object ClassicalAnthology {
             era = "7th/13th Century · Konya",
             arabicExcerpt = "اسْتَمِعْ إِلَى حِكْمَةِ الصَّمْتِ وَالْحُبِّ؛ فَإِنَّ الْعِلْمَ بِغَيْرِ حُبٍّ وَصَبْرٍ قِشْرٌ بِلَا لُبٍّ، وَالْقَلْبُ السَّكِينُ يَسْمَعُ نِدَاءَ الْحَقِّ.",
             englishTranslation = "Listen to the wisdom of stillness and love: knowledge without love and steadfastness is a shell without a kernel. Only the tranquil heart (qalb sakin) hears the subtle call of the Real amidst the noise of the world.",
-            commentary = "Rumi repeatedly bridges scholarly reason ('aql juz'i) with luminous spiritual intelligence ('aql kulli) grounded in presence and compassion."
+            commentary = "Rumi bridges scholarly reason ('aql juz'i) with luminous spiritual intelligence ('aql kulli) grounded in presence and compassion."
         )
     )
 }

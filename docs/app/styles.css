@@ -18,6 +18,14 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: "NastaliqQalam";
+  src: url("fonts/noto_nastaliq_urdu_regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root,
 [data-shade="warm"] {
   /* Authentic BOOX / Kindle Warm Amber Frontlight on Carta Paper */
@@ -156,6 +164,14 @@ html, body {
   font-family: "AmiriQalam", "Geeza Pro", Georgia, serif;
   direction: rtl;
   unicode-bidi: isolate;
+}
+
+.urdu {
+  font-family: "NastaliqQalam", "AmiriQalam", Georgia, serif;
+  direction: rtl;
+  unicode-bidi: isolate;
+  text-align: right;
+  line-height: 2.25;
 }
 
 /* Shell Layout */

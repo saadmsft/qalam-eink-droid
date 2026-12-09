@@ -1,6 +1,7 @@
 package com.qalam.bayan.ui
 
 import android.app.Application
+import android.content.Context
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.qalam.bayan.data.ArabicRootEntry
@@ -11,7 +12,9 @@ import com.qalam.bayan.data.QuranApiClient
 import com.qalam.bayan.data.RootWeaveLexicon
 import com.qalam.bayan.data.SurahMeta
 import com.qalam.bayan.data.TafsirEdition
+import com.qalam.bayan.data.UrduTranslationEdition
 import com.qalam.bayan.data.VerseItem
+import com.qalam.bayan.data.WordGloss
 import com.qalam.core.eink.hardware.HardwarePageAction
 import com.qalam.core.eink.reader.EInkPaginator
 import com.qalam.core.eink.vault.MarkdownVault
@@ -34,21 +37,33 @@ enum class BayanTab(val label: String, val glyph: String) {
     TADABBUR("NOTES", "✎")
 }
 
+enum class BayanPaperMode(val label: String) {
+    PAPER("PAPER"),
+    WARM("WARM"),
+    OBSIDIAN("DARK")
+}
+
 data class BayanUiState(
     val activeTab: BayanTab = BayanTab.QURAN,
     val cachedSurahs: Set<Int> = emptySet(),
+    val totalRootsCount: Int = RootWeaveLexicon.entries.size,
+    val totalIndexedWords: Int = RootWeaveLexicon.totalIndexedWords,
     val openedSurah: SurahMeta? = null,
     val surahVerses: List<VerseItem> = emptyList(),
+    val initialVerseNumber: Int = 1,
     val isLoadingSurah: Boolean = false,
-    val tafsirEdition: TafsirEdition = TafsirEdition.IBN_KATHIR,
-    val showTranslation: Boolean = true,
+    val urduEdition: UrduTranslationEdition = UrduTranslationEdition.JALANDHARI,
+    val tafsirEdition: TafsirEdition = TafsirEdition.IBN_KATHIR_UR,
+    val showUrdu: Boolean = true,
+    val showEnglish: Boolean = true,
     val showTafsir: Boolean = true,
     val classicalWorks: List<ClassicalWork> = ClassicalAnthology.classicalWorks,
     val openedWork: ClassicalWork? = null,
     val inspectedWord: String = "",
+    val inspectedGloss: WordGloss? = null,
     val inspectedRoot: ArabicRootEntry? = null,
     val annotatedVerses: List<VerseItem> = emptyList(),
-    val darkInk: Boolean = false,
+    val paperMode: BayanPaperMode = BayanPaperMode.PAPER,
     val cleanInkPhase: Int = 0,
     val banner: String = "",
     val isTextInputActive: Boolean = false
@@ -57,8 +72,24 @@ data class BayanUiState(
 class BayanViewModel(application: Application) : AndroidViewModel(application) {
 
     private val db = BayanDatabase(application)
+    private val prefs = application.getSharedPreferences("bayan_prefs", Context.MODE_PRIVATE)
 
-    private val _uiState = MutableStateFlow(BayanUiState())
+    private val _uiState = MutableStateFlow(
+        BayanUiState(
+            showUrdu = prefs.getBoolean("show_urdu", true),
+            showEnglish = prefs.getBoolean("show_english", true),
+            showTafsir = prefs.getBoolean("show_tafsir", true),
+            urduEdition = runCatching {
+                UrduTranslationEdition.valueOf(prefs.getString("urdu_ed", UrduTranslationEdition.JALANDHARI.name)!!)
+            }.getOrDefault(UrduTranslationEdition.JALANDHARI),
+            tafsirEdition = runCatching {
+                TafsirEdition.valueOf(prefs.getString("tafsir_ed", TafsirEdition.IBN_KATHIR_UR.name)!!)
+            }.getOrDefault(TafsirEdition.IBN_KATHIR_UR),
+            paperMode = runCatching {
+                BayanPaperMode.valueOf(prefs.getString("paper_mode", BayanPaperMode.PAPER.name)!!)
+            }.getOrDefault(BayanPaperMode.PAPER)
+        )
+    )
     val uiState: StateFlow<BayanUiState> = _uiState.asStateFlow()
 
     private val _hardwareEvents = MutableSharedFlow<HardwarePageAction>(extraBufferCapacity = 4)
@@ -66,6 +97,7 @@ class BayanViewModel(application: Application) : AndroidViewModel(application) {
 
     init {
         viewModelScope.launch(Dispatchers.IO) {
+            RootWeaveLexicon.ensureLoaded(getApplication())
             db.seedOfflineSurahsIfNeeded()
             refreshLocal()
         }
@@ -78,6 +110,8 @@ class BayanViewModel(application: Application) : AndroidViewModel(application) {
         _uiState.update {
             it.copy(
                 cachedSurahs = cached,
+                totalRootsCount = RootWeaveLexicon.entries.size,
+                totalIndexedWords = RootWeaveLexicon.totalIndexedWords,
                 annotatedVerses = notes,
                 classicalWorks = ClassicalAnthology.classicalWorks + locals
             )
@@ -91,28 +125,47 @@ class BayanViewModel(application: Application) : AndroidViewModel(application) {
                 openedSurah = null,
                 openedWork = null,
                 inspectedWord = "",
+                inspectedGloss = null,
                 inspectedRoot = null
             )
         }
     }
 
-    fun openSurah(meta: SurahMeta, forceRemoteRefresh: Boolean = false) {
+    fun jumpToVerseRef(verseKey: String) {
+        val parts = verseKey.trim().split(":")
+        val surahNum = parts.getOrNull(0)?.toIntOrNull() ?: return
+        val ayahNum = parts.getOrNull(1)?.toIntOrNull() ?: 1
+        val meta = ClassicalAnthology.all114Surahs.firstOrNull { it.number == surahNum } ?: return
+        openSurah(meta, initialAyah = ayahNum)
+    }
+
+    fun openSurah(meta: SurahMeta, forceRemoteRefresh: Boolean = false, initialAyah: Int = 1) {
         _uiState.update {
             it.copy(
                 openedSurah = meta,
                 openedWork = null,
+                initialVerseNumber = initialAyah,
                 inspectedWord = "",
+                inspectedGloss = null,
                 inspectedRoot = null
             )
         }
         viewModelScope.launch {
             val local = withContext(Dispatchers.IO) { db.getSurahVerses(meta.number) }
-            if (local.isNotEmpty() && !forceRemoteRefresh) {
+            val isComplete = local.isNotEmpty() &&
+                local.any { it.urduTranslation.isNotBlank() } &&
+                local.any { it.englishTranslation.isNotBlank() } &&
+                local.any { it.wordGlossesJson.isNotBlank() }
+            if (isComplete && !forceRemoteRefresh) {
                 _uiState.update { it.copy(surahVerses = local, isLoadingSurah = false) }
                 return@launch
             }
             _uiState.update { it.copy(surahVerses = local, isLoadingSurah = true) }
-            val res = QuranApiClient.fetchSurahWithTafsir(meta.number, _uiState.value.tafsirEdition)
+            val res = QuranApiClient.fetchSurahWithUrduAndTafsir(
+                surahNumber = meta.number,
+                urduEdition = _uiState.value.urduEdition,
+                tafsirEdition = _uiState.value.tafsirEdition
+            )
             if (res.isSuccess) {
                 val fetched = res.getOrThrow()
                 withContext(Dispatchers.IO) {
@@ -121,7 +174,7 @@ class BayanViewModel(application: Application) : AndroidViewModel(application) {
                 }
                 val reloaded = withContext(Dispatchers.IO) { db.getSurahVerses(meta.number) }
                 _uiState.update { it.copy(surahVerses = reloaded, isLoadingSurah = false) }
-                showBanner("CACHED SURAH ${meta.englishName.uppercase()} OFFLINE")
+                showBanner("CACHED SURAH ${meta.englishName.uppercase()} (URDU + EN + WORDS)")
             } else {
                 _uiState.update { it.copy(isLoadingSurah = false) }
                 showBanner("ONLINE FETCH FAILED: ${res.exceptionOrNull()?.message ?: "OFFLINE"}")
@@ -129,36 +182,84 @@ class BayanViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
+    fun selectUrduEdition(edition: UrduTranslationEdition) {
+        prefs.edit().putString("urdu_ed", edition.name).apply()
+        _uiState.update { it.copy(urduEdition = edition) }
+        val current = _uiState.value.openedSurah ?: return
+        openSurah(current, forceRemoteRefresh = true, initialAyah = _uiState.value.initialVerseNumber)
+    }
+
     fun selectTafsirEdition(edition: TafsirEdition) {
+        prefs.edit().putString("tafsir_ed", edition.name).apply()
         _uiState.update { it.copy(tafsirEdition = edition) }
         val current = _uiState.value.openedSurah ?: return
-        openSurah(current, forceRemoteRefresh = true)
+        openSurah(current, forceRemoteRefresh = true, initialAyah = _uiState.value.initialVerseNumber)
     }
 
     fun closeReader() {
         _uiState.update {
-            it.copy(openedSurah = null, openedWork = null, inspectedWord = "", inspectedRoot = null)
+            it.copy(
+                openedSurah = null,
+                openedWork = null,
+                inspectedWord = "",
+                inspectedGloss = null,
+                inspectedRoot = null
+            )
         }
     }
 
     fun openWork(work: ClassicalWork) {
         _uiState.update {
-            it.copy(openedWork = work, openedSurah = null, inspectedWord = "", inspectedRoot = null)
+            it.copy(
+                openedWork = work,
+                openedSurah = null,
+                inspectedWord = "",
+                inspectedGloss = null,
+                inspectedRoot = null
+            )
         }
     }
 
-    fun inspectArabicWord(word: String) {
+    fun inspectArabicWord(word: String, gloss: WordGloss? = null) {
         val root = RootWeaveLexicon.lookupWord(word)
-        _uiState.update { it.copy(inspectedWord = word, inspectedRoot = root) }
+        _uiState.update {
+            it.copy(
+                inspectedWord = word,
+                inspectedGloss = gloss,
+                inspectedRoot = root
+            )
+        }
     }
 
     fun clearInspectedWord() {
-        _uiState.update { it.copy(inspectedWord = "", inspectedRoot = null) }
+        _uiState.update { it.copy(inspectedWord = "", inspectedGloss = null, inspectedRoot = null) }
     }
 
-    fun toggleTranslation() = _uiState.update { it.copy(showTranslation = !it.showTranslation) }
-    fun toggleTafsir() = _uiState.update { it.copy(showTafsir = !it.showTafsir) }
-    fun toggleDarkInk() = _uiState.update { it.copy(darkInk = !it.darkInk) }
+    fun toggleUrdu() {
+        val next = !_uiState.value.showUrdu
+        prefs.edit().putBoolean("show_urdu", next).apply()
+        _uiState.update { it.copy(showUrdu = next) }
+    }
+
+    fun toggleEnglish() {
+        val next = !_uiState.value.showEnglish
+        prefs.edit().putBoolean("show_english", next).apply()
+        _uiState.update { it.copy(showEnglish = next) }
+    }
+
+    fun toggleTafsir() {
+        val next = !_uiState.value.showTafsir
+        prefs.edit().putBoolean("show_tafsir", next).apply()
+        _uiState.update { it.copy(showTafsir = next) }
+    }
+
+    fun cyclePaperMode() {
+        val all = BayanPaperMode.entries
+        val next = all[(all.indexOf(_uiState.value.paperMode) + 1) % all.size]
+        prefs.edit().putString("paper_mode", next.name).apply()
+        _uiState.update { it.copy(paperMode = next) }
+    }
+
     fun setTextInputActive(active: Boolean) = _uiState.update { it.copy(isTextInputActive = active) }
     fun emitHardwarePage(action: HardwarePageAction) { _hardwareEvents.tryEmit(action) }
 
@@ -179,9 +280,16 @@ class BayanViewModel(application: Application) : AndroidViewModel(application) {
                     appendLine()
                     appendLine("## Arabic")
                     appendLine(verse.arabicUthmani)
-                    appendLine()
-                    appendLine("## Translation")
-                    appendLine(verse.englishTranslation)
+                    if (verse.urduTranslation.isNotBlank()) {
+                        appendLine()
+                        appendLine("## Urdu Translation")
+                        appendLine(verse.urduTranslation)
+                    }
+                    if (verse.englishTranslation.isNotBlank()) {
+                        appendLine()
+                        appendLine("## English Translation")
+                        appendLine(verse.englishTranslation)
+                    }
                     if (verse.tafsirText.isNotBlank()) {
                         appendLine()
                         appendLine("## Tafsir")
@@ -196,7 +304,7 @@ class BayanViewModel(application: Application) : AndroidViewModel(application) {
                     subFolder = "tadabbur",
                     slug = "surah-${verse.verseKey.replace(':', '-')}",
                     title = "Tadabbur ${verse.verseKey}",
-                    tags = listOf("bayan", "tadabbur", "quran"),
+                    tags = listOf("bayan", "tadabbur", "quran", "urdu"),
                     bodyMarkdown = md
                 )
                 showBanner(if (res.isSuccess) "NOTE EXPORTED TO ${res.getOrThrow()}" else "NOTE SAVED LOCALLY")
@@ -218,7 +326,7 @@ class BayanViewModel(application: Application) : AndroidViewModel(application) {
                 era = "Imported File",
                 arabicExcerpt = arabicPart.ifBlank { rawText.take(4000) },
                 englishTranslation = englishPart,
-                commentary = "Imported from local storage. Tap any Arabic word to inspect its triliteral root.",
+                commentary = "Imported from local storage. Tap any Arabic word to inspect its root.",
                 isLocalImport = true
             )
             withContext(Dispatchers.IO) {
@@ -243,7 +351,7 @@ class BayanViewModel(application: Application) : AndroidViewModel(application) {
     fun showBanner(msg: String) {
         _uiState.update { it.copy(banner = msg) }
         viewModelScope.launch {
-            delay(4000)
+            delay(4200)
             _uiState.update { if (it.banner == msg) it.copy(banner = "") else it }
         }
     }

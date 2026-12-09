@@ -287,7 +287,11 @@ sequenceDiagram
     bayanSearch: "",
     bayanSurahNum: null,
     bayanVersesCache: savedPrefs.bayanVersesCache || { ...DATA.seedVerses },
-    bayanTafsirId: 169,
+    bayanUrduId: savedPrefs.bayanUrduId || 234,
+    bayanTafsirId: savedPrefs.bayanTafsirId || 160,
+    bayanShowUrdu: true,
+    bayanShowEn: true,
+    bayanRootsLimit: 48,
     inspectedWord: "",
     inspectedRoot: null,
     // Waraq
@@ -1084,21 +1088,29 @@ sequenceDiagram
   }
 
   function renderBayanTab() {
+    const allRoots = (window.QALAM_ALL_ROOTS && window.QALAM_ALL_ROOTS.roots) || [];
+    const totalRoots = allRoots.length || DATA.roots.length;
+
     const rootBanner = state.inspectedWord ? `
       <div class="hud-card">
         <div class="hud-head">
-          <span>ROOT-WEAVE MICROSCOPE // <span class="arabic" style="font-size:16px;">${esc(state.inspectedWord)}</span></span>
-          <button class="btn btn-sm" id="clearRootBtn" type="button">✕ CLOSE</button>
+          <span>ROOT-WEAVE MICROSCOPE // <span class="arabic" style="font-size:17px;">${esc(state.inspectedWord)}</span></span>
+          <div style="display:flex;gap:6px;align-items:center;">
+            ${state.inspectedRoot?.occurrences ? `<span class="tag tag-inv">${state.inspectedRoot.occurrences}× IN QUR'AN</span>` : ""}
+            <button class="btn btn-sm" id="clearRootBtn" type="button">✕ CLOSE</button>
+          </div>
         </div>
-        <div class="hud-body">
+        <div class="hud-body" style="display:flex;flex-direction:column;gap:6px;">
           ${state.inspectedRoot
             ? `<div class="row-between">
-                <strong style="font-size:16px;">${esc(state.inspectedRoot.rootTranslit)} — ${esc(state.inspectedRoot.coreMeaning)}</strong>
+                <strong style="font-size:15px;">${esc(state.inspectedRoot.rootTranslit.toUpperCase())} — ${esc(state.inspectedRoot.coreMeaning)}</strong>
                 <span class="arabic" style="font-size:24px;font-weight:700;">${esc(state.inspectedRoot.rootArabic)}</span>
               </div>
-              <p class="arabic" style="font-size:17px;margin:6px 0;text-align:right;">${esc(state.inspectedRoot.derivatives.join(" · "))}</p>
-              <p class="sans" style="font-size:13.5px;color:var(--ink-2);">${esc(state.inspectedRoot.contemplativeNuance)}</p>`
-            : `<p class="mono" style="font-size:11px;color:var(--muted);">Normalized stem: ${esc(ENG.normalizeArabic(state.inspectedWord))} — try key Qur'anic roots like قلب، علم، رحم، هدى، نور، صبر، ذكر.</p>`}
+              ${state.inspectedRoot.urduMeaning ? `<div class="urdu" style="font-size:17px;">${esc(state.inspectedRoot.urduMeaning)}</div>` : ""}
+              ${(state.inspectedRoot.derivatives || []).length ? `<p class="arabic" style="font-size:17px;text-align:right;">${esc(state.inspectedRoot.derivatives.join(" · "))}</p>` : ""}
+              ${state.inspectedRoot.contemplativeNuance ? `<p class="sans" style="font-size:13px;color:var(--ink-2);">${esc(state.inspectedRoot.contemplativeNuance)}</p>` : ""}
+              ${(state.inspectedRoot.crossRefs || []).length ? `<div class="chip-row">${state.inspectedRoot.crossRefs.slice(0, 6).map((ref) => `<button class="btn btn-sm" data-jump-ref="${esc(ref)}" type="button">↗ ${esc(ref)}</button>`).join("")}</div>` : ""}`
+            : `<p class="mono" style="font-size:11px;color:var(--muted);">Particle / stem: ${esc(ENG.normalizeArabic(state.inspectedWord))} (no triliteral root assigned).</p>`}
         </div>
       </div>` : "";
 
@@ -1107,26 +1119,38 @@ sequenceDiagram
       const verses = state.bayanVersesCache[String(state.bayanSurahNum)] || [];
       return `
         <div class="row-between">
-          <div style="display:flex;gap:8px;align-items:center;">
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
             <button class="btn btn-sm" id="bayanBackSurah" type="button">◂ ALL 114 SURAHS</button>
             <strong class="mono">${meta.number}. ${meta.englishName.toUpperCase()} (${meta.meaning.toUpperCase()})</strong>
           </div>
           <div class="chip-row">
-            ${[{ id: 169, label: "IBN KATHIR" }, { id: 168, label: "MA'ARIF" }, { id: 817, label: "TAZKIRUL" }].map((t) =>
-              `<button class="chip ${state.bayanTafsirId === t.id ? "active" : ""}" data-tafsir="${t.id}">${t.label}</button>`
+            <button class="chip ${state.bayanShowUrdu ? "active" : ""}" id="toggleBayanUrdu">اردو</button>
+            <button class="chip ${state.bayanShowEn ? "active" : ""}" id="toggleBayanEn">EN</button>
+            ${[{ id: 234, label: "JALANDHARI" }, { id: 158, label: "DR. ISRAR" }, { id: 97, label: "MAUDUDI" }].map((u) =>
+              `<button class="chip ${state.bayanUrduId === u.id ? "active" : ""}" data-urdu-ed="${u.id}">${u.label}</button>`
             ).join("")}
           </div>
         </div>
+        <div class="chip-row">
+          ${[
+            { id: 160, label: "ابنِ کثیر (اردو)" },
+            { id: 159, label: "بیان القرآن (اردو)" },
+            { id: 818, label: "تذکیر القرآن (اردو)" },
+            { id: 169, label: "IBN KATHIR (EN)" },
+            { id: 168, label: "MA'ARIF (EN)" }
+          ].map((t) => `<button class="chip ${state.bayanTafsirId === t.id ? "active" : ""}" data-tafsir="${t.id}">${t.label}</button>`).join("")}
+        </div>
         ${rootBanner}
-        <div class="mono" style="font-size:10px;color:var(--muted);">TIP: CLICK ANY ARABIC WORD TO INSPECT ITS 3-LETTER ROOT</div>
+        <div class="mono" style="font-size:10px;color:var(--muted);">TAP ANY ARABIC WORD TO INSPECT ITS ROOT FROM ALL ${totalRoots} QUR'ANIC ROOTS</div>
         ${verses.length === 0
-          ? `<div class="hud-card"><div class="hud-body mono">FETCHING SURAH ${esc(meta.englishName.toUpperCase())} FROM QURAN.COM API...</div></div>`
+          ? `<div class="hud-card"><div class="hud-body mono">FETCHING SURAH ${esc(meta.englishName.toUpperCase())} (URDU + ENGLISH + TAFSIR)...</div></div>`
           : verses.map((v) => {
               const tokens = (v.arabicUthmani || "").split(/\s+/).filter(Boolean);
               const wordsHtml = tokens.map((w) => {
                 const hasRoot = !!ENG.lookupArabicRoot(w, DATA.roots);
                 return `<span class="arabic-word ${hasRoot ? "has-root" : ""}" data-arword="${esc(w)}">${esc(w)}</span>`;
               }).join(" ");
+              const isUrduTafsir = [160, 159, 818, 157].includes(state.bayanTafsirId) || /[\u0600-\u06FF]/.test(v.tafsirText || "");
               return `
                 <div class="hud-card">
                   <div class="hud-head">
@@ -1135,25 +1159,35 @@ sequenceDiagram
                   </div>
                   <div class="hud-body" style="display:flex;flex-direction:column;gap:8px;">
                     <div class="arabic-verse-flow">${wordsHtml}</div>
-                    <p style="font-size:16px;border-top:1px solid var(--border-soft);padding-top:8px;">${esc(v.englishTranslation)}</p>
-                    ${v.tafsirText ? `<p class="sans" style="font-size:13px;background:var(--surface);padding:8px;color:var(--ink-2);"><strong>Tafsir:</strong> ${esc(v.tafsirText.slice(0, 620))}</p>` : ""}
+                    ${state.bayanShowUrdu && v.urduTranslation ? `<div class="urdu" style="font-size:18px;border-top:1px solid var(--border-soft);padding-top:8px;">${esc(v.urduTranslation)}</div>` : ""}
+                    ${state.bayanShowEn && v.englishTranslation ? `<p style="font-size:15.5px;border-top:1px solid var(--border-soft);padding-top:8px;">${esc(v.englishTranslation)}</p>` : ""}
+                    ${v.tafsirText ? `<div class="${isUrduTafsir ? "urdu" : "sans"}" style="font-size:${isUrduTafsir ? "15.5px" : "13px"};background:var(--surface);padding:9px;color:var(--ink-2);">${isUrduTafsir ? "" : "<strong>Tafsir:</strong> "}${esc(v.tafsirText.slice(0, 720))}</div>` : ""}
                   </div>
                 </div>`;
             }).join("")}`;
     }
 
     const q = state.bayanSearch.trim().toLowerCase();
+    const rawQ = state.bayanSearch.trim();
+    const normQ = ENG.normalizeArabic(rawQ);
     const surahs = DATA.surahs.filter((s) => !q || s.englishName.toLowerCase().includes(q) || s.meaning.toLowerCase().includes(q) || String(s.number) === q);
-    const roots = DATA.roots.filter((r) => !q || r.rootTranslit.toLowerCase().includes(q) || r.coreMeaning.toLowerCase().includes(q) || r.rootArabic.includes(q));
+    const matchedRoots = allRoots.filter((r) =>
+      !q ||
+      (r.t || "").toLowerCase().includes(q) ||
+      (r.en || "").toLowerCase().includes(q) ||
+      (r.ur || "").includes(rawQ) ||
+      (r.k || "").includes(rawQ) ||
+      (normQ.length >= 2 && (ENG.normalizeArabic(r.k).includes(normQ) || (r.d || []).some((d) => ENG.normalizeArabic(d).includes(normQ))))
+    );
 
     return `
       <div class="row-between">
         <div class="chip-row">
-          <button class="chip ${state.bayanSub === "quran" ? "active" : ""}" data-bsub="quran">QUR'AN (114)</button>
+          <button class="chip ${state.bayanSub === "quran" ? "active" : ""}" data-bsub="quran">QUR'AN · اردو (114)</button>
           <button class="chip ${state.bayanSub === "classics" ? "active" : ""}" data-bsub="classics">SUFI CLASSICS (${DATA.classicalWorks.length})</button>
-          <button class="chip ${state.bayanSub === "roots" ? "active" : ""}" data-bsub="roots">ROOT LEXICON (${DATA.roots.length})</button>
+          <button class="chip ${state.bayanSub === "roots" ? "active" : ""}" data-bsub="roots">ALL ROOTS (${totalRoots})</button>
         </div>
-        <input id="bayanSearchInput" class="eink-input" style="min-width:240px;" value="${esc(state.bayanSearch)}" placeholder="SEARCH SURAHS OR ROOTS..." />
+        <input id="bayanSearchInput" class="eink-input" style="min-width:260px;" value="${esc(state.bayanSearch)}" placeholder="SEARCH SURAHS OR ALL ${totalRoots} ROOTS (رحم, اردو, QALB)..." />
       </div>
       ${rootBanner}
       ${state.bayanSub === "quran" ? `
@@ -1167,7 +1201,7 @@ sequenceDiagram
                   <span class="arabic" style="font-size:21px;font-weight:700;">${esc(s.arabicName)}</span>
                 </div>
                 <div class="entry-title">${esc(s.englishName)}</div>
-                <div class="mono" style="font-size:10px;color:var(--muted);">${esc(s.meaning)} · ${s.verseCount} AYAT · ${cached ? "OFFLINE" : "ONLINE"}</div>
+                <div class="mono" style="font-size:10px;color:var(--muted);">${esc(s.meaning)} · ${s.verseCount} AYAT · ${cached ? "OFFLINE" : "UR+EN"}</div>
               </div>`;
           }).join("")}
         </div>` : state.bayanSub === "classics" ? `
@@ -1189,20 +1223,24 @@ sequenceDiagram
               </div>`;
           }).join("")}
         </div>` : `
+        <div class="mono" style="font-size:10.5px;color:var(--muted);">SHOWING ${Math.min(state.bayanRootsLimit, matchedRoots.length)} OF ${matchedRoots.length} MATCHING QUR'ANIC ROOTS (CLICK ANY VERSE REF TO OPEN SURAH)</div>
         <div class="grid-2">
-          ${roots.map((r) => `
+          ${matchedRoots.slice(0, state.bayanRootsLimit).map((r) => `
             <div class="hud-card">
-              <div class="hud-head"><span>${esc(r.rootTranslit.toUpperCase())}</span><span>${esc((r.crossRefs || []).join(", "))}</span></div>
-              <div class="hud-body">
+              <div class="hud-head"><span>${esc(r.t.toUpperCase())} · ${r.c}×</span><span>${esc((r.refs || []).slice(0, 3).join(", "))}</span></div>
+              <div class="hud-body" style="display:flex;flex-direction:column;gap:5px;">
                 <div class="row-between">
-                  <strong>${esc(r.coreMeaning)}</strong>
-                  <span class="arabic" style="font-size:22px;font-weight:700;">${esc(r.rootArabic)}</span>
+                  <strong>${esc(r.en || `Qur'anic Root (${r.t})`)}</strong>
+                  <span class="arabic" style="font-size:23px;font-weight:700;">${esc(r.r)}</span>
                 </div>
-                <p class="arabic" style="font-size:16px;text-align:right;margin:6px 0;">${esc((r.derivatives || []).join(" · "))}</p>
-                <p class="sans" style="font-size:12.5px;color:var(--ink-2);">${esc(r.contemplativeNuance)}</p>
+                ${r.ur ? `<div class="urdu" style="font-size:16px;">${esc(r.ur)}</div>` : ""}
+                <p class="arabic" style="font-size:16px;text-align:right;">${esc((r.d || []).join(" · "))}</p>
+                ${r.n ? `<p class="sans" style="font-size:12px;color:var(--ink-2);">${esc(r.n)}</p>` : ""}
+                <div class="chip-row">${(r.refs || []).slice(0, 4).map((ref) => `<button class="btn btn-sm" data-jump-ref="${esc(ref)}" type="button">↗ ${esc(ref)}</button>`).join("")}</div>
               </div>
             </div>`).join("")}
-        </div>`}`;
+        </div>
+        ${matchedRoots.length > state.bayanRootsLimit ? `<button class="btn btn-inv" id="loadMoreRootsBtn" type="button">LOAD MORE ROOTS (${matchedRoots.length - state.bayanRootsLimit} REMAINING)</button>` : ""}`}`;
   }
 
   function renderWaraqTab() {
@@ -1531,17 +1569,42 @@ sequenceDiagram
         const num = Number(el.dataset.openSurah);
         state.bayanSurahNum = num;
         render();
-        if (!state.bayanVersesCache[String(num)]) {
-          await fetchSurahFromQuranCom(num, state.bayanTafsirId);
+        const existing = state.bayanVersesCache[String(num)];
+        if (!existing || !existing.some((v) => v.urduTranslation)) {
+          await fetchSurahFromQuranCom(num, state.bayanUrduId, state.bayanTafsirId);
         }
+      };
+    });
+    const tUr = document.getElementById("toggleBayanUrdu");
+    if (tUr) tUr.onclick = () => { state.bayanShowUrdu = !state.bayanShowUrdu; render(); };
+    const tEn = document.getElementById("toggleBayanEn");
+    if (tEn) tEn.onclick = () => { state.bayanShowEn = !state.bayanShowEn; render(); };
+    host.querySelectorAll("[data-urdu-ed]").forEach((b) => {
+      b.onclick = async () => {
+        state.bayanUrduId = Number(b.dataset.urduEd);
+        if (state.bayanSurahNum) await fetchSurahFromQuranCom(state.bayanSurahNum, state.bayanUrduId, state.bayanTafsirId);
       };
     });
     host.querySelectorAll("[data-tafsir]").forEach((b) => {
       b.onclick = async () => {
         state.bayanTafsirId = Number(b.dataset.tafsir);
-        if (state.bayanSurahNum) await fetchSurahFromQuranCom(state.bayanSurahNum, state.bayanTafsirId);
+        if (state.bayanSurahNum) await fetchSurahFromQuranCom(state.bayanSurahNum, state.bayanUrduId, state.bayanTafsirId);
       };
     });
+    host.querySelectorAll("[data-jump-ref]").forEach((b) => {
+      b.onclick = async () => {
+        const surahNum = Number((b.dataset.jumpRef || "").split(":")[0]);
+        if (!surahNum) return;
+        state.bayanSurahNum = surahNum;
+        render();
+        const existing = state.bayanVersesCache[String(surahNum)];
+        if (!existing || !existing.some((v) => v.urduTranslation)) {
+          await fetchSurahFromQuranCom(surahNum, state.bayanUrduId, state.bayanTafsirId);
+        }
+      };
+    });
+    const moreRoots = document.getElementById("loadMoreRootsBtn");
+    if (moreRoots) moreRoots.onclick = () => { state.bayanRootsLimit += 60; render(); };
     host.querySelectorAll("[data-tadabbur]").forEach((b) => {
       b.onclick = () => {
         const vk = b.dataset.tadabbur;
@@ -1737,23 +1800,29 @@ sequenceDiagram
     render();
   }
 
-  async function fetchSurahFromQuranCom(num, tafsirId) {
+  async function fetchSurahFromQuranCom(num, urduId = 234, tafsirId = 160) {
     try {
-      const rawV = await smartFetchText(`https://api.quran.com/api/v4/verses/by_chapter/${num}?language=en&words=false&translations=131&fields=text_uthmani&per_page=300`, { accept: "application/json" });
+      const rawV = await smartFetchText(`https://api.quran.com/api/v4/verses/by_chapter/${num}?language=ur&words=false&translations=85,${urduId}&fields=text_uthmani&per_page=300`, { accept: "application/json" });
       const vData = JSON.parse(rawV);
       const tMap = {};
       try {
         const rawT = await smartFetchText(`https://api.quran.com/api/v4/tafsirs/${tafsirId}/by_chapter/${num}?per_page=300`, { accept: "application/json" });
         (JSON.parse(rawT).tafsirs || []).forEach((t) => { tMap[t.verse_key] = ENG.stripHtml(t.text || ""); });
       } catch (_) {}
-      state.bayanVersesCache[String(num)] = (vData.verses || []).map((v) => ({
-        surahNumber: num,
-        ayahNumber: v.verse_number,
-        verseKey: v.verse_key,
-        arabicUthmani: v.text_uthmani,
-        englishTranslation: ENG.stripHtml(v.translations?.[0]?.text || ""),
-        tafsirText: tMap[v.verse_key] || ""
-      }));
+      state.bayanVersesCache[String(num)] = (vData.verses || []).map((v) => {
+        const trs = v.translations || [];
+        const enObj = trs.find((t) => t.resource_id === 85);
+        const urObj = trs.find((t) => t.resource_id === urduId);
+        return {
+          surahNumber: num,
+          ayahNumber: v.verse_number,
+          verseKey: v.verse_key,
+          arabicUthmani: v.text_uthmani,
+          englishTranslation: ENG.stripHtml(enObj?.text || ""),
+          urduTranslation: ENG.stripHtml(urObj?.text || ""),
+          tafsirText: tMap[v.verse_key] || ""
+        };
+      });
       persistState();
       render();
     } catch (e) {
