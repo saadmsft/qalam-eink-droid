@@ -1,36 +1,93 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="paper">
+<html lang="en" data-shade="warm">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>QALAM E-Ink Droid — Monochrome Android Suite for BOOX Go 7</title>
-  <meta name="description" content="An open-source, zero-animation, stark monochrome Android E-Ink suite for BOOX Go 7 & Carta e-readers: Daily AI & Islamic Briefs, Celestial Astrolabe Desk HUD, Qur'an Root-Weave, Hugging Face Papers + 1-Bit Mermaid Diagrams, and Monochrome Launcher." />
-  <meta property="og:title" content="QALAM E-Ink Droid — Monochrome Suite for BOOX Go 7" />
-  <meta property="og:description" content="5 futuristic E-Ink Android apps + reusable :core-eink Jetpack Compose library built for 300ppi Carta displays and physical page-turn buttons." />
+  <title>QALAM E-Ink Droid — Warm Amber &amp; Monochrome Suite for BOOX Go 7, macOS &amp; Web</title>
+  <meta name="description" content="Open-source zero-animation monochrome &amp; warm yellowish E-Ink suite for BOOX Go 7, Android, macOS (.dmg) &amp; Web PWA: AI/Islamic Daily Briefs, Celestial Astrolabe HUD, Qur'an Root-Weave, HF/arXiv + 1-Bit Mermaid, KITAB (EPUB/MOBI/PDF/FB2), and Monochrome Launcher." />
+  <link rel="canonical" href="https://saadmsft.github.io/qalam-eink-droid/" />
+
+  <!-- OpenGraph / LinkedIn / WhatsApp / Reddit Rich Preview Card -->
   <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://saadmsft.github.io/qalam-eink-droid/" />
+  <meta property="og:title" content="QALAM E-Ink Droid — Calm E-Ink Software for BOOX Go 7, macOS &amp; Web" />
+  <meta property="og:description" content="6 native Android E-Ink apps + 914 KB Universal macOS .dmg + Warm Yellowish E-Ink Web PWA + reusable :core-eink Compose library. MIT Licensed." />
+  <meta property="og:image" content="https://saadmsft.github.io/qalam-eink-droid/assets/og-card.png" />
+  <meta property="og:image:width" content="1280" />
+  <meta property="og:image:height" content="640" />
+
+  <!-- X / Twitter Large Summary Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="QALAM E-Ink Droid — Warm Amber &amp; Monochrome Suite for BOOX Go 7 &amp; macOS" />
+  <meta name="twitter:description" content="Zero-animation E-Ink suite: Daily AI &amp; Islamic Briefs, Celestial Astrolabe HUD, Qur'an Root-Weave, HF Papers + 1-Bit Mermaid, KITAB EPUB/MOBI/PDF Reader &amp; Boox Launcher." />
+  <meta name="twitter:image" content="https://saadmsft.github.io/qalam-eink-droid/assets/og-card.png" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "QALAM E-Ink Droid & Mac Studio",
+    "operatingSystem": "Android, macOS, Web",
+    "applicationCategory": "UtilitiesApplication",
+    "license": "https://opensource.org/licenses/MIT",
+    "url": "https://saadmsft.github.io/qalam-eink-droid/",
+    "downloadUrl": "https://github.com/saadmsft/qalam-eink-droid/releases/tag/v1.1.0",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+
   <style>
-    :root {
-      --paper: #ffffff;
-      --surface: #f4f4f4;
-      --ink: #000000;
-      --ink-2: #222222;
-      --muted: #555555;
-      --border: #000000;
-      --border-soft: #999999;
-      --inv-bg: #000000;
-      --inv-fg: #ffffff;
+    :root,
+    [data-shade="warm"] {
+      --paper: #f4ebd0;
+      --surface: #eadfb9;
+      --ink: #1a160e;
+      --ink-2: #312a1c;
+      --muted: #61553d;
+      --border: #221c11;
+      --border-soft: #9c8c69;
+      --inv-bg: #1a160e;
+      --inv-fg: #f4ebd0;
+      --vignette: rgba(154, 114, 38, 0.14);
     }
 
-    [data-theme="obsidian"] {
-      --paper: #000000;
-      --surface: #141414;
-      --ink: #ffffff;
-      --ink-2: #e5e5e5;
-      --muted: #b0b0b0;
-      --border: #ffffff;
-      --border-soft: #666666;
-      --inv-bg: #ffffff;
-      --inv-fg: #000000;
+    [data-shade="sepia"] {
+      --paper: #ebd9a7;
+      --surface: #dfc98d;
+      --ink: #161108;
+      --ink-2: #2d2414;
+      --muted: #5a4a2c;
+      --border: #1e170a;
+      --border-soft: #8f7a4e;
+      --inv-bg: #161108;
+      --inv-fg: #ebd9a7;
+      --vignette: rgba(135, 90, 18, 0.22);
+    }
+
+    [data-shade="daylight"] {
+      --paper: #f9f8f4;
+      --surface: #eeece4;
+      --ink: #0c0c0b;
+      --ink-2: #242320;
+      --muted: #59554c;
+      --border: #11100e;
+      --border-soft: #969083;
+      --inv-bg: #0c0c0b;
+      --inv-fg: #f9f8f4;
+      --vignette: rgba(80, 75, 65, 0.05);
+    }
+
+    [data-shade="obsidian"] {
+      --paper: #12100c;
+      --surface: #1e1a13;
+      --ink: #ede3c9;
+      --ink-2: #d4c8a9;
+      --muted: #9e9172;
+      --border: #d9cca9;
+      --border-soft: #5c533e;
+      --inv-bg: #ede3c9;
+      --inv-fg: #12100c;
+      --vignette: rgba(0, 0, 0, 0.45);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -38,433 +95,221 @@
     body {
       background: var(--paper);
       color: var(--ink);
-      font-family: Georgia, "Times New Roman", serif;
+      font-family: "Iowan Old Style", "Palatino Linotype", Georgia, serif;
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
     }
 
-    .mono {
-      font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+    /* Authentic Matte Carta Grain + Amber Frontlight */
+    .eink-vignette {
+      position: fixed; inset: 0; pointer-events: none; z-index: 900;
+      background: radial-gradient(ellipse at center, transparent 58%, var(--vignette) 100%);
     }
-
-    .sans {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    .eink-amber {
+      position: fixed; inset: 0; pointer-events: none; z-index: 901;
+      background: #d99b26; mix-blend-mode: multiply;
+      opacity: var(--amber-extra, 0.05);
     }
+    .eink-grain {
+      position: fixed; inset: 0; pointer-events: none; z-index: 902;
+      opacity: 0.04;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='0.9'/%3E%3C/svg%3E");
+    }
+    .clean-flash { position: fixed; inset: 0; z-index: 9999; pointer-events: none; display: none; }
+    .clean-flash.p1 { display: block; background: #000000; }
+    .clean-flash.p2 { display: block; background: #f4ebd0; }
 
+    .mono { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; }
+    .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
     a { color: inherit; text-decoration: none; }
 
-    .container {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 0 20px;
-    }
+    .container { max-width: 1140px; margin: 0 auto; padding: 0 20px; }
 
     /* Top HUD Bar */
     .topbar {
       border-bottom: 2px solid var(--border);
       background: var(--paper);
-      position: sticky;
-      top: 0;
-      z-index: 20;
+      position: sticky; top: 0; z-index: 40;
     }
-
     .topbar-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 12px 0;
-      gap: 12px;
-      flex-wrap: wrap;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 10px 0; gap: 10px; flex-wrap: wrap;
     }
+    .brand { display: flex; align-items: center; gap: 11px; }
+    .brand-title { font-size: 14px; font-weight: 800; letter-spacing: 1.4px; }
+    .brand-sub { font-size: 9.5px; letter-spacing: 0.8px; color: var(--muted); }
+    .nav-actions { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
+    .warmth-pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      border: 1.5px solid var(--border); background: var(--surface);
+      padding: 4px 8px; font-size: 10px; font-weight: 700;
     }
+    .warmth-pill input { width: 58px; accent-color: var(--ink); cursor: pointer; }
 
-    .brand-title {
-      font-size: 15px;
-      font-weight: 800;
-      letter-spacing: 1.4px;
-    }
-
-    .brand-sub {
-      font-size: 10px;
-      letter-spacing: 0.8px;
-      color: var(--muted);
-    }
-
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
+    .eink-select {
+      border: 1.5px solid var(--border); background: var(--paper); color: var(--ink);
+      padding: 5px 8px; font-family: ui-monospace, Menlo, monospace; font-size: 10.5px; font-weight: 700;
     }
 
     .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      padding: 8px 14px;
-      border: 1.5px solid var(--border);
-      background: var(--paper);
-      color: var(--ink);
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 8px 13px; border: 1.5px solid var(--border);
+      background: var(--paper); color: var(--ink);
       font-family: ui-monospace, Menlo, Consolas, monospace;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.8px;
-      cursor: pointer;
-      text-transform: uppercase;
+      font-size: 11px; font-weight: 700; letter-spacing: 0.7px;
+      cursor: pointer; text-transform: uppercase;
     }
-
-    .btn-inv {
-      background: var(--inv-bg);
-      color: var(--inv-fg);
-    }
-
-    .btn:hover {
-      background: var(--inv-bg);
-      color: var(--inv-fg);
-    }
-
-    .btn-inv:hover {
-      background: var(--paper);
-      color: var(--ink);
-    }
+    .btn-sm { padding: 5px 9px; font-size: 10px; }
+    .btn-inv { background: var(--inv-bg); color: var(--inv-fg); }
+    .btn:hover { background: var(--inv-bg); color: var(--inv-fg); }
+    .btn-inv:hover { background: var(--paper); color: var(--ink); }
 
     /* Architectural Corner Bracket Card */
     .hud-card {
-      position: relative;
-      border: 1.5px solid var(--border);
-      background: var(--paper);
+      position: relative; border: 1.5px solid var(--border); background: var(--paper);
     }
-
     .hud-card::before, .hud-card::after {
-      content: "";
-      position: absolute;
-      width: 10px;
-      height: 10px;
-      pointer-events: none;
+      content: ""; position: absolute; width: 9px; height: 9px; pointer-events: none;
     }
-
-    .hud-card::before {
-      top: -2px; left: -2px;
-      border-top: 2px solid var(--border);
-      border-left: 2px solid var(--border);
-    }
-
-    .hud-card::after {
-      bottom: -2px; right: -2px;
-      border-bottom: 2px solid var(--border);
-      border-right: 2px solid var(--border);
-    }
-
+    .hud-card::before { top: -2px; left: -2px; border-top: 2px solid var(--border); border-left: 2px solid var(--border); }
+    .hud-card::after { bottom: -2px; right: -2px; border-bottom: 2px solid var(--border); border-right: 2px solid var(--border); }
     .hud-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 6px 12px;
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
-      font-family: ui-monospace, Menlo, Consolas, monospace;
-      font-size: 10.5px;
-      font-weight: 700;
-      letter-spacing: 0.8px;
-      text-transform: uppercase;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 6px 12px; background: var(--surface); border-bottom: 1px solid var(--border);
+      font-family: ui-monospace, Menlo, monospace; font-size: 10.5px; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase;
     }
-
-    .hud-body {
-      padding: 18px;
-    }
+    .hud-body { padding: 18px; }
 
     .tag {
-      display: inline-block;
-      border: 1px solid var(--border);
-      padding: 2px 7px;
-      font-family: ui-monospace, Menlo, Consolas, monospace;
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.6px;
-      text-transform: uppercase;
+      display: inline-block; border: 1px solid var(--border); padding: 2px 7px;
+      font-family: ui-monospace, Menlo, monospace; font-size: 10px; font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase;
     }
-
-    .tag-inv {
-      background: var(--inv-bg);
-      color: var(--inv-fg);
-    }
+    .tag-inv { background: var(--inv-bg); color: var(--inv-fg); }
 
     /* Hero */
-    .hero {
-      padding: 48px 0 36px;
-      border-bottom: 2px solid var(--border);
-    }
+    .hero { padding: 42px 0 36px; border-bottom: 2px solid var(--border); }
+    .hero-grid { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 26px; align-items: center; }
+    @media (max-width: 860px) { .hero-grid { grid-template-columns: 1fr; } }
+    .hero h1 { font-size: clamp(32px, 4.8vw, 52px); line-height: 1.08; letter-spacing: -0.6px; margin: 14px 0 14px; }
+    .hero-lead { font-size: 17.5px; color: var(--ink-2); max-width: 650px; margin-bottom: 20px; }
+    .hero-cta { display: flex; gap: 9px; flex-wrap: wrap; margin-bottom: 16px; }
 
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.35fr 0.65fr;
-      gap: 28px;
-      align-items: center;
-    }
-
-    @media (max-width: 820px) {
-      .hero-grid { grid-template-columns: 1fr; }
-    }
-
-    .hero h1 {
-      font-size: clamp(32px, 5vw, 52px);
-      line-height: 1.1;
-      letter-spacing: -0.5px;
-      margin: 14px 0 16px;
-    }
-
-    .hero-lead {
-      font-size: 18px;
-      color: var(--ink-2);
-      max-width: 650px;
-      margin-bottom: 22px;
-    }
-
-    .hero-cta {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 18px;
-    }
-
-    .stats-strip {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      border: 1.5px solid var(--border);
-      margin-top: 24px;
-    }
-
-    @media (max-width: 640px) {
-      .stats-strip { grid-template-columns: repeat(2, 1fr); }
-    }
-
-    .stat-cell {
-      padding: 12px 14px;
-      border-right: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-    }
-
+    .stats-strip { display: grid; grid-template-columns: repeat(4, 1fr); border: 1.5px solid var(--border); margin-top: 24px; }
+    @media (max-width: 640px) { .stats-strip { grid-template-columns: repeat(2, 1fr); } }
+    .stat-cell { padding: 12px 14px; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); }
     .stat-cell:last-child { border-right: none; }
-
-    .stat-num {
-      font-size: 24px;
-      font-weight: 800;
-      line-height: 1.1;
-    }
-
-    .stat-lbl {
-      font-size: 10px;
-      color: var(--muted);
-      letter-spacing: 0.7px;
-      margin-top: 3px;
-    }
+    .stat-num { font-size: 22px; font-weight: 800; line-height: 1.1; }
+    .stat-lbl { font-size: 9.5px; color: var(--muted); letter-spacing: 0.7px; margin-top: 3px; }
 
     /* Sections */
-    section {
-      padding: 44px 0;
-      border-bottom: 1.5px solid var(--border);
-    }
+    section { padding: 42px 0; border-bottom: 1.5px solid var(--border); }
+    .section-kicker { font-size: 11px; font-weight: 700; letter-spacing: 1.2px; color: var(--muted); text-transform: uppercase; margin-bottom: 6px; }
+    .section-title { font-size: clamp(24px, 3vw, 34px); line-height: 1.2; margin-bottom: 20px; }
 
-    .section-kicker {
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 1.2px;
-      color: var(--muted);
-      text-transform: uppercase;
-      margin-bottom: 6px;
+    /* Live Interactive Demo Drawer */
+    .live-demo-box {
+      display: none; margin-top: 22px; border: 2px solid var(--border); background: var(--paper);
     }
+    .live-demo-box.open { display: block; }
+    .live-demo-iframe { width: 100%; height: 680px; border: none; display: block; }
 
-    .section-title {
-      font-size: clamp(24px, 3.2vw, 34px);
-      line-height: 1.2;
-      margin-bottom: 22px;
-    }
-
-    /* Interactive App Tabs */
-    .app-tabs {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 20px;
-    }
-
+    /* App Tabs */
+    .app-tabs { display: flex; gap: 7px; flex-wrap: wrap; margin-bottom: 18px; }
     .app-tab {
-      padding: 9px 14px;
-      border: 1.5px solid var(--border);
-      background: var(--paper);
-      color: var(--ink);
-      font-family: ui-monospace, Menlo, Consolas, monospace;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.7px;
-      cursor: pointer;
+      padding: 9px 14px; border: 1.5px solid var(--border);
+      background: var(--paper); color: var(--ink);
+      font-family: ui-monospace, Menlo, monospace; font-size: 11.5px; font-weight: 700; letter-spacing: 0.7px; cursor: pointer;
     }
-
-    .app-tab.active {
-      background: var(--inv-bg);
-      color: var(--inv-fg);
-    }
-
-    .app-panel {
-      display: none;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 24px;
-      align-items: start;
-    }
-
+    .app-tab.active { background: var(--inv-bg); color: var(--inv-fg); }
+    .app-panel { display: none; grid-template-columns: 1.15fr 0.85fr; gap: 22px; align-items: start; }
     .app-panel.active { display: grid; }
+    @media (max-width: 820px) { .app-panel.active { grid-template-columns: 1fr; } }
 
-    @media (max-width: 820px) {
-      .app-panel.active { grid-template-columns: 1fr; }
-    }
-
-    .feature-list {
-      list-style: none;
-      margin: 16px 0 20px;
-      display: grid;
-      gap: 0;
-      border-top: 1px solid var(--border-soft);
-    }
-
+    .feature-list { list-style: none; margin: 14px 0 18px; border-top: 1px solid var(--border-soft); }
     .feature-list li {
-      position: relative;
-      padding: 10px 0 10px 18px;
-      border-bottom: 1px solid var(--border-soft);
-      font-size: 15px;
-      color: var(--ink-2);
+      position: relative; padding: 9px 0 9px 18px; border-bottom: 1px solid var(--border-soft);
+      font-size: 14.5px; color: var(--ink-2);
     }
-
     .feature-list li::before {
-      content: "▸";
-      position: absolute;
-      left: 0;
-      top: 10px;
-      font-family: ui-monospace, Menlo, Consolas, monospace;
-      font-weight: 700;
-      color: var(--ink);
+      content: "▸"; position: absolute; left: 0; top: 9px;
+      font-family: ui-monospace, Menlo, monospace; font-weight: 700; color: var(--ink);
     }
 
-    /* E-Reader Bezel Frame */
     .boox-frame {
-      border: 3px solid var(--border);
-      padding: 12px;
-      background: var(--surface);
-      max-width: 340px;
-      margin: 0 auto;
+      border: 2.5px solid var(--border); padding: 10px; background: var(--surface);
+      max-width: 360px; margin: 0 auto; cursor: zoom-in;
     }
+    .boox-frame img { width: 100%; display: block; border: 1.5px solid var(--border); }
+    .boox-caption { margin-top: 7px; display: flex; justify-content: space-between; font-size: 9.5px; color: var(--muted); letter-spacing: 0.6px; }
 
-    .boox-frame img {
-      width: 100%;
-      display: block;
-      border: 1.5px solid var(--border);
-    }
-
-    .boox-caption {
-      margin-top: 8px;
-      display: flex;
-      justify-content: space-between;
-      font-size: 10px;
-      color: var(--muted);
-      letter-spacing: 0.6px;
-    }
-
-    /* Suite Download Grid */
-    .apk-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(205px, 1fr));
-      gap: 14px;
-    }
-
+    .apk-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(225px, 1fr)); gap: 14px; }
     .apk-card {
-      border: 1.5px solid var(--border);
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 12px;
+      border: 1.5px solid var(--border); padding: 16px; background: var(--paper);
+      display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
     }
 
-    /* Core E-Ink & Architecture */
-    .two-col {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 20px;
-    }
-
-    @media (max-width: 820px) {
-      .two-col { grid-template-columns: 1fr; }
-    }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    @media (max-width: 820px) { .two-col { grid-template-columns: 1fr; } }
 
     pre {
-      background: var(--surface);
-      border: 1.5px solid var(--border);
-      padding: 14px;
-      overflow-x: auto;
-      font-family: ui-monospace, Menlo, Consolas, monospace;
-      font-size: 12px;
-      line-height: 1.55;
-      color: var(--ink);
+      background: var(--surface); border: 1.5px solid var(--border); padding: 14px;
+      overflow-x: auto; font-family: ui-monospace, Menlo, Consolas, monospace;
+      font-size: 11.5px; line-height: 1.48; color: var(--ink);
     }
 
-    .gallery-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-    }
+    .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    @media (max-width: 820px) { .gallery-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 520px) { .gallery-grid { grid-template-columns: 1fr; } }
 
-    @media (max-width: 820px) {
-      .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+    /* Lightbox */
+    .lightbox {
+      position: fixed; inset: 0; z-index: 1200; background: rgba(18, 16, 12, 0.92);
+      display: none; align-items: center; justify-content: center; padding: 24px; cursor: zoom-out;
     }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 94vw; max-height: 90vh; border: 3px solid #f4ebd0; }
 
-    @media (max-width: 520px) {
-      .gallery-grid { grid-template-columns: 1fr; }
-    }
-
-    footer {
-      padding: 28px 0 42px;
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    .footer-inner {
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-      align-items: center;
-    }
+    footer { padding: 28px 0 42px; font-size: 11.5px; color: var(--muted); }
+    .footer-inner { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; align-items: center; }
   </style>
 </head>
 <body>
+  <div class="eink-vignette" aria-hidden="true"></div>
+  <div class="eink-amber" aria-hidden="true"></div>
+  <div class="eink-grain" aria-hidden="true"></div>
+  <div class="clean-flash" id="cleanFlash" aria-hidden="true"></div>
+  <div class="lightbox" id="lightbox"><img id="lightboxImg" src="" alt="Preview"/></div>
 
   <!-- TOP NAVIGATION -->
   <header class="topbar">
     <div class="container topbar-inner">
       <div class="brand">
-        <svg width="30" height="30" viewBox="0 0 108 108" fill="none" aria-hidden="true">
+        <svg width="28" height="28" viewBox="0 0 108 108" fill="none" aria-hidden="true">
           <rect x="28" y="28" width="52" height="52" stroke="currentColor" stroke-width="5"/>
           <polygon points="54,16 92,54 54,92 16,54" stroke="currentColor" stroke-width="5"/>
           <circle cx="54" cy="54" r="7" fill="currentColor"/>
         </svg>
         <div>
           <div class="brand-title mono">QALAM // E-INK DROID</div>
-          <div class="brand-sub mono">MONOCHROME ANDROID SUITE FOR BOOX GO 7</div>
+          <div class="brand-sub mono">BOOX GO 7 · ANDROID · MACOS DMG · WARM WEB PWA</div>
         </div>
       </div>
 
       <nav class="nav-actions">
-        <a class="btn" href="#apps">Apps</a>
-        <a class="btn" href="#downloads">APKs + Mac</a>
-        <a class="btn" href="#core-eink">:core-eink</a>
-        <a class="btn btn-inv" href="app/">☀ Warm E-Ink Web App ▸</a>
-        <button id="polarityToggle" class="btn" type="button">◐ Obsidian</button>
-        <a class="btn" href="https://github.com/saadmsft/qalam-eink-droid" target="_blank" rel="noopener">GitHub ↗</a>
+        <label class="warmth-pill mono" title="Adjust Warm Yellowish E-Ink Frontlight">
+          <span>☀ WARM</span>
+          <input id="warmSlider" type="range" min="0" max="100" value="38" />
+        </label>
+        <select id="shadeSel" class="eink-select" aria-label="Paper Shade">
+          <option value="warm" selected>WARM AMBER</option>
+          <option value="sepia">DEEP SEPIA</option>
+          <option value="daylight">DAYLIGHT</option>
+          <option value="obsidian">OBSIDIAN</option>
+        </select>
+        <button id="cleanBtn" class="btn btn-sm" type="button">◈ CLEAN INK</button>
+        <a class="btn btn-sm btn-inv" href="app/">☀ LAUNCH WEB APP ▸</a>
+        <a class="btn btn-sm" id="starLink" href="https://github.com/saadmsft/qalam-eink-droid" target="_blank" rel="noopener">★ STAR ON GITHUB</a>
       </nav>
     </div>
   </header>
@@ -474,81 +319,72 @@
     <div class="container">
       <div class="hero-grid">
         <div>
-          <span class="tag tag-inv">OPEN SOURCE · MIT LICENSE · ANDROID 8+ / BOOX GO 7</span>
-          <h1>Calm, futuristic E-Ink software for deep tech &amp; contemplative study.</h1>
+          <span class="tag tag-inv">OPEN SOURCE · MIT · v1.1.0 · CI PASSING</span>
+          <h1>Warm, zero-glare E-Ink software for deep tech &amp; contemplative study.</h1>
           <p class="hero-lead sans">
-            Five zero-animation, stark monochrome Android apps and a reusable Jetpack Compose E-Ink library — engineered for 300 ppi Carta glass, physical page-turn buttons, offline-first knowledge, and shared Markdown vaults.
+            Six zero-animation Android E-Ink apps, a <strong>914 KB Universal macOS <code>.dmg</code></strong>, a <strong>Warm Yellowish Web PWA</strong>, and a reusable <code>:core-eink</code> Compose library — uniting AI architecture, Hugging Face papers, 1-bit Mermaid diagrams, EPUB/MOBI/PDF books, Qur’an Root-Weave, and offline celestial astronomy.
           </p>
           <div class="hero-cta">
-            <a class="btn btn-inv" href="app/">☀ Launch Warm Yellowish E-Ink Web App ▸</a>
-            <a class="btn btn-inv" href="https://github.com/saadmsft/qalam-eink-droid/releases/download/v1.1.0/QALAM-EInk-v1.0.0-macOS-Universal.dmg">⌘ Download macOS Universal .DMG</a>
-            <a class="btn" href="#downloads">↓ Download All 6 Boox APKs (v1.1.0)</a>
+            <a class="btn btn-inv" href="app/">☀ Launch Warm E-Ink Web App ▸</a>
+            <a class="btn btn-inv" href="https://github.com/saadmsft/qalam-eink-droid/releases/download/v1.1.0/QALAM-EInk-v1.0.0-macOS-Universal.dmg">⌘ macOS Universal .DMG (914 KB)</a>
+            <a class="btn" href="#downloads">↓ All 6 Boox APKs</a>
+            <button class="btn" id="toggleDemoBtn" type="button">▣ Try Live Preview Here</button>
           </div>
-          <div class="mono" style="font-size:11px; color:var(--muted);">
-            ▸ ZERO RIPPLES &nbsp;·&nbsp; ZERO TRACKING &nbsp;·&nbsp; HARDWARE BUTTONS NATIVE &nbsp;·&nbsp; OBSIDIAN VAULT SYNC
+          <div class="mono" style="font-size:10.5px; color:var(--muted);">
+            ▸ ZERO ANIMATIONS &nbsp;·&nbsp; ZERO TRACKERS &nbsp;·&nbsp; BOOX SIDE BUTTONS NATIVE &nbsp;·&nbsp; OBSIDIAN VAULT SYNC
           </div>
         </div>
 
-        <!-- Procedural Astrolabe / Rub el Hizb Showcase Box -->
+        <!-- BOOX Go 7 ASCII Blueprint Card -->
         <div class="hud-card">
           <div class="hud-head">
-            <span>SUITE ARCHITECTURE</span>
-            <span>6 MODULES</span>
+            <span>BOOX GO 7 // HARDWARE BLUEPRINT</span>
+            <span>300 PPI CARTA</span>
           </div>
-          <div class="hud-body" style="text-align:center;">
-            <svg viewBox="0 0 280 230" width="100%" fill="none" aria-label="QALAM E-Ink Architecture Emblem">
-              <!-- Outer Astrolabe & Horizon -->
-              <circle cx="140" cy="112" r="88" stroke="currentColor" stroke-width="2"/>
-              <circle cx="140" cy="112" r="56" stroke="currentColor" stroke-width="1.2" stroke-dasharray="5 5"/>
-              <line x1="20" y1="112" x2="260" y2="112" stroke="currentColor" stroke-width="1.8"/>
-              <line x1="140" y1="16" x2="140" y2="208" stroke="currentColor" stroke-width="1.2" stroke-dasharray="4 4"/>
-              <!-- Rub el Hizb core -->
-              <rect x="108" y="80" width="64" height="64" stroke="currentColor" stroke-width="2.2"/>
-              <polygon points="140,66 186,112 140,158 94,112" stroke="currentColor" stroke-width="2.2"/>
-              <circle cx="140" cy="112" r="6" fill="currentColor"/>
-              <!-- Orbital App Nodes -->
-              <circle cx="140" cy="24" r="6" fill="currentColor"/>
-              <circle cx="228" cy="112" r="6" fill="currentColor"/>
-              <circle cx="140" cy="200" r="6" fill="currentColor"/>
-              <circle cx="52" cy="112" r="6" fill="currentColor"/>
-              <text x="140" y="13" text-anchor="middle" fill="currentColor" font-family="monospace" font-size="10" font-weight="bold">QALAM</text>
-              <text x="248" y="106" text-anchor="middle" fill="currentColor" font-family="monospace" font-size="10" font-weight="bold">WARAQ</text>
-              <text x="140" y="220" text-anchor="middle" fill="currentColor" font-family="monospace" font-size="10" font-weight="bold">BAYAN</text>
-              <text x="32" y="106" text-anchor="middle" fill="currentColor" font-family="monospace" font-size="10" font-weight="bold">ASTROLB</text>
-            </svg>
-            <div class="mono" style="font-size:10.5px; margin-top:6px; letter-spacing:0.6px;">
-              UNIFIED BY <strong>:core-eink</strong> + <strong>MIHRAB OS SHELL</strong>
-            </div>
+          <div class="hud-body" style="padding:10px;">
+<pre style="margin:0;border:none;background:transparent;padding:4px;font-size:11px;line-height:1.42;">╭─────────────────────────────╮
+│ ┌─────────────────────────┐ │
+│ │ ◈ QALAM   29 JUMADA II  │ │
+│ ├─────────────────────────┤ │ ┌────┐
+│ │ [■■■■■■■□□□] 58 FEEDS   │ ├─┤ ▲  │ PREV
+│ │ 01 MS·AI Foundry Agents │ │ └────┘
+│ │ 02 ISLAM Maydan Essay   │ │
+│ │ 03 WARAQ HF Daily Paper │ │ ┌────┐
+│ │ 04 KITAB EPUB·MOBI·PDF  │ ├─┤ ▼  │ NEXT
+│ ├─────────────────────────┤ │ └────┘
+│ │ ◂ PREV  01 / 03  NEXT ▸ │ │
+│ └─────────────────────────┘ │ [◈] PURGE
+╰─────────────────────────────╯</pre>
           </div>
         </div>
       </div>
 
+      <!-- Optional Instant In-Page Live Sandbox -->
+      <div class="live-demo-box" id="liveDemoBox">
+        <div class="hud-head">
+          <span>LIVE INTERACTIVE WARM E-INK STUDIO SANDBOX</span>
+          <div style="display:flex;gap:8px;">
+            <a class="btn btn-sm btn-inv" href="app/">OPEN FULLSCREEN ↗</a>
+            <button class="btn btn-sm" id="closeDemoBtn" type="button">✕ CLOSE</button>
+          </div>
+        </div>
+        <iframe class="live-demo-iframe" id="liveDemoFrame" title="QALAM Warm E-Ink Studio Live Preview"></iframe>
+      </div>
+
       <div class="stats-strip mono">
-        <div class="stat-cell">
-          <div class="stat-num">06 + MAC</div>
-          <div class="stat-lbl">BOOX APPS + MACOS DMG + WEB PWA</div>
-        </div>
-        <div class="stat-cell">
-          <div class="stat-num">139</div>
-          <div class="stat-lbl">CURATED AI + ISLAMIC SOURCES</div>
-        </div>
-        <div class="stat-cell">
-          <div class="stat-num">EPUB·MOBI·PDF</div>
-          <div class="stat-lbl">MULTI-FORMAT KITAB E-BOOK ENGINE</div>
-        </div>
-        <div class="stat-cell">
-          <div class="stat-num">1-BIT</div>
-          <div class="stat-lbl">NATIVE VECTOR MERMAID &amp; ASTROLABE</div>
-        </div>
+        <div class="stat-cell"><div class="stat-num">06 + MAC</div><div class="stat-lbl">BOOX APPS · MACOS DMG · WEB PWA</div></div>
+        <div class="stat-cell"><div class="stat-num">139</div><div class="stat-lbl">CURATED AI + ISLAMIC SOURCES</div></div>
+        <div class="stat-cell"><div class="stat-num">EPUB·MOBI·PDF</div><div class="stat-lbl">ZERO-BLOAT KITAB E-BOOK ENGINE</div></div>
+        <div class="stat-cell"><div class="stat-num">1-BIT</div><div class="stat-lbl">NATIVE VECTOR MERMAID &amp; ASTROLABE</div></div>
       </div>
     </div>
   </section>
 
-  <!-- INTERACTIVE APP EXPLORER -->
+  <!-- INTERACTIVE 6-APP EXPLORER -->
   <section id="apps">
     <div class="container">
-      <div class="section-kicker mono">01 // THE SUITE</div>
-      <h2 class="section-title">Five Purpose-Built E-Ink Instruments</h2>
+      <div class="section-kicker mono">01 // THE 6-APP SUITE</div>
+      <h2 class="section-title">Six Purpose-Built E-Ink Instruments</h2>
 
       <div class="app-tabs" role="tablist">
         <button class="app-tab active" data-app="qalam">◈ QALAM v2</button>
@@ -559,342 +395,181 @@
         <button class="app-tab" data-app="mihrab">△ MIHRAB</button>
       </div>
 
-      <!-- QALAM -->
       <div class="app-panel active" id="panel-qalam">
         <div class="hud-card">
-          <div class="hud-head">
-            <span>QALAM v2.0.0 — DAILY BRIEF &amp; OPDS READER</span>
-            <span>com.qalam.einkreader</span>
-          </div>
+          <div class="hud-head"><span>QALAM v2.0.0 — DAILY BRIEF &amp; OPDS</span><span>com.qalam.einkreader</span></div>
           <div class="hud-body">
-            <p class="sans" style="font-size:15px; color:var(--ink-2);">
-              Your morning intelligence edition balanced across Microsoft &amp; Azure AI, AI Research, Systems Architecture, Islam, and Sufism — with zero infinite scroll.
-            </p>
+            <p class="sans" style="font-size:15px; color:var(--ink-2);">Balanced morning intelligence across Microsoft &amp; Azure AI, AI Engineering, Systems Architecture, Islam, and Sufism — with zero infinite scroll.</p>
             <ul class="feature-list sans">
-              <li><strong>Balanced Daily Brief:</strong> Curates a daily edition across 58 verified RSS/Atom feeds while capping high-volume arXiv floods.</li>
-              <li><strong>Book-Paginated Monograph Reader:</strong> Exact viewport pagination via <code>TextMeasurer</code>, offline Executive Brief cover, margin notes, and bundled Amiri Arabic font.</li>
-              <li><strong>Live OPDS 1.0 / 2.0 Library:</strong> Browse Project Gutenberg, Open Library, OpenEdition, or private Calibre/Kavita servers and open EPUBs in Boox NeoReader.</li>
-              <li><strong>v2 Power Upgrades:</strong> Android Share-Sheet clipper (<em>Send to QALAM</em>), auto-export to <code>Documents/QalamVault/</code>, and optional local BYO Microsoft Foundry / Azure OpenAI digests.</li>
+              <li><strong>58 Verified RSS/Atom Feeds:</strong> Multi-pillar Daily Brief balancer caps arXiv floods so curated blogs and spiritual scholarship always shine.</li>
+              <li><strong>Exact Book Pagination:</strong> <code>TextMeasurer</code> paging, offline Executive Brief cover, margin notes, and bundled SIL-OFL Amiri Arabic font.</li>
+              <li><strong>OPDS 1.0/2.0 + Share Clipper:</strong> Browse Project Gutenberg / Open Library / Calibre, clip any URL via Android Share Sheet, export to <code>Documents/QalamVault/</code>, or attach optional BYO Microsoft Foundry AI.</li>
             </ul>
-            <a class="btn btn-inv" href="https://github.com/saadmsft/qalam-eink-droid/releases/download/v1.0.0/01-Qalam-v2.0.0-boox.apk">↓ Download QALAM APK (7.7 MB)</a>
+            <a class="btn btn-inv" href="https://github.com/saadmsft/qalam-eink-droid/releases/download/v1.1.0/01-Qalam-v2.0.0-boox.apk">↓ Download QALAM APK (7.7 MB)</a>
           </div>
         </div>
-        <div class="boox-frame">
-          <img src="screenshots/01-qalam-daily.png" alt="QALAM Daily Brief HUD on E-Ink" loading="lazy" />
-          <div class="boox-caption mono"><span>QALAM // DAILY BRIEF</span><span>BOOX KEYS ACTIVE</span></div>
-        </div>
+        <div class="boox-frame" data-zoom="screenshots/01-qalam-daily.png"><img src="screenshots/01-qalam-daily.png" alt="QALAM" loading="lazy"/><div class="boox-caption mono"><span>QALAM // DAILY BRIEF</span><span>CLICK TO ZOOM</span></div></div>
       </div>
 
-      <!-- ASTROLB -->
       <div class="app-panel" id="panel-astrolb">
         <div class="hud-card">
-          <div class="hud-head">
-            <span>ASTROLB v1.0.0 — CELESTIAL DESK HUD</span>
-            <span>com.qalam.astrolb</span>
-          </div>
+          <div class="hud-head"><span>ASTROLB v1.0.0 — CELESTIAL DESK HUD</span><span>com.qalam.astrolb</span></div>
           <div class="hud-body">
-            <p class="sans" style="font-size:15px; color:var(--ink-2);">
-              Stand your Boox Go 7 on your desk as an ultra-low-power monochrome astrolabe uniting celestial timekeeping, daily contemplation, and calm engineering telemetry.
-            </p>
+            <p class="sans" style="font-size:15px; color:var(--ink-2);">Turn your Boox Go 7 or Mac into a calm monochrome astrolabe uniting solar astronomy, daily contemplation, and engineering ops.</p>
             <ul class="feature-list sans">
-              <li><strong>Procedural 1-Bit Solar &amp; Lunar Astrolabe:</strong> Offline astronomical math plots solar altitude, Fajr–Isha trajectory nodes, lunar illumination disc, and Qibla bearing.</li>
-              <li><strong>Boox-Smart Auto-Location:</strong> Uses Android location with a zero-key Wi-Fi IP fallback (ideal for Wi-Fi-only Boox tablets) and infers regional prayer calculation methods automatically.</li>
-              <li><strong>Ayah &amp; Hadith of the Day (Deeper Meaning):</strong> Rendered in Amiri Arabic with translation, classical <em>Tafsir/Sharh</em> context, contemplative lens, daily practice, and Vault export.</li>
-              <li><strong>3 Side-Button Desk Modes:</strong> Switch between <em>Astrolabe</em>, <em>Architect Ops</em> (GitHub PRs, Azure Service Health, Open-Meteo weather, Focus Timer), and <em>Sanctuary</em>.</li>
+              <li><strong>Procedural 1-Bit Solar &amp; Lunar Astrolabe:</strong> Offline astronomical math plots Fajr–Isha trajectory, lunar illumination disc, and Qibla compass.</li>
+              <li><strong>Boox-Smart Auto-Location:</strong> Device location + zero-key Wi-Fi IP fallback automatically selects city, weather, and regional prayer method.</li>
+              <li><strong>Ayah &amp; Hadith of the Day (Deeper Meaning):</strong> Amiri Arabic, translation, classical Tafsir/Sharh context, contemplative lens, and Vault export — plus GitHub PRs, Azure Status &amp; Focus Timer.</li>
             </ul>
-            <a class="btn btn-inv" href="https://github.com/saadmsft/qalam-eink-droid/releases/download/v1.0.0/02-Astrolb-v1.0.0-boox.apk">↓ Download ASTROLB APK (7.2 MB)</a>
+            <a class="btn btn-inv" href="https://github.com/saadmsft/qalam-eink-droid/releases/download/v1.1.0/02-Astrolb-v1.0.0-boox.apk">↓ Download ASTROLB APK (7.2 MB)</a>
           </div>
         </div>
-        <div class="boox-frame">
-          <img src="screenshots/02-astrolb-hud.png" alt="ASTROLB Celestial Desk HUD on E-Ink" loading="lazy" />
-          <div class="boox-caption mono"><span>ASTROLB // SOLAR ARC</span><span>AUTO-LOCATION</span></div>
-        </div>
+        <div class="boox-frame" data-zoom="screenshots/07-warm-studio-astrolb.png"><img src="screenshots/07-warm-studio-astrolb.png" alt="ASTROLB" loading="lazy"/><div class="boox-caption mono"><span>ASTROLB // WARM HUD</span><span>CLICK TO ZOOM</span></div></div>
       </div>
 
-      <!-- BAYAN -->
       <div class="app-panel" id="panel-bayan">
         <div class="hud-card">
-          <div class="hud-head">
-            <span>BAYAN v1.0.0 — INTERLINEAR &amp; ROOT-WEAVE READER</span>
-            <span>com.qalam.bayan</span>
-          </div>
+          <div class="hud-head"><span>BAYAN v1.0.0 — INTERLINEAR &amp; ROOT-WEAVE</span><span>com.qalam.bayan</span></div>
           <div class="hud-body">
-            <p class="sans" style="font-size:15px; color:var(--ink-2);">
-              A scholarly E-Ink microscope for Qur’an study and classical Islamic &amp; Sufi literature — designed for slow, attentive reading.
-            </p>
+            <p class="sans" style="font-size:15px; color:var(--ink-2);">Scholarly E-Ink reader for Qur’an study and classical Sufi literature designed for slow, attentive contemplation.</p>
             <ul class="feature-list sans">
-              <li><strong>All 114 Surahs + Classical Tafsir:</strong> Bundled offline starter Surahs plus instant offline caching via Quran.com API v4 with selectable Tafsir (Ibn Kathir, Ma'arif al-Qur'an, Tazkirul Qur'an).</li>
-              <li><strong>Interactive Arabic Root-Weave:</strong> Tap vocalized Arabic words directly inside verses or classical excerpts to reveal their triliteral root (e.g., <em>q-l-b</em>, <em>ʿ-l-m</em>, <em>r-ḥ-m</em>), derivatives, and spiritual resonance.</li>
-              <li><strong>Classical Sufi Anthology &amp; Local Import:</strong> Parallel Arabic/English selections from Al-Ghazali, Ibn Arabi, Rumi, and Ibn Ata'illah — plus import any local <code>.md</code>/<code>.txt</code> text from Boox storage.</li>
-              <li><strong>Tadabbur Vault:</strong> Annotate verses and auto-export clean Markdown notes into <code>Documents/QalamVault/tadabbur/</code>.</li>
+              <li><strong>All 114 Surahs + Selectable Tafsir:</strong> Cached offline via Quran.com API v4 (Ibn Kathir, Ma'arif al-Qur'an, Tazkirul Qur'an).</li>
+              <li><strong>Arabic Root-Weave Microscope:</strong> Tap vocalized Arabic words to reveal their triliteral root (<em>q-l-b</em>, <em>ʿ-l-m</em>, <em>r-ḥ-m</em>, <em>dh-k-r</em>), derivatives, and spiritual nuance.</li>
+              <li><strong>Classical Anthology &amp; Tadabbur Vault:</strong> Al-Ghazali, Ibn Arabi, Rumi, Ibn Ata'illah + local <code>.md</code>/<code>.txt</code> import + Vault export.</li>
             </ul>
-            <a class="btn btn-inv" href="https://github.com/saadmsft/qalam-eink-droid/releases/download/v1.0.0/03-Bayan-v1.0.0-boox.apk">↓ Download BAYAN APK (7.2 MB)</a>
+            <a class="btn btn-inv" href="https://github.com/saadmsft/qalam-eink-droid/releases/download/v1.1.0/03-Bayan-v1.0.0-boox.apk">↓ Download BAYAN APK (7.2 MB)</a>
           </div>
         </div>
-        <div class="boox-frame">
-          <img src="screenshots/03-bayan-quran.png" alt="BAYAN Interlinear Quran & Root-Weave" loading="lazy" />
-          <div class="boox-caption mono"><span>BAYAN // AMIRI UTHMANI</span><span>TAP-TO-ROOT</span></div>
-        </div>
+        <div class="boox-frame" data-zoom="screenshots/08-warm-studio-bayan.png"><img src="screenshots/08-warm-studio-bayan.png" alt="BAYAN" loading="lazy"/><div class="boox-caption mono"><span>BAYAN // ROOT-WEAVE</span><span>CLICK TO ZOOM</span></div></div>
       </div>
 
-      <!-- WARAQ -->
       <div class="app-panel" id="panel-waraq">
         <div class="hud-card">
-          <div class="hud-head">
-            <span>WARAQ v1.0.0 — AI PAPERS, SPECS &amp; 1-BIT MERMAID</span>
-            <span>com.qalam.waraq</span>
-          </div>
+          <div class="hud-head"><span>WARAQ v1.0.0 — PAPERS &amp; 1-BIT MERMAID</span><span>com.qalam.waraq</span></div>
           <div class="hud-body">
-            <p class="sans" style="font-size:15px; color:var(--ink-2);">
-              Built for AI &amp; Systems Architects reading research papers and technical specs comfortably on a 7-inch monochrome display.
-            </p>
+            <p class="sans" style="font-size:15px; color:var(--ink-2);">Read frontier AI papers and GitHub architectural specs comfortably on a 7-inch monochrome display.</p>
             <ul class="feature-list sans">
-              <li><strong>Hugging Face Daily Papers + Live arXiv:</strong> Browse trending HF papers and search <code>cs.AI</code>/<code>cs.CL</code>/<code>cs.LG</code>/<code>cs.DC</code> — read as single-column reflowed HTML monographs <em>or</em> one-tap download PDFs to <code>Downloads/QalamPapers/</code> for Boox NeoReader.</li>
-              <li><strong>Native 1-Bit Mermaid Vector Renderer:</strong> Parses <code>```mermaid</code> flowcharts and sequence diagrams and renders razor-sharp monochrome boxes, arrows, and lifelines directly on Compose Canvas.</li>
-              <li><strong>GitHub Markdown &amp; RFC Reader:</strong> Pre-loaded with MCP, Semantic Kernel, and Enterprise AI Agent blueprints; load any GitHub URL (with optional PAT for private repos).</li>
-              <li><strong>Architect Review Cover &amp; Vault:</strong> Optional BYO Foundry AI architectural critique + Markdown export to <code>Documents/QalamVault/papers/</code>.</li>
+              <li><strong>Hugging Face Daily Papers + Live arXiv:</strong> Single-column HTML monograph reflow AND one-tap PDF download into <code>Downloads/QalamPapers/</code>.</li>
+              <li><strong>Native 1-Bit Mermaid Vector Renderer:</strong> Renders <code>flowchart</code> and <code>sequenceDiagram</code> code blocks as crisp monochrome vectors directly on Canvas/SVG.</li>
+              <li><strong>GitHub Specs &amp; Foundry Critique:</strong> Pre-loaded with MCP, Semantic Kernel &amp; Enterprise Agent blueprints + optional BYO Foundry AI critique.</li>
             </ul>
-            <a class="btn btn-inv" href="https://github.com/saadmsft/qalam-eink-droid/releases/download/v1.0.0/04-Waraq-v1.0.0-boox.apk">↓ Download WARAQ APK (7.2 MB)</a>
+            <a class="btn btn-inv" href="https://github.com/saadmsft/qalam-eink-droid/releases/download/v1.1.0/04-Waraq-v1.0.0-boox.apk">↓ Download WARAQ APK (7.2 MB)</a>
           </div>
         </div>
-        <div class="boox-frame">
-          <img src="screenshots/04-waraq-hf-papers.png" alt="WARAQ Hugging Face Daily Papers" loading="lazy" />
-          <div class="boox-caption mono"><span>WARAQ // HF DAILY PAPERS</span><span>REFLOW + PDF</span></div>
-        </div>
+        <div class="boox-frame" data-zoom="screenshots/10-warm-studio-mermaid.png"><img src="screenshots/10-warm-studio-mermaid.png" alt="WARAQ Mermaid" loading="lazy"/><div class="boox-caption mono"><span>WARAQ // 1-BIT MERMAID</span><span>CLICK TO ZOOM</span></div></div>
       </div>
 
-      <!-- KITAB -->
       <div class="app-panel" id="panel-kitab">
         <div class="hud-card">
-          <div class="hud-head">
-            <span>KITAB v1.0.0 — MULTI-FORMAT E-BOOK READER</span>
-            <span>com.qalam.kitab</span>
-          </div>
+          <div class="hud-head"><span>KITAB v1.0.0 — MULTI-FORMAT E-BOOK READER</span><span>com.qalam.kitab</span></div>
           <div class="hud-body">
-            <p class="sans" style="font-size:15px; color:var(--ink-2);">
-              A calm, zero-bloat E-Ink book reader supporting EPUB, PDF, DRM-free MOBI / PRC / AZW, FB2, HTML, Markdown, and TXT — on Android, macOS, and the Web.
-            </p>
+            <p class="sans" style="font-size:15px; color:var(--ink-2);">Zero-bloat offline E-Book reader supporting EPUB, PDF, DRM-free MOBI / PRC / AZW, FB2, HTML, Markdown, and TXT across Android, macOS, and Web.</p>
             <ul class="feature-list sans">
-              <li><strong>Pure Multi-Format Engine:</strong> Built-in EPUB OPF/spine parser, PalmDB + PalmDOC LZ77 binary MOBI decompressor, FictionBook FB2 XML, and native Android <code>PdfRenderer</code>.</li>
-              <li><strong>Warm Yellowish &amp; Carta Modes:</strong> Switch instantaneously between Pure White Carta Paper, Warm Amber Yellowish E-Ink, and Obsidian Night — including warm-tinted PDF rendering and automatic margin crop!</li>
-              <li><strong>Book-Grade Ergonomics:</strong> Chapter Table of Contents, exact <code>TextMeasurer</code> pagination, physical Boox Go 7 side buttons, and Markdown reflection notes exported to <code>Documents/QalamVault/books/</code>.</li>
+              <li><strong>Pure Multi-Format Engine:</strong> Built-in EPUB OPF/spine parser, PalmDB + PalmDOC LZ77 binary MOBI decompressor, FB2 XML, and native Android <code>PdfRenderer</code>.</li>
+              <li><strong>Warm Amber &amp; Margin Crop:</strong> Switch Paper / Warm Yellowish / Obsidian instantly, crop dense academic PDF margins, or read 2-column book spreads on Mac.</li>
+              <li><strong>OPDS → KITAB Handoff:</strong> Open any Project Gutenberg or Open Library EPUB straight inside your warm bookshelf and export book notes to <code>QalamVault/books/</code>.</li>
             </ul>
             <a class="btn btn-inv" href="https://github.com/saadmsft/qalam-eink-droid/releases/download/v1.1.0/06-Kitab-v1.0.0-boox.apk">↓ Download KITAB APK (7.2 MB)</a>
           </div>
         </div>
-        <div class="boox-frame">
-          <img src="screenshots/06-kitab-reader.png" alt="KITAB Warm E-Book Reader" loading="lazy" />
-          <div class="boox-caption mono"><span>KITAB // WARM E-BOOK</span><span>EPUB·MOBI·PDF</span></div>
-        </div>
+        <div class="boox-frame" data-zoom="screenshots/09b-warm-studio-kitab-reader.png"><img src="screenshots/09b-warm-studio-kitab-reader.png" alt="KITAB Reader" loading="lazy"/><div class="boox-caption mono"><span>KITAB // 2-COL BOOK</span><span>CLICK TO ZOOM</span></div></div>
       </div>
 
-      <!-- MIHRAB -->
       <div class="app-panel" id="panel-mihrab">
         <div class="hud-card">
-          <div class="hud-head">
-            <span>MIHRAB v1.0.0 — MONOCHROME BOOX LAUNCHER</span>
-            <span>com.qalam.mihrab</span>
-          </div>
+          <div class="hud-head"><span>MIHRAB v1.1.0 — MONOCHROME BOOX LAUNCHER</span><span>com.qalam.mihrab</span></div>
           <div class="hud-body">
-            <p class="sans" style="font-size:15px; color:var(--ink-2);">
-              Replace a noisy home screen with a serene Swiss-grid + Islamic-geometry E-Ink OS shell (or run it as a standalone command dock).
-            </p>
+            <p class="sans" style="font-size:15px; color:var(--ink-2);">Replace a noisy home screen with a stark Swiss-grid + Islamic-geometry E-Ink command center.</p>
             <ul class="feature-list sans">
-              <li><strong>Celestial Home Strip:</strong> Stark Swiss clock, Gregorian + Hijri dates, battery %, and live next-prayer progress bar.</li>
-              <li><strong>2×2 QALAM Suite Dock:</strong> Instant architectural tiles for QALAM, ASTROLB, BAYAN, and WARAQ with automatic installed-status detection.</li>
-              <li><strong>Paginated A–Z App Drawer:</strong> Zero-scroll app launcher navigated with physical Boox side buttons + quick pinning for NeoReader, Notes, KOReader, Kindle, and BOOXDrop.</li>
-              <li><strong>Global E-Ink Hygiene:</strong> Instant <code>[◈]</code> full-screen ghosting sweep and Paper / Obsidian theme toggle right from Home.</li>
+              <li><strong>Celestial Home Strip:</strong> Large monochrome clock, Gregorian + Hijri dates, battery %, and live next-prayer progress bar.</li>
+              <li><strong>Full QALAM Suite Dock:</strong> Instant architectural tiles for QALAM, ASTROLB, BAYAN, WARAQ, and KITAB + pinnable Boox apps.</li>
+              <li><strong>Paginated A–Z App Drawer:</strong> Zero-scroll drawer navigated by physical side buttons + instant <code>[◈ CLEAN INK]</code> ghosting purge.</li>
             </ul>
-            <a class="btn btn-inv" href="https://github.com/saadmsft/qalam-eink-droid/releases/download/v1.0.0/05-Mihrab-v1.0.0-boox.apk">↓ Download MIHRAB APK (7.1 MB)</a>
+            <a class="btn btn-inv" href="https://github.com/saadmsft/qalam-eink-droid/releases/download/v1.1.0/05-Mihrab-v1.1.0-boox.apk">↓ Download MIHRAB APK (7.2 MB)</a>
           </div>
         </div>
-        <div class="boox-frame">
-          <img src="screenshots/05-mihrab-launcher.png" alt="MIHRAB Monochrome Boox Launcher" loading="lazy" />
-          <div class="boox-caption mono"><span>MIHRAB // BOOX HOME OS</span><span>CATEGORY_HOME</span></div>
-        </div>
+        <div class="boox-frame" data-zoom="screenshots/05-mihrab-launcher.png"><img src="screenshots/05-mihrab-launcher.png" alt="MIHRAB" loading="lazy"/><div class="boox-caption mono"><span>MIHRAB // BOOX HOME</span><span>CLICK TO ZOOM</span></div></div>
       </div>
     </div>
   </section>
 
-  <!-- DIRECT APK + MACOS DMG DOWNLOADS -->
+  <!-- DIRECT DOWNLOADS -->
   <section id="downloads">
     <div class="container">
-      <div class="section-kicker mono">02 // DIRECT DOWNLOADS (v1.1.0 — BOOX ANDROID + MACOS + WEB)</div>
+      <div class="section-kicker mono">02 // DIRECT DOWNLOADS (v1.1.0 — MACOS + WEB + 6 BOOX APKS)</div>
       <h2 class="section-title">Install on BOOX Go 7, Android, macOS, or Launch in Browser</h2>
       <div class="apk-grid">
         <div class="apk-card" style="background:var(--surface);">
-          <div>
-            <span class="tag tag-inv">macOS UNIVERSAL · DMG</span>
-            <h3 class="mono" style="margin:10px 0 4px;">QALAM STUDIO</h3>
-            <p class="sans" style="font-size:13px; color:var(--muted);">Native Apple Silicon + Intel macOS app with warm amber E-Ink display, all 6 suite modules, CORS-free feeds &amp; Finder QalamVault.</p>
-          </div>
-          <a class="btn btn-inv" href="https://github.com/saadmsft/qalam-eink-droid/releases/download/v1.1.0/QALAM-EInk-v1.0.0-macOS-Universal.dmg">⌘ macOS .DMG · 0.9 MB</a>
+          <div><span class="tag tag-inv">macOS UNIVERSAL · DMG</span><h3 class="mono" style="margin:10px 0 4px;">QALAM STUDIO</h3><p class="sans" style="font-size:13px; color:var(--muted);">Native Apple Silicon + Intel Swift app: warm amber display, zero-CORS feeds, KITAB &amp; native Finder Vault.</p></div>
+          <a class="btn btn-inv" href="https://github.com/saadmsft/qalam-eink-droid/releases/download/v1.1.0/QALAM-EInk-v1.0.0-macOS-Universal.dmg">⌘ macOS .DMG · 914 KB</a>
         </div>
-
         <div class="apk-card" style="background:var(--surface);">
-          <div>
-            <span class="tag tag-inv">WARM E-INK WEB PWA</span>
-            <h3 class="mono" style="margin:10px 0 4px;">WEB STUDIO</h3>
-            <p class="sans" style="font-size:13px; color:var(--muted);">Yellowish amber E-Ink companion in any browser with warmth slider, offline books (EPUB/MOBI/PDF), Astrolb, Bayan &amp; Waraq.</p>
-          </div>
+          <div><span class="tag tag-inv">WARM E-INK WEB PWA</span><h3 class="mono" style="margin:10px 0 4px;">WEB STUDIO</h3><p class="sans" style="font-size:13px; color:var(--muted);">Instant warm amber E-Ink companion in Safari, Chrome, or Boox NeoBrowser with offline KITAB shelf.</p></div>
           <a class="btn btn-inv" href="app/">☀ OPEN WEB APP ▸</a>
         </div>
-
-        <div class="apk-card">
-          <div>
-            <span class="tag tag-inv">01 · v2.0.0</span>
-            <h3 class="mono" style="margin:10px 0 4px;">QALAM</h3>
-            <p class="sans" style="font-size:13px; color:var(--muted);">Daily Brief, 58 RSS feeds, OPDS 1/2, Share Clipper, Vault &amp; BYO AI.</p>
-          </div>
-          <a class="btn btn-inv" href="https://github.com/saadmsft/qalam-eink-droid/releases/download/v1.1.0/01-Qalam-v2.0.0-boox.apk">↓ APK · 7.7 MB</a>
-        </div>
-
-        <div class="apk-card">
-          <div>
-            <span class="tag tag-inv">02 · v1.0.0</span>
-            <h3 class="mono" style="margin:10px 0 4px;">ASTROLB</h3>
-            <p class="sans" style="font-size:13px; color:var(--muted);">Solar/Lunar Astrolabe, Auto-Location Prayers, Ayah/Hadith &amp; Desk Ops.</p>
-          </div>
-          <a class="btn btn-inv" href="https://github.com/saadmsft/qalam-eink-droid/releases/download/v1.1.0/02-Astrolb-v1.0.0-boox.apk">↓ APK · 7.2 MB</a>
-        </div>
-
-        <div class="apk-card">
-          <div>
-            <span class="tag tag-inv">03 · v1.0.0</span>
-            <h3 class="mono" style="margin:10px 0 4px;">BAYAN</h3>
-            <p class="sans" style="font-size:13px; color:var(--muted);">114 Surahs + Tafsir, Arabic Root-Weave, Sufi Anthology &amp; Tadabbur.</p>
-          </div>
-          <a class="btn btn-inv" href="https://github.com/saadmsft/qalam-eink-droid/releases/download/v1.1.0/03-Bayan-v1.0.0-boox.apk">↓ APK · 7.2 MB</a>
-        </div>
-
-        <div class="apk-card">
-          <div>
-            <span class="tag tag-inv">04 · v1.0.0</span>
-            <h3 class="mono" style="margin:10px 0 4px;">WARAQ</h3>
-            <p class="sans" style="font-size:13px; color:var(--muted);">HF Daily Papers, arXiv Reflow + PDF, GitHub Specs &amp; 1-Bit Mermaid.</p>
-          </div>
-          <a class="btn btn-inv" href="https://github.com/saadmsft/qalam-eink-droid/releases/download/v1.1.0/04-Waraq-v1.0.0-boox.apk">↓ APK · 7.2 MB</a>
-        </div>
-
-        <div class="apk-card">
-          <div>
-            <span class="tag tag-inv">05 · v1.1.0</span>
-            <h3 class="mono" style="margin:10px 0 4px;">MIHRAB</h3>
-            <p class="sans" style="font-size:13px; color:var(--muted);">Minimalist Monochrome Boox Home Launcher &amp; Global Clean-Ink Shell.</p>
-          </div>
-          <a class="btn btn-inv" href="https://github.com/saadmsft/qalam-eink-droid/releases/download/v1.1.0/05-Mihrab-v1.1.0-boox.apk">↓ APK · 7.2 MB</a>
-        </div>
-
-        <div class="apk-card">
-          <div>
-            <span class="tag tag-inv">06 · v1.0.0</span>
-            <h3 class="mono" style="margin:10px 0 4px;">KITAB</h3>
-            <p class="sans" style="font-size:13px; color:var(--muted);">Multi-Format E-Book Reader: EPUB, PDF (Crop + Warm), MOBI, AZW, FB2 &amp; MD.</p>
-          </div>
-          <a class="btn btn-inv" href="https://github.com/saadmsft/qalam-eink-droid/releases/download/v1.1.0/06-Kitab-v1.0.0-boox.apk">↓ APK · 7.2 MB</a>
-        </div>
+        <div class="apk-card"><div><span class="tag tag-inv">01 · v2.0.0</span><h3 class="mono" style="margin:10px 0 4px;">QALAM</h3><p class="sans" style="font-size:13px; color:var(--muted);">Daily Brief, 58 RSS feeds, OPDS 1/2, Share Clipper, Vault &amp; BYO AI.</p></div><a class="btn btn-inv" href="https://github.com/saadmsft/qalam-eink-droid/releases/download/v1.1.0/01-Qalam-v2.0.0-boox.apk">↓ APK · 7.7 MB</a></div>
+        <div class="apk-card"><div><span class="tag tag-inv">02 · v1.0.0</span><h3 class="mono" style="margin:10px 0 4px;">ASTROLB</h3><p class="sans" style="font-size:13px; color:var(--muted);">Solar/Lunar Astrolabe, Auto-Location Prayers, Ayah/Hadith &amp; Desk Ops.</p></div><a class="btn btn-inv" href="https://github.com/saadmsft/qalam-eink-droid/releases/download/v1.1.0/02-Astrolb-v1.0.0-boox.apk">↓ APK · 7.2 MB</a></div>
+        <div class="apk-card"><div><span class="tag tag-inv">03 · v1.0.0</span><h3 class="mono" style="margin:10px 0 4px;">BAYAN</h3><p class="sans" style="font-size:13px; color:var(--muted);">114 Surahs + Tafsir, Arabic Root-Weave, Sufi Classics &amp; Tadabbur.</p></div><a class="btn btn-inv" href="https://github.com/saadmsft/qalam-eink-droid/releases/download/v1.1.0/03-Bayan-v1.0.0-boox.apk">↓ APK · 7.2 MB</a></div>
+        <div class="apk-card"><div><span class="tag tag-inv">04 · v1.0.0</span><h3 class="mono" style="margin:10px 0 4px;">WARAQ</h3><p class="sans" style="font-size:13px; color:var(--muted);">HF Daily Papers, arXiv Reflow + PDF, GitHub Specs &amp; 1-Bit Mermaid.</p></div><a class="btn btn-inv" href="https://github.com/saadmsft/qalam-eink-droid/releases/download/v1.1.0/04-Waraq-v1.0.0-boox.apk">↓ APK · 7.2 MB</a></div>
+        <div class="apk-card"><div><span class="tag tag-inv">05 · v1.1.0</span><h3 class="mono" style="margin:10px 0 4px;">MIHRAB</h3><p class="sans" style="font-size:13px; color:var(--muted);">Minimalist Monochrome Boox Home Launcher &amp; Global Clean-Ink Shell.</p></div><a class="btn btn-inv" href="https://github.com/saadmsft/qalam-eink-droid/releases/download/v1.1.0/05-Mihrab-v1.1.0-boox.apk">↓ APK · 7.2 MB</a></div>
+        <div class="apk-card"><div><span class="tag tag-inv">06 · v1.0.0</span><h3 class="mono" style="margin:10px 0 4px;">KITAB</h3><p class="sans" style="font-size:13px; color:var(--muted);">Multi-Format E-Book Reader: EPUB, PDF (Crop+Warm), MOBI, AZW &amp; FB2.</p></div><a class="btn btn-inv" href="https://github.com/saadmsft/qalam-eink-droid/releases/download/v1.1.0/06-Kitab-v1.0.0-boox.apk">↓ APK · 7.2 MB</a></div>
       </div>
     </div>
   </section>
 
-  <!-- SHARED :core-eink LIBRARY FOR DEVELOPERS -->
-  <section id="core-eink">
-    <div class="container">
-      <div class="section-kicker mono">03 // FOR ANDROID &amp; E-INK DEVELOPERS</div>
-      <h2 class="section-title">Build Your Own Boox Apps with <code>:core-eink</code></h2>
-
-      <div class="two-col">
-        <div class="hud-card">
-          <div class="hud-head">
-            <span>REUSABLE COMPOSE E-INK PRIMITIVES</span>
-            <span>com.qalam.core.eink</span>
-          </div>
-          <div class="hud-body">
-            <ul class="feature-list sans" style="margin-top:0;">
-              <li><strong>Zero-Ghost Theme:</strong> <code>QalamEInkTheme</code> + <code>NoRippleIndication</code> + Paper/Obsidian 1-bit palette + bundled SIL-OFL <strong>Amiri</strong> Arabic typeface.</li>
-              <li><strong>Boox Hardware Keys:</strong> <code>BooxKeyDispatcher</code> intercepts both <em>Volume</em> and <em>Page Turn</em> side-button modes seamlessly.</li>
-              <li><strong>Exact Book Pagination:</strong> <code>EInkPaginator</code> slices formatted prose with Compose <code>TextMeasurer</code> so lines never clip at viewport edges.</li>
-              <li><strong>Offline Astronomy &amp; Vault:</strong> Pure-Kotlin <code>PrayerAndAstroEngine</code>, <code>LocationResolver</code> (Wi-Fi-safe), <code>MarkdownVault</code>, and optional BYO <code>FoundryAiClient</code>.</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="hud-card">
-          <div class="hud-head">
-            <span>QUICK START // KOTLIN + COMPOSE</span>
-            <span>MIT</span>
-          </div>
-          <div class="hud-body">
-<pre><code>QalamEInkTheme(darkInk = false) {
-    HudBracketCard(label = "BOOX E-INK MODULE") {
-        SegmentedProgressBar(fraction = 0.75f, segments = 16)
-        EInkButton(
-            text = "NEXT PAGE ▸",
-            inverted = true,
-            onClick = { turnPage(+1) }
-        )
-    }
-    CleanInkFlashOverlay(phase = cleanInkPhase)
-}
-
-// Native Boox Go 7 physical page-turn buttons
-override fun dispatchKeyEvent(event: KeyEvent) =
-    BooxKeyDispatcher.handleKeyEvent(event, isTyping, invert) {
-        viewModel.turnPage(it)
-    } || super.dispatchKeyEvent(event)</code></pre>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- SCREENSHOT GALLERY -->
+  <!-- GALLERY (CLICK TO ZOOM) -->
   <section id="gallery">
     <div class="container">
-      <div class="section-kicker mono">04 // LIVE RENDER GALLERY</div>
-      <h2 class="section-title">Pure Black-on-White Carta Typography</h2>
+      <div class="section-kicker mono">03 // LIVE CAPTURE GALLERY (CLICK ANY IMAGE TO ZOOM)</div>
+      <h2 class="section-title">Warm Amber Studio &amp; Pure Carta Typography</h2>
       <div class="gallery-grid">
-        <div class="boox-frame"><img src="screenshots/07-warm-studio-astrolb.png" alt="Warm E-Ink Mac &amp; Web Astrolabe" loading="lazy"/><div class="boox-caption mono"><span>WARM STUDIO</span><span>ASTROLABE HUD</span></div></div>
-        <div class="boox-frame"><img src="screenshots/08-warm-studio-bayan.png" alt="Warm E-Ink Bayan Root-Weave" loading="lazy"/><div class="boox-caption mono"><span>WARM STUDIO</span><span>ROOT-WEAVE</span></div></div>
-        <div class="boox-frame"><img src="screenshots/09b-warm-studio-kitab-reader.png" alt="Warm E-Ink Kitab 2-Column Book" loading="lazy"/><div class="boox-caption mono"><span>WARM STUDIO</span><span>KITAB 2-COL BOOK</span></div></div>
-        <div class="boox-frame"><img src="screenshots/10-warm-studio-mermaid.png" alt="Warm E-Ink 1-Bit Mermaid" loading="lazy"/><div class="boox-caption mono"><span>WARM STUDIO</span><span>1-BIT MERMAID</span></div></div>
-        <div class="boox-frame"><img src="screenshots/01-qalam-daily.png" alt="QALAM" loading="lazy"/><div class="boox-caption mono"><span>01 · QALAM</span><span>DAILY BRIEF</span></div></div>
-        <div class="boox-frame"><img src="screenshots/02-astrolb-hud.png" alt="ASTROLB" loading="lazy"/><div class="boox-caption mono"><span>02 · ASTROLB</span><span>CELESTIAL HUD</span></div></div>
-        <div class="boox-frame"><img src="screenshots/03-bayan-quran.png" alt="BAYAN" loading="lazy"/><div class="boox-caption mono"><span>03 · BAYAN</span><span>QUR'AN + ROOTS</span></div></div>
-        <div class="boox-frame"><img src="screenshots/04-waraq-hf-papers.png" alt="WARAQ HF" loading="lazy"/><div class="boox-caption mono"><span>04 · WARAQ</span><span>HF DAILY PAPERS</span></div></div>
-        <div class="boox-frame"><img src="screenshots/06-kitab-reader.png" alt="KITAB" loading="lazy"/><div class="boox-caption mono"><span>06 · KITAB</span><span>E-BOOK READER</span></div></div>
+        <div class="boox-frame" data-zoom="screenshots/07-warm-studio-astrolb.png"><img src="screenshots/07-warm-studio-astrolb.png" alt="Warm Studio Astrolabe" loading="lazy"/><div class="boox-caption mono"><span>MAC &amp; WEB</span><span>ASTROLABE HUD</span></div></div>
+        <div class="boox-frame" data-zoom="screenshots/08-warm-studio-bayan.png"><img src="screenshots/08-warm-studio-bayan.png" alt="Warm Studio Bayan" loading="lazy"/><div class="boox-caption mono"><span>MAC &amp; WEB</span><span>ROOT-WEAVE</span></div></div>
+        <div class="boox-frame" data-zoom="screenshots/09b-warm-studio-kitab-reader.png"><img src="screenshots/09b-warm-studio-kitab-reader.png" alt="Warm Studio Kitab" loading="lazy"/><div class="boox-caption mono"><span>MAC &amp; WEB</span><span>KITAB 2-COL</span></div></div>
+        <div class="boox-frame" data-zoom="screenshots/10-warm-studio-mermaid.png"><img src="screenshots/10-warm-studio-mermaid.png" alt="Warm Studio Mermaid" loading="lazy"/><div class="boox-caption mono"><span>MAC &amp; WEB</span><span>1-BIT MERMAID</span></div></div>
+        <div class="boox-frame" data-zoom="screenshots/01-qalam-daily.png"><img src="screenshots/01-qalam-daily.png" alt="Android QALAM" loading="lazy"/><div class="boox-caption mono"><span>ANDROID BOOX</span><span>QALAM BRIEF</span></div></div>
+        <div class="boox-frame" data-zoom="screenshots/02-astrolb-hud.png"><img src="screenshots/02-astrolb-hud.png" alt="Android ASTROLB" loading="lazy"/><div class="boox-caption mono"><span>ANDROID BOOX</span><span>ASTROLB HUD</span></div></div>
+        <div class="boox-frame" data-zoom="screenshots/03-bayan-quran.png"><img src="screenshots/03-bayan-quran.png" alt="Android BAYAN" loading="lazy"/><div class="boox-caption mono"><span>ANDROID BOOX</span><span>BAYAN QUR'AN</span></div></div>
+        <div class="boox-frame" data-zoom="screenshots/04-waraq-hf-papers.png"><img src="screenshots/04-waraq-hf-papers.png" alt="Android WARAQ" loading="lazy"/><div class="boox-caption mono"><span>ANDROID BOOX</span><span>WARAQ HF</span></div></div>
+        <div class="boox-frame" data-zoom="screenshots/06-kitab-reader.png"><img src="screenshots/06-kitab-reader.png" alt="Android KITAB" loading="lazy"/><div class="boox-caption mono"><span>ANDROID BOOX</span><span>KITAB READER</span></div></div>
       </div>
     </div>
   </section>
 
-  <!-- BOOX SETUP -->
-  <section id="boox-setup">
+  <!-- SHARED :core-eink & DEVELOPER ARCHITECTURE -->
+  <section id="core-eink">
     <div class="container">
-      <div class="section-kicker mono">05 // DEPLOY TO BOOX GO 7</div>
-      <h2 class="section-title">Build or Install in 60 Seconds</h2>
+      <div class="section-kicker mono">04 // FOR ANDROID, MACOS &amp; E-INK DEVELOPERS</div>
+      <h2 class="section-title">Build Your Own Boox Apps with <code>:core-eink</code></h2>
       <div class="two-col">
         <div class="hud-card">
-          <div class="hud-head"><span>OPTION A — ONE-COMMAND ADB DEPLOY</span><span>USB-C</span></div>
-          <div class="hud-body">
-<pre><code>git clone https://github.com/saadmsft/qalam-eink-droid.git
-cd qalam-eink-droid
-
-# Build all 5 apps &amp; run all unit tests
-./gradlew testDebugUnitTest assembleDebug
-
-# Deploy all 5 apps to your plugged-in BOOX Go 7
-./scripts/install-all-boox.sh debug</code></pre>
+          <div class="hud-head"><span>ARCHITECTURE FLOW</span><span>MIT LICENSE</span></div>
+          <div class="hud-body" style="padding:10px;">
+<pre style="margin:0;border:none;background:transparent;padding:4px;">58 RSS + 12 OPDS ──┐
+HF Papers + arXiv ─┼─▶ ┌──────────────┐ ─▶ 6 BOOX APKs
+Quran + 30 Roots ──┤   │  :core-eink  │ ─▶ macOS .DMG
+EPUB·MOBI·PDF·FB2 ─┘   └──────────────┘ ─▶ Warm Web PWA
+                              │
+                              ▼
+                  Documents/QalamVault/*.md
+                     (Obsidian &amp; Git Ready)</pre>
           </div>
         </div>
         <div class="hud-card">
-          <div class="hud-head"><span>OPTION B — BOOX E-INK CENTER TUNING</span><span>CARTA 1300</span></div>
-          <div class="hud-body">
-            <ul class="feature-list sans" style="margin-top:0;">
-              <li><strong>BOOXDrop / NeoBrowser:</strong> Open this page directly on your Boox Go 7 and tap any APK download button above.</li>
-              <li><strong>Refresh Mode:</strong> Set <strong>Normal</strong> or <strong>Regal</strong> in Boox E-Ink Center (every app runs zero animations for maximum sharpness).</li>
-              <li><strong>Side Buttons:</strong> Works automatically in either <strong>Page Turn</strong> or <strong>Volume</strong> mode.</li>
-              <li><strong>Obsidian / Git Vault:</strong> Margin notes, Tadabbur reflections, and paper reviews save cleanly into <code>Documents/QalamVault/</code>.</li>
-            </ul>
+          <div class="hud-head"><span>15-LINE BOOX COMPOSE STARTER</span><span>KOTLIN</span></div>
+          <div class="hud-body" style="padding:10px;">
+<pre style="margin:0;border:none;background:transparent;padding:4px;">QalamEInkTheme(warmAmber = true) {
+  HudBracketCard(label = "BOOX APP") {
+    SegmentedProgressBar(0.75f, 16)
+    EInkButton("NEXT ▸", inverted = true) { turn(+1) }
+  }
+  CleanInkFlashOverlay(cleanPhase)
+}
+// Physical side buttons (Page Turn &amp; Volume modes)
+override fun dispatchKeyEvent(e: KeyEvent) =
+  BooxKeyDispatcher.handleKeyEvent(e, typing, false) {
+    turn(it)
+  } || super.dispatchKeyEvent(e)</pre>
           </div>
         </div>
       </div>
@@ -903,38 +578,78 @@ cd qalam-eink-droid
 
   <footer>
     <div class="container footer-inner mono">
-      <div>QALAM E-INK DROID · MIT LICENSE · CRAFTED FOR BOOX GO 7 &amp; CARTA READERS</div>
-      <div style="display:flex; gap:14px;">
+      <div>QALAM E-INK DROID · MIT LICENSE · BUILT FOR BOOX GO 7, ANDROID, MACOS &amp; WEB</div>
+      <div style="display:flex; gap:14px; flex-wrap:wrap;">
         <a href="https://github.com/saadmsft/qalam-eink-droid">GITHUB REPO</a>
+        <a href="https://github.com/saadmsft/qalam-eink-droid/discussions">DISCUSSIONS</a>
         <a href="https://github.com/saadmsft/qalam-eink-droid/releases">RELEASES</a>
-        <a href="https://github.com/saadmsft/qalam-eink-droid/blob/main/LICENSE">MIT LICENSE</a>
+        <a href="app/">WARM WEB APP</a>
       </div>
     </div>
   </footer>
 
   <script>
-    // Polarity toggle (Paper White <-> Obsidian Dark E-Ink preview)
-    const toggleBtn = document.getElementById('polarityToggle');
-    toggleBtn.addEventListener('click', () => {
-      const root = document.documentElement;
-      const isDark = root.getAttribute('data-theme') === 'obsidian';
-      root.setAttribute('data-theme', isDark ? 'paper' : 'obsidian');
-      toggleBtn.textContent = isDark ? '◐ Obsidian' : '◑ Paper';
+    const shadeSel = document.getElementById('shadeSel');
+    const warmSlider = document.getElementById('warmSlider');
+    const applyLook = () => {
+      const sh = shadeSel.value;
+      document.documentElement.setAttribute('data-shade', sh);
+      const extra = sh === 'obsidian' ? 0 : (Number(warmSlider.value) / 100) * 0.13;
+      document.documentElement.style.setProperty('--amber-extra', extra.toFixed(3));
+    };
+    shadeSel.addEventListener('change', applyLook);
+    warmSlider.addEventListener('input', applyLook);
+    applyLook();
+
+    document.getElementById('cleanBtn').addEventListener('click', () => {
+      const f = document.getElementById('cleanFlash');
+      f.className = 'clean-flash p1';
+      setTimeout(() => { f.className = 'clean-flash p2'; }, 115);
+      setTimeout(() => { f.className = 'clean-flash'; }, 195);
     });
 
-    // App Showcase Tab Switcher
-    const tabs = document.querySelectorAll('.app-tab');
-    const panels = document.querySelectorAll('.app-panel');
-    tabs.forEach(tab => {
+    // Live interactive app preview toggle
+    const demoBox = document.getElementById('liveDemoBox');
+    const demoFrame = document.getElementById('liveDemoFrame');
+    document.getElementById('toggleDemoBtn').addEventListener('click', () => {
+      const opening = !demoBox.classList.contains('open');
+      demoBox.classList.toggle('open', opening);
+      if (opening && !demoFrame.src) demoFrame.src = 'app/';
+      if (opening) demoBox.scrollIntoView({ behavior: 'auto', block: 'start' });
+    });
+    document.getElementById('closeDemoBtn').addEventListener('click', () => demoBox.classList.remove('open'));
+
+    // App Showcase Tabs
+    document.querySelectorAll('.app-tab').forEach(tab => {
       tab.addEventListener('click', () => {
         const key = tab.getAttribute('data-app');
-        tabs.forEach(t => t.classList.remove('active'));
-        panels.forEach(p => p.classList.remove('active'));
+        document.querySelectorAll('.app-tab').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.app-panel').forEach(p => p.classList.remove('active'));
         tab.classList.add('active');
-        const target = document.getElementById('panel-' + key);
-        if (target) target.classList.add('active');
+        document.getElementById('panel-' + key)?.classList.add('active');
       });
     });
+
+    // Click-to-zoom screenshot lightbox
+    const lb = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lightboxImg');
+    document.querySelectorAll('[data-zoom]').forEach(card => {
+      card.addEventListener('click', () => {
+        lbImg.src = card.getAttribute('data-zoom');
+        lb.classList.add('open');
+      });
+    });
+    lb.addEventListener('click', () => lb.classList.remove('open'));
+    window.addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('open'); });
+
+    // Live GitHub Star Count
+    fetch('https://api.github.com/repos/saadmsft/qalam-eink-droid')
+      .then(r => r.ok ? r.json() : null)
+      .then(data => {
+        if (data && typeof data.stargazers_count === 'number') {
+          document.getElementById('starLink').textContent = `★ STAR (${data.stargazers_count})`;
+        }
+      }).catch(() => {});
   </script>
 </body>
 </html>
