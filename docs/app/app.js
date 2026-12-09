@@ -318,6 +318,7 @@ sequenceDiagram
     ],
     // Kitab E-Book Library
     books: [],
+    dismissedSampleBook: !!savedPrefs.dismissedSampleBook,
     // Vault / OPDS
     vaultSub: "opds", // saved | opds | portals | settings
     portalFilter: "",
@@ -346,6 +347,7 @@ sequenceDiagram
         disabledFeeds: Array.from(state.disabledFeeds),
         location: state.location,
         bayanVersesCache: state.bayanVersesCache,
+        dismissedSampleBook: state.dismissedSampleBook,
         byoAi: state.byoAi,
         githubPat: state.githubPat
       }));
@@ -795,6 +797,7 @@ sequenceDiagram
     document.getElementById("readerMeta").textContent = r.title;
     document.getElementById("readerTocBtn").style.display = r.chapters.length > 1 ? "inline-flex" : "none";
     document.getElementById("readerFullBtn").style.display = r.rawArticle && r.sourceUrl ? "inline-flex" : "none";
+    document.getElementById("readerDeleteBookBtn").style.display = r.isBook ? "inline-flex" : "none";
     document.getElementById("readerSpreadBtn").className = `btn btn-sm ${state.readerSpread ? "btn-inv" : ""}`;
     document.getElementById("readerFontCycle").textContent = state.readerFont.toUpperCase();
 
@@ -1262,7 +1265,9 @@ sequenceDiagram
   }
 
   function renderKitabTab() {
-    const shelf = state.books.length > 0 ? state.books : [BUILTIN_SAMPLE_BOOK];
+    const shelf = state.books.length > 0
+      ? state.books
+      : (state.dismissedSampleBook ? [] : [BUILTIN_SAMPLE_BOOK]);
     return `
       <div class="dropzone" id="kitabDropzone">
         <div class="mono" style="font-size:13px;font-weight:800;letter-spacing:0.8px;margin-bottom:6px;">
@@ -1280,24 +1285,30 @@ sequenceDiagram
       </div>
 
       <div class="grid-3">
-        ${shelf.map((b) => {
-          const chCnt = b.format === "PDF" ? "WARM PDF VIEWER" : `${(b.chapters || []).length} CHAPTERS`;
-          return `
-            <div class="hud-card">
-              <div class="hud-head">
-                <span>${esc(b.format)}</span>
-                <span>${chCnt}</span>
-              </div>
-              <div class="hud-body" style="display:flex;flex-direction:column;gap:8px;">
-                <h3 class="entry-title">${esc(b.title)}</h3>
-                <div class="mono" style="font-size:10px;color:var(--muted);">${esc(b.author || "Local E-Book")}</div>
-                <div style="display:flex;gap:6px;margin-top:6px;">
-                  <button class="btn btn-sm btn-inv" data-open-book="${esc(b.id)}" type="button">READ BOOK ▸</button>
-                  ${b.id !== BUILTIN_SAMPLE_BOOK.id ? `<button class="btn btn-sm" data-del-book="${esc(b.id)}" type="button">✕</button>` : ""}
-                </div>
-              </div>
-            </div>`;
-        }).join("")}
+        ${shelf.length === 0
+          ? `<div class="hud-card" style="grid-column:1/-1;"><div class="hud-body" style="text-align:center;padding:20px;">
+              <div class="mono" style="font-weight:700;margin-bottom:6px;">BOOKSHELF IS EMPTY</div>
+              <p class="sans" style="font-size:13.5px;color:var(--ink-2);margin-bottom:10px;">Drop any EPUB, PDF, MOBI, PRC, AZW, FB2, HTML, Markdown, or TXT file above—or open Project Gutenberg in VAULT.</p>
+              <button class="btn btn-sm" id="restoreSampleBookBtn" type="button">+ RESTORE SAMPLE GUIDE</button>
+            </div></div>`
+          : shelf.map((b) => {
+              const chCnt = b.format === "PDF" ? "WARM PDF VIEWER" : `${(b.chapters || []).length} CHAPTERS`;
+              return `
+                <div class="hud-card">
+                  <div class="hud-head">
+                    <span>${esc(b.format)}</span>
+                    <span>${chCnt}</span>
+                  </div>
+                  <div class="hud-body" style="display:flex;flex-direction:column;gap:8px;">
+                    <h3 class="entry-title">${esc(b.title)}</h3>
+                    <div class="mono" style="font-size:10px;color:var(--muted);">${esc(b.author || "Local E-Book")}</div>
+                    <div class="row-between" style="margin-top:6px;">
+                      <button class="btn btn-sm btn-inv" data-open-book="${esc(b.id)}" type="button">READ BOOK ▸</button>
+                      <button class="btn btn-sm" data-del-book="${esc(b.id)}" type="button">⌫ DELETE</button>
+                    </div>
+                  </div>
+                </div>`;
+            }).join("")}
       </div>`;
   }
 
@@ -1628,12 +1639,19 @@ sequenceDiagram
       };
     });
     host.querySelectorAll("[data-del-book]").forEach((b) => {
-      b.onclick = async () => {
-        await deleteBookFromShelf(b.dataset.delBook);
-        state.books = state.books.filter((x) => x.id !== b.dataset.delBook);
-        render();
+      b.onclick = async (e) => {
+        e.stopPropagation();
+        await removeBookById(b.dataset.delBook);
       };
     });
+    const restoreBtn = document.getElementById("restoreSampleBookBtn");
+    if (restoreBtn) {
+      restoreBtn.onclick = () => {
+        state.dismissedSampleBook = false;
+        persistState();
+        render();
+      };
+    }
 
     // Vault & OPDS actions
     host.querySelectorAll("[data-vsub]").forEach((b) => {
@@ -1697,6 +1715,28 @@ sequenceDiagram
     };
   }
 
+  async function removeBookById(bookId) {
+    const target = state.books.find((x) => x.id === bookId) || (bookId === BUILTIN_SAMPLE_BOOK.id ? BUILTIN_SAMPLE_BOOK : null);
+    const label = target ? target.title : "this e-book";
+    if (!confirm(`Delete "${label}" from your KITAB bookshelf?`)) return;
+
+    if (bookId === BUILTIN_SAMPLE_BOOK.id) {
+      state.dismissedSampleBook = true;
+      persistState();
+    } else {
+      await deleteBookFromShelf(bookId);
+      state.books = state.books.filter((x) => x.id !== bookId);
+    }
+
+    if (state.reader && state.reader.id === bookId) {
+      state.reader = null;
+      document.getElementById("readerOverlay").classList.remove("open");
+      document.getElementById("readerNotePanel").style.display = "none";
+    }
+    showBanner(`DELETED FROM KITAB: ${label.toUpperCase()}`);
+    render();
+  }
+
   async function fetchSurahFromQuranCom(num, tafsirId) {
     try {
       const rawV = await smartFetchText(`https://api.quran.com/api/v4/verses/by_chapter/${num}?language=en&words=false&translations=131&fields=text_uthmani&per_page=300`, { accept: "application/json" });
@@ -1738,7 +1778,17 @@ sequenceDiagram
   // ---------- Wire Static Shell & Keyboard Controls ----------
 
   function init() {
-    if (isMacNative()) document.body.classList.add("is-mac-app");
+    if (isMacNative()) {
+      document.body.classList.add("is-mac-app");
+      // Enable native macOS window dragging from any non-interactive area of the topbar & reader bar
+      document.querySelectorAll(".topbar, .reader-topbar").forEach((bar) => {
+        bar.addEventListener("mousedown", (e) => {
+          if (e.button !== 0) return;
+          if (e.target.closest("button, input, select, a, label")) return;
+          callMacBridge("startWindowDrag").catch(() => {});
+        });
+      });
+    }
 
     applyShadeAndWarmth();
 
@@ -1843,6 +1893,9 @@ sequenceDiagram
       const note = state.notesMap[state.reader.id] || "";
       const body = (note ? `## Margin Note\n${note}\n\n` : "") + (state.reader.chapters[state.reader.chapterIdx]?.content || "");
       saveMarkdownToVault(state.reader.isBook ? "books" : "daily-brief", state.reader.title, state.reader.title, ["qalam", state.reader.tag.toLowerCase()], state.reader.sourceUrl, body);
+    };
+    document.getElementById("readerDeleteBookBtn").onclick = () => {
+      if (state.reader && state.reader.isBook) removeBookById(state.reader.id);
     };
 
     // Keyboard Paging (mirrors Boox Go 7 physical page-turn buttons!)

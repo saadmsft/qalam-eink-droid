@@ -95,7 +95,8 @@ class KitabViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     private fun seedWelcomeMonographIfEmpty() {
-        if (db.getAllBooks().isNotEmpty()) return
+        if (prefs.getBoolean("welcome_seeded", false) || db.getAllBooks().isNotEmpty()) return
+        prefs.edit().putBoolean("welcome_seeded", true).apply()
         val guideFile = File(booksDir, "QALAM_KITAB_Guide.md")
         guideFile.writeText(
             """

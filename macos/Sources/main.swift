@@ -91,13 +91,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
 
         window = NSWindow(
             contentRect: rect,
-            styleMask: [.titled, .closable, .miniaturizable, .resizable, .fullSizeContentView],
+            styleMask: [.titled, .closable, .miniaturizable, .resizable],
             backing: .buffered,
             defer: false
         )
-        window.title = "QALAM E-Ink Studio"
-        window.titleVisibility = .hidden
+        window.title = "QALAM — Warm E-Ink Studio"
         window.titlebarAppearsTransparent = true
+        window.isMovableByWindowBackground = true
         window.minSize = NSSize(width: 780, height: 560)
         window.backgroundColor = NSColor(red: 0.957, green: 0.922, blue: 0.816, alpha: 1.0) // #F4EBD0 Warm Amber
 
@@ -139,7 +139,33 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
         return nil
     }
 
-    // Support JS prompt() / alert() / confirm() cleanly inside WKWebView
+    // Support JS prompt(), confirm(), and alert() cleanly inside WKWebView
+    func webView(
+        _ webView: WKWebView,
+        runJavaScriptAlertPanelWithMessage message: String,
+        initiatedByFrame frame: WKFrameInfo,
+        completionHandler: @escaping () -> Void
+    ) {
+        let alert = NSAlert()
+        alert.messageText = message
+        alert.addButton(withTitle: "OK")
+        alert.runModal()
+        completionHandler()
+    }
+
+    func webView(
+        _ webView: WKWebView,
+        runJavaScriptConfirmPanelWithMessage message: String,
+        initiatedByFrame frame: WKFrameInfo,
+        completionHandler: @escaping (Bool) -> Void
+    ) {
+        let alert = NSAlert()
+        alert.messageText = message
+        alert.addButton(withTitle: "Confirm")
+        alert.addButton(withTitle: "Cancel")
+        completionHandler(alert.runModal() == .alertFirstButtonReturn)
+    }
+
     func webView(
         _ webView: WKWebView,
         runJavaScriptTextInputPanelWithPrompt prompt: String,
@@ -258,6 +284,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
             try? FileManager.default.createDirectory(at: vaultDir, withIntermediateDirectories: true)
             NSWorkspace.shared.open(vaultDir)
             sendCallback(id: id, ok: true, payload: "opened")
+
+        case "startWindowDrag":
+            DispatchQueue.main.async {
+                if let event = NSApp.currentEvent {
+                    self.window.performDrag(with: event)
+                }
+            }
+            sendCallback(id: id, ok: true, payload: "ok")
 
         case "setWindowShade":
             let shade = body["shade"] as? String ?? "warm"

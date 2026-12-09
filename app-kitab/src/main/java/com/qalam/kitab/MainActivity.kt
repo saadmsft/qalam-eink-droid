@@ -278,9 +278,7 @@ private fun KitabShelfScreen(
                                 EInkTag(text = "$pct% READ")
                                 if (b.marginNote.isNotBlank()) EInkTag(text = "NOTE")
                             }
-                            if (b.id != "kitab_welcome_guide") {
-                                EInkButton(text = "✕", onClick = { onDeleteBook(b) }, compact = true)
-                            }
+                            EInkButton(text = "DELETE", onClick = { onDeleteBook(b) }, compact = true)
                         }
                         Text(
                             text = b.title,

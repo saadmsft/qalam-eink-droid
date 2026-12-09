@@ -179,18 +179,19 @@ html, body {
   flex-wrap: wrap;
 }
 
-/* Give native macOS hidden titlebar traffic lights breathing room when inside QALAM.app */
-body.is-mac-app .topbar {
-  padding-left: 84px;
-  -webkit-app-region: drag;
+/* Native macOS window uses a clean tinted titlebar so topbar stays aligned and draggable */
+body.is-mac-app .topbar,
+body.is-mac-app .reader-topbar {
+  cursor: grab;
 }
 
 body.is-mac-app .topbar button,
 body.is-mac-app .topbar input,
 body.is-mac-app .topbar select,
 body.is-mac-app .topbar a,
-body.is-mac-app .topbar label {
-  -webkit-app-region: no-drag;
+body.is-mac-app .topbar label,
+body.is-mac-app .reader-topbar button {
+  cursor: pointer;
 }
 
 .brand-group {
@@ -608,7 +609,7 @@ body.is-mac-app .topbar label {
   flex-wrap: wrap;
 }
 
-body.is-mac-app .reader-topbar { padding-left: 84px; }
+body.is-mac-app .reader-topbar { padding-left: 16px; }
 
 .reader-main {
   flex: 1;
